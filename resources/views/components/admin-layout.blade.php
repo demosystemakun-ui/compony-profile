@@ -7,6 +7,11 @@
 
         <title>@yield('title', config('app.name', 'Laravel') . ' - Admin Panel')</title>
 
+        <!-- Favicon Logo Perusahaan -->
+        <link rel="icon" type="image/png" href="{{ asset('assets/images/pict.png') }}?v=2">
+        <link rel="shortcut icon" type="image/png" href="{{ asset('assets/images/pict.png') }}?v=2">
+        <link rel="apple-touch-icon" href="{{ asset('assets/images/pict.png') }}?v=2">
+
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
