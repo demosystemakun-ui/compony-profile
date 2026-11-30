@@ -7,6 +7,11 @@
 
         <title>@yield('title', config('app.name', 'Laravel') . ' - Admin Panel')</title>
 
+        <!-- Favicon Logo Perusahaan -->
+        <link rel="icon" type="image/png" href="{{ asset('assets/images/pict.png') }}?v=2">
+        <link rel="shortcut icon" type="image/png" href="{{ asset('assets/images/pict.png') }}?v=2">
+        <link rel="apple-touch-icon" href="{{ asset('assets/images/pict.png') }}?v=2">
+
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
@@ -63,7 +68,8 @@
                 $__unreadContact = \Illuminate\Support\Facades\Schema::hasTable('contact_messages')
                     ? \App\Models\ContactMessage::where('is_read', false)->count()
                     : 0;
-            } catch (\Throwable $e) {$__unreadContact = 0;
+            } catch (\Throwable $e) {
+                $__unreadContact = 0;
             }
 
             $__isSuperAdmin = auth()->check() && auth()->user()->isSuperAdmin();
@@ -138,7 +144,13 @@
             ];
 
             if ($__isSuperAdmin) {
-                $__mobileMoreItems[] = [ 'label'  => 'Manajemen User', 'url'    => route('users.index'), 'active' => request()->routeIs('users.*'), 'icon'   => 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z', ];$__mobileMoreItems[] = [
+                $__mobileMoreItems[] = [
+                    'label'  => 'Manajemen User',
+                    'url'    => route('users.index'),
+                    'active' => request()->routeIs('users.*'),
+                    'icon'   => 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z',
+                ];
+                $__mobileMoreItems[] = [
                     'label'  => 'Log Aktivitas',
                     'url'    => route('activity-logs.index'),
                     'active' => request()->routeIs('activity-logs.*'),
@@ -146,7 +158,7 @@
                 ];
             }
 
-            $__isAdminMoreActive = collect($__mobileMoreItems)->contains(fn ($item) =>$item['active']);
+            $__isAdminMoreActive = collect($__mobileMoreItems)->contains(fn ($item) => $item['active']);
         @endphp
 
         <div id="adminShell" class="flex min-h-dvh lg:h-screen lg:overflow-hidden overflow-x-clip">
@@ -205,7 +217,7 @@
                         </span>
                         @if($__unreadContact > 0)
                             <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold">
-                                {{ $__unreadContact > 99 ? '99+' :$__unreadContact }}
+                                {{ $__unreadContact > 99 ? '99+' : $__unreadContact }}
                             </span>
                         @endif
                     </a>
@@ -321,7 +333,7 @@
              style="bottom: calc(max(0.75rem, env(safe-area-inset-bottom, 0px)) + var(--admin-tab-h) + 0.5rem);">
             <div class="max-w-md mx-auto bg-white/95 backdrop-blur-2xl border border-slate-200 rounded-3xl p-3 shadow-2xl shadow-slate-900/15 pointer-events-auto">
                 <div class="grid grid-cols-2 gap-2">
-                    @foreach($__mobileMoreItems as$item)
+                    @foreach($__mobileMoreItems as $item)
                         <a href="{{ $item['url'] }}"
                            @if($item['active']) aria-current="page" @endif
                            class="flex items-center gap-2.5 px-3 py-3 rounded-2xl text-xs font-semibold transition active:scale-95
@@ -356,7 +368,7 @@
             <div class="pointer-events-auto max-w-md mx-auto grid grid-cols-5 gap-1 p-1.5 bg-white/90 backdrop-blur-xl border border-slate-200/90 rounded-3xl shadow-2xl shadow-slate-900/10"
                  style="height: var(--admin-tab-h);">
 
-                @foreach($__mobileBottomItems as$tab)
+                @foreach($__mobileBottomItems as $tab)
                     <a href="{{ $tab['url'] }}"
                        @if($tab['active']) aria-current="page" @endif
                        class="relative flex flex-col items-center justify-center gap-0.5 rounded-2xl select-none transition active:scale-90
@@ -367,7 +379,7 @@
                             </svg>
                             @if($tab['badge'] > 0)
                                 <span class="absolute -top-1.5 -right-2.5 inline-flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[9px] font-extrabold leading-none">
-                                    {{ $tab['badge'] > 99 ? '99+' :$tab['badge'] }}
+                                    {{ $tab['badge'] > 99 ? '99+' : $__unreadContact }}
                                 </span>
                             @endif
                         </div>
