@@ -16,9 +16,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && docker-php-ext-install -j"$(nproc)" \
         pdo_mysql \
         mbstring \
-        xml \
-        simplexml \
-        dom \
         exif \
         pcntl \
         bcmath \
@@ -48,7 +45,7 @@ RUN mkdir -p /var/www/html/storage/framework/{sessions,views,cache} \
     && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod -R ug+rwx /var/www/html/storage /var/www/html/bootstrap/cache
 
-# 9. Konfigurasi Apache: arahkan DocumentRoot ke folder /public dan aktifkan AllowOverride .htaccess
+# 9. Konfigurasi Apache: arahkan DocumentRoot ke folder /public dan aktifkan mod_rewrite
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
     && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
