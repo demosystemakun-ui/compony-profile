@@ -6,14 +6,7 @@
     $card       = 'bg-white rounded-2xl shadow-sm border border-slate-100';
     $pillGray   = 'inline-flex items-center rounded-full bg-[#eef5fb] px-2.5 py-0.5 text-xs font-semibold text-[#0A2540]';
 
-    $newsImgSrc = null;
-    if (!empty($news->image)) {
-        $newsImgSrc = \Illuminate\Support\Str::startsWith($news->image, ['http://', 'https://'])
-            ? $news->image
-            : route('news.image', $news->id);
-    } elseif (!empty($news->image_url)) {
-        $newsImgSrc = $news->image_url;
-    }
+    $newsImgSrc = $news->imageUrl();
 @endphp
 
 <x-admin-layout>

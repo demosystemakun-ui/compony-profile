@@ -5,14 +5,7 @@
     $btnPrimary = "inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0A2540] px-5 py-2 text-xs sm:text-sm font-bold text-white transition hover:bg-[#13385e] $focus";
     $card       = 'bg-white rounded-2xl shadow-sm border border-slate-100';
 
-    $currentImgSrc = null;
-    if (!empty($news->image)) {
-        $currentImgSrc = \Illuminate\Support\Str::startsWith($news->image, ['http://', 'https://'])
-            ? $news->image
-            : \Illuminate\Support\Facades\Storage::disk('r2')->url(ltrim($news->image, '/'));
-    } elseif (!empty($news->image_url)) {
-        $currentImgSrc = $news->image_url;
-    }
+    $currentImgSrc = $news->imageUrl();
 @endphp
 
 <x-admin-layout>

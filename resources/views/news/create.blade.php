@@ -6,16 +6,6 @@
     $btnDanger  = "inline-flex items-center justify-center rounded-full bg-red-50 px-3.5 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100 $focus";
     $card       = 'bg-white rounded-2xl shadow-sm border border-slate-100';
     $pillGray   = 'inline-block rounded-full bg-[#eef5fb] px-2.5 py-0.5 text-xs font-semibold text-[#0A2540]';
-
-    $resolveNewsImg = function ($item) {
-        if (empty($item->image)) {
-            return $item->image_url ?? null;
-        }
-        if (\Illuminate\Support\Str::startsWith($item->image, ['http://', 'https://'])) {
-            return $item->image;
-        }
-        return \Illuminate\Support\Facades\Storage::disk('r2')->url(ltrim($item->image, '/'));
-    };
 @endphp
 
 <x-admin-layout>
@@ -195,7 +185,7 @@
 
                 <div class="divide-y divide-slate-100">
                     @forelse($newsList as $item)
-                        @php $imgSrc = $resolveNewsImg($item); @endphp
+                        @php $imgSrc = $item->imageUrl(); @endphp
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 hover:bg-[#f6f9fc] transition-colors">
                             <div class="flex items-center gap-3 min-w-0">
                                 @if($imgSrc)

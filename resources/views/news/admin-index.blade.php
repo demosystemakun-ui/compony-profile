@@ -6,16 +6,6 @@
         return              ['dot' => 'bg-emerald-500', 'pill' => 'bg-emerald-50 text-emerald-800', 'label' => optional($date)->diffForHumans() ?? '-'];
     };
 
-    $resolveNewsImg = function ($item) {
-        if (empty($item->image)) {
-            return $item->image_url ?? null;
-        }
-        if (\Illuminate\Support\Str::startsWith($item->image, ['http://', 'https://'])) {
-            return $item->image;
-        }
-        return route('news.image', $item->id);
-    };
-
     $focus     = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540]';
     $btn       = "inline-flex items-center justify-center rounded-full bg-[#eef5fb] px-3.5 py-1.5 text-xs font-semibold text-[#0A2540] transition hover:bg-[#dce8f5] $focus";
     $btnDanger = "inline-flex items-center justify-center rounded-full bg-red-50 px-3.5 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100 $focus";
@@ -105,7 +95,7 @@
                         @forelse($newsList as $item)
                             @php
                                 $a = $age($item->updated_at);
-                                $imgSrc = $resolveNewsImg($item);
+                                $imgSrc = $item->imageUrl();
                             @endphp
                             <tr class="hover:bg-[#f6f9fc] transition-colors">
                                 <td class="px-4 py-3">
@@ -192,7 +182,7 @@
                 @forelse($newsList as $item)
                     @php
                         $a = $age($item->updated_at);
-                        $imgSrc = $resolveNewsImg($item);
+                        $imgSrc = $item->imageUrl();
                     @endphp
                     <li class="rounded-xl bg-[#f6f9fc] p-3.5">
                         <div class="flex items-start gap-3">

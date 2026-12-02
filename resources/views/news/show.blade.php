@@ -5,14 +5,7 @@
 @section('content')
 
 @php
-    $newsImgSrc = null;
-    if (!empty($news->image)) {
-        $newsImgSrc = \Illuminate\Support\Str::startsWith($news->image, ['http://', 'https://'])
-            ? $news->image
-            : \Illuminate\Support\Facades\Storage::disk('public')->url($news->image);
-    } elseif (!empty($news->image_url)) {
-        $newsImgSrc = $news->image_url;
-    }
+    $newsImgSrc = $news->imageUrl();
 @endphp
 
 <section class="bg-white py-24 sm:py-32">
