@@ -30,13 +30,29 @@ class News extends Model
     }
 
     /**
-     * URL gambar lewat route Laravel (stream dari Supabase).
+     * URL gambar lewat route Laravel (stream dari disk default).
      * ?v= membuat cache browser ikut ter-refresh saat gambar diganti.
      */
     public function getImageUrlAttribute(): ?string
     {
-        return $this->image
-            ? route('news.image', $this) . '?v=' . $this->updated_at?->timestamp
-            : null;
+        if (empty($this->image)) {
+            return null; // Atau fallback jika ada
+        }
+
+        // Jika image sudah berupa URL penuh (misal dari seeder lama)
+        if (\Illuminate\Support\Str::startsWith($this->image, ['http://', 'https://'])) {
+            return $this->image;
+        }
+
+        return route('news.image', $this) . '?v=' . $this->updated_at?->timestamp;
+    }
+
+    /**
+     * Jembatan agar View yang memanggil $news->imageUrl() tidak error.
+     * Method ini otomatis mengambil nilai dari accessor getImageUrlAttribute().
+     */
+    public function imageUrl(): ?string
+    {
+        return $this->image_url;
     }
 }
