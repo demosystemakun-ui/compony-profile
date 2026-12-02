@@ -62,12 +62,15 @@ class NewsController extends Controller
         ADMIN — KELOLA BERITA
     ═══════════════════════════════════════════════ */
 
-    public function adminIndex()
+    public function adminIndex(Request $request)
     {
         $newsList = News::query()
             ->with(['updatedBy' => function ($q) {
                 $q->select('id', 'name');
             }])
+            ->when($request->filled('date'), function ($q) use ($request) {
+                $q->whereDate('published_at', $request->date('date'));
+            })
             ->latest('updated_at')
             ->paginate(15)
             ->withQueryString();

@@ -9,7 +9,7 @@
     if (!empty($news->image)) {
         $currentImgSrc = \Illuminate\Support\Str::startsWith($news->image, ['http://', 'https://'])
             ? $news->image
-            : route('news.image', $news->id);
+            : \Illuminate\Support\Facades\Storage::disk('r2')->url(ltrim($news->image, '/'));
     } elseif (!empty($news->image_url)) {
         $currentImgSrc = $news->image_url;
     }
@@ -111,7 +111,7 @@
                            name="image"
                            accept="image/jpeg,image/png,image/webp"
                            class="block w-full rounded-xl border border-slate-200 bg-[#f6f9fc] px-3.5 py-2 text-xs sm:text-sm text-slate-700 file:mr-3 file:rounded-full file:border-0 file:bg-[#eef5fb] file:px-3.5 file:py-1.5 file:text-xs file:font-semibold file:text-[#0A2540] hover:file:bg-[#dce8f5] transition focus:border-[#0A2540] focus:bg-white focus:outline-none">
-                    <p class="mt-1.5 text-xs text-slate-400">JPG, PNG, or WebP. Max 10 MB.</p>
+                    <p class="mt-1.5 text-xs text-slate-400">JPG, PNG, or WebP. Max 10 MB. Stored on R2 storage.</p>
                 </div>
 
                 <div>

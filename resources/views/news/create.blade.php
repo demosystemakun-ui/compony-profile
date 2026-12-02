@@ -14,7 +14,7 @@
         if (\Illuminate\Support\Str::startsWith($item->image, ['http://', 'https://'])) {
             return $item->image;
         }
-        return \Illuminate\Support\Facades\Storage::disk('public')->url($item->image);
+        return \Illuminate\Support\Facades\Storage::disk('r2')->url(ltrim($item->image, '/'));
     };
 @endphp
 
@@ -147,7 +147,7 @@
                             Remove image
                         </button>
                     </div>
-                    <p class="mt-2 text-xs text-slate-400">JPG, PNG, or WebP. Max 10 MB. Stored on local public disk.</p>
+                    <p class="mt-2 text-xs text-slate-400">JPG, PNG, or WebP. Max 10 MB. Stored on R2 storage.</p>
                 </div>
 
                 <div>
