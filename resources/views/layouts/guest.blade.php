@@ -232,6 +232,32 @@
         .pa-divider { height: 1px; background: var(--pa-slate-200); border: 0; margin: 4px 0 0; }
         .pa-foot { text-align: center; font-size: 14px; color: var(--pa-slate-600); }
 
+        /* ---------- Splash loading awal ---------- */
+        .pa-splash {
+            position: fixed; inset: 0; z-index: 9999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+            background: linear-gradient(150deg, var(--pa-navy-900), var(--pa-navy-800) 60%, var(--pa-navy-700));
+            animation: pa-splash-out .6s ease 1.1s forwards;
+        }
+        .pa-splash .pa-logo-chip { animation: pa-splash-logo 1s ease-in-out infinite alternate; }
+        .pa-splash-ring {
+            width: 44px; height: 44px; border-radius: 50%;
+            border: 4px solid rgba(255,255,255,.2); border-top-color: var(--pa-red);
+            animation: pa-spin .8s linear infinite;
+        }
+        @keyframes pa-splash-out { to { opacity: 0; visibility: hidden; } }
+        @keyframes pa-splash-logo { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+        /* ---------- Animasi panel & kartu (mulai setelah splash) ---------- */
+        @keyframes pa-slide-right { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+        @keyframes pa-card-in { from { opacity: 0; transform: translateY(30px) scale(.97); } to { opacity: 1; transform: none; } }
+
+        .pa-brand > *:nth-child(1) { animation: pa-slide-right .8s cubic-bezier(.22,1,.36,1) 1.0s both; }
+        .pa-brand > *:nth-child(2) { animation: pa-slide-right .8s cubic-bezier(.22,1,.36,1) 1.2s both; }
+        .pa-brand > *:nth-child(3) { animation: pa-slide-right .8s cubic-bezier(.22,1,.36,1) 1.4s both; }
+        .pa-card { animation: pa-card-in .8s cubic-bezier(.22,1,.36,1) 1.0s both; }
+        .pa-copy { animation: pa-card-in .8s ease 1.4s both; }
+
         /* ---------- Responsif ---------- */
         @media (max-width: 960px) {
             .pa-shell { grid-template-columns: 1fr; }
@@ -244,10 +270,21 @@
         @media (prefers-reduced-motion: reduce) {
             .pa-btn, .pa-input, .pa-ico-r { transition: none; }
             .pa-spin { animation-duration: 2s; }
+            .pa-splash { display: none; }
+            .pa-brand > *, .pa-card, .pa-copy { animation: none !important; }
         }
     </style>
 </head>
 <body>
+
+    {{-- Splash loading awal --}}
+    <div class="pa-splash" aria-hidden="true">
+        <span class="pa-logo-chip">
+            <img src="{{ asset('assets/images/pict.png') }}" alt="">
+        </span>
+        <div class="pa-splash-ring"></div>
+    </div>
+
     <div class="pa-shell">
 
         {{-- Panel brand --}}

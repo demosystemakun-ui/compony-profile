@@ -1,16 +1,16 @@
 <x-guest-layout>
 
     <style>
-        /* ---------- Animasi masuk (staggered) ---------- */
+        /* ---------- Animasi masuk (staggered, mulai setelah splash) ---------- */
         .pa-in {
             opacity: 0;
-            transform: translateY(16px);
-            animation: pa-up .65s cubic-bezier(.22, 1, .36, 1) forwards;
-            animation-delay: calc(var(--i, 0) * 75ms + 80ms);
+            transform: translateY(18px);
+            animation: pa-up .7s cubic-bezier(.22, 1, .36, 1) forwards;
+            animation-delay: calc(var(--i, 0) * 90ms + 1.15s);
         }
         @keyframes pa-up { to { opacity: 1; transform: translateY(0); } }
         @keyframes pa-pop {
-            from { opacity: 0; transform: scale(.6) rotate(-12deg); }
+            from { opacity: 0; transform: scale(.5) rotate(-15deg); }
             to   { opacity: 1; transform: scale(1) rotate(0); }
         }
         @keyframes pa-shake {
@@ -23,7 +23,7 @@
             from { transform: translateX(-120%) skewX(-20deg); }
             to   { transform: translateX(260%) skewX(-20deg); }
         }
-        .pa-shake { animation: pa-shake .5s cubic-bezier(.36, .07, .19, .97) both; }
+        .pa-shake { animation: pa-shake .5s cubic-bezier(.36, .07, .19, .97) 1.2s both; }
 
         /* ---------- Badge gembok ---------- */
         .pa-badge {
@@ -32,12 +32,14 @@
             background: linear-gradient(135deg, var(--pa-navy-800), var(--pa-navy-700));
             box-shadow: 0 10px 24px -8px rgba(30, 42, 90, .65);
         }
-        .pa-badge svg { width: 26px; height: 26px; animation: pa-pop .7s .3s cubic-bezier(.34, 1.56, .64, 1) both; }
+        .pa-badge svg { width: 26px; height: 26px; animation: pa-pop .7s 1.4s cubic-bezier(.34, 1.56, .64, 1) both; }
 
-        /* ---------- Tombol mata: pastikan bisa diklik ---------- */
-        .pa-ico-r { z-index: 2; pointer-events: auto; }
+        /* ---------- Tombol mata ---------- */
+        .pa-ico-r { z-index: 5; pointer-events: auto; cursor: pointer; }
+        .pa-ico-r svg { pointer-events: none; }
+        .pa-hide { display: none !important; }
 
-        /* ---------- Garis bawah link beranimasi ---------- */
+        /* ---------- Link & tombol ---------- */
         .pa-link {
             text-decoration: none !important;
             background-image: linear-gradient(currentColor, currentColor);
@@ -46,7 +48,6 @@
         }
         .pa-link:hover { background-size: 100% 1.5px; }
 
-        /* ---------- Kilau tombol ---------- */
         .pa-btn { overflow: hidden; }
         .pa-btn::after {
             content: ""; position: absolute; inset: 0 auto 0 0; width: 35%;
@@ -75,11 +76,8 @@
     </div>
 
     {{-- Login Form --}}
-    <form method="POST" action="{{ route('login') }}"
-          class="pa-form {{ $errors->any() ? 'pa-shake' : '' }}"
-          x-data="{ showPassword: false, loading: false }"
-          @pageshow.window="loading = false"
-          @submit="loading = true">
+    <form id="loginForm" method="POST" action="{{ route('login') }}"
+          class="pa-form {{ $errors->any() ? 'pa-shake' : '' }}">
         @csrf
 
         {{-- EMAIL --}}
@@ -120,22 +118,19 @@
                 </svg>
 
                 <input id="password" name="password" type="password"
-                       x-bind:type="showPassword ? 'text' : 'password'"
                        placeholder="Enter your password"
                        required autocomplete="current-password"
                        class="pa-input @error('password') pa-invalid @enderror">
 
-                <button type="button" class="pa-ico-r"
-                        @click="showPassword = !showPassword"
-                        x-bind:aria-label="showPassword ? 'Hide password' : 'Show password'"
-                        x-bind:aria-pressed="showPassword.toString()">
-                    {{-- Eye (tampil saat sandi tersembunyi) --}}
-                    <svg x-show="!showPassword" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <button type="button" id="togglePassword" class="pa-ico-r"
+                        aria-label="Show password" aria-pressed="false">
+                    {{-- Eye --}}
+                    <svg id="iconEye" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                     </svg>
-                    {{-- Eye slash (tampil saat sandi terlihat) --}}
-                    <svg x-show="showPassword" x-cloak xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    {{-- Eye slash --}}
+                    <svg id="iconEyeOff" class="pa-hide" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"/>
                     </svg>
                 </button>
@@ -154,12 +149,12 @@
 
         {{-- SIGN IN --}}
         <div class="pa-in" style="--i:4">
-            <button type="submit" class="pa-btn" x-bind:disabled="loading">
-                <svg x-show="loading" x-cloak class="pa-spin" viewBox="0 0 24 24" fill="none">
+            <button type="submit" id="loginBtn" class="pa-btn">
+                <svg id="loginSpin" class="pa-spin pa-hide" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" opacity=".25"/>
                     <path fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/>
                 </svg>
-                <span x-text="loading ? @js(__('Signing in...')) : @js(__('Sign In'))">{{ __('Sign In') }}</span>
+                <span id="loginLabel">{{ __('Sign In') }}</span>
             </button>
         </div>
 
@@ -174,5 +169,46 @@
             </div>
         @endif
     </form>
+
+    <script>
+        (function () {
+            var input   = document.getElementById('password');
+            var toggle  = document.getElementById('togglePassword');
+            var eye     = document.getElementById('iconEye');
+            var eyeOff  = document.getElementById('iconEyeOff');
+            var form    = document.getElementById('loginForm');
+            var btn     = document.getElementById('loginBtn');
+            var spin    = document.getElementById('loginSpin');
+            var label   = document.getElementById('loginLabel');
+            var textIdle    = @js(__('Sign In'));
+            var textLoading = @js(__('Signing in...'));
+
+            // Tombol lihat sandi
+            toggle.addEventListener('click', function (e) {
+                e.preventDefault();
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                eye.classList.toggle('pa-hide', show);
+                eyeOff.classList.toggle('pa-hide', !show);
+                toggle.setAttribute('aria-pressed', show ? 'true' : 'false');
+                toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+                input.focus();
+            });
+
+            // Status loading saat submit
+            form.addEventListener('submit', function () {
+                btn.disabled = true;
+                spin.classList.remove('pa-hide');
+                label.textContent = textLoading;
+            });
+
+            // Reset kalau pengguna menekan tombol Back
+            window.addEventListener('pageshow', function () {
+                btn.disabled = false;
+                spin.classList.add('pa-hide');
+                label.textContent = textIdle;
+            });
+        })();
+    </script>
 
 </x-guest-layout>
