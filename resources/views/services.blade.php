@@ -86,33 +86,49 @@
         </div>
     </div>
 
-    {{-- Credential strip --}}
-    <div class="relative max-w-7xl mx-auto px-6 w-full z-10 pt-8 border-t border-white/15 mt-12"
-         data-aos="fade-up" data-aos-delay="500">
-        @php
-            $credentials = [
-                ['label' => 'Tariff Transparency',    'accent' => 'blue'],
-                ['label' => 'Dedicated Account Team', 'accent' => 'blue'],
-                ['label' => 'Custom SLA Guarantee',   'accent' => 'red'],
-                ['label' => '24/7 Commercial Desk',   'accent' => 'blue'],
-            ];
-        @endphp
+   {{-- Credential strip --}}
+<div class="relative max-w-7xl mx-auto px-6 w-full z-10 pt-8 border-t border-white/10 mt-12"
+     data-aos="fade-up" data-aos-delay="500">
+    @php
+        $credentials = [
+            [
+                'title' => 'Tariff Transparency',
+                'desc'  => 'Published rates, no hidden surcharges',
+                'icon'  => '<path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>',
+            ],
+            [
+                'title' => 'Dedicated Account Team',
+                'desc'  => 'One point of contact per manufacturer',
+                'icon'  => '<path d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>',
+            ],
+            [
+                'title' => 'Custom SLA Guarantee',
+                'desc'  => 'Turnaround commitments in writing',
+                'icon'  => '<path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>',
+            ],
+            [
+                'title' => '24/7 Commercial Desk',
+                'desc'  => 'Berth and cargo queries, any hour',
+                'icon'  => '<path d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+            ],
+        ];
+    @endphp
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            @foreach($credentials as $c)
-                @php
-                    $accentBg   = $c['accent'] === 'red' ? 'bg-red-500/20' : 'bg-blue-500/20';
-                    $accentText = $c['accent'] === 'red' ? 'text-red-400'  : 'text-blue-400';
-                @endphp
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-full {{ $accentBg }} flex items-center justify-center {{ $accentText }} font-bold text-xs shrink-0">
-                        ★
-                    </div>
-                    <span class="text-xs sm:text-sm font-medium text-slate-200 leading-snug">{{ $c['label'] }}</span>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-7 lg:gap-x-0 lg:divide-x lg:divide-white/10">
+        @foreach($credentials as $c)
+            <div class="flex items-start gap-3 lg:px-8 lg:first:pl-0 lg:last:pr-0">
+                <svg class="w-5 h-5 text-slate-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
+                     stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    {!! $c['icon'] !!}
+                </svg>
+                <div>
+                    <div class="text-sm font-semibold text-white leading-snug">{{ $c['title'] }}</div>
+                    <div class="text-xs text-slate-400 mt-1 leading-relaxed">{{ $c['desc'] }}</div>
                 </div>
-            @endforeach
-        </div>
+            </div>
+        @endforeach
     </div>
+</div>
 </section>
 
 {{-- ═══════════════════════════════════════════════════════════════
