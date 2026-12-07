@@ -657,8 +657,8 @@
     function degToCompassId(deg) {
         if (deg === null || deg === undefined || Number.isNaN(Number(deg))) return '--';
         const dirs = [
-            'Utara', 'Timur Laut', 'Timur', 'Tenggara',
-            'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'
+            'North', 'Northeast', 'East', 'Southeast',
+            'South', 'Southwest', 'West', 'Northwest'
         ];
         const idx = Math.round((((Number(deg) % 360) + 360) % 360) / 45) % 8;
         return `${dirs[idx]} (${Math.round(Number(deg))}°)`;
@@ -667,10 +667,10 @@
     function getSeaStateLabel(waveMeters) {
         const w = Number(waveMeters);
         if (Number.isNaN(w)) return { label: 'Unknown', cls: 'bg-slate-700/50 text-slate-300 ring-slate-600' };
-        if (w <= 0.5)  return { label: 'Tenang (0.1–0.5 m)', cls: 'bg-emerald-500/15 text-emerald-300 ring-emerald-400/30' };
-        if (w <= 1.25) return { label: 'Rendah (0.5–1.25 m)', cls: 'bg-sky-500/15 text-sky-300 ring-sky-400/30' };
-        if (w <= 2.5)  return { label: 'Sedang (1.25–2.5 m)', cls: 'bg-amber-500/15 text-amber-300 ring-amber-400/30' };
-        return { label: 'Tinggi (> 2.5 m)', cls: 'bg-red-500/15 text-red-300 ring-red-400/30' };
+        if (w <= 0.5)  return { label: 'Calm (0.1–0.5 m)', cls: 'bg-emerald-500/15 text-emerald-300 ring-emerald-400/30' };
+        if (w <= 1.25) return { label: 'Low (0.5–1.25 m)', cls: 'bg-sky-500/15 text-sky-300 ring-sky-400/30' };
+        if (w <= 2.5)  return { label: 'Moderate (1.25–2.5 m)', cls: 'bg-amber-500/15 text-amber-300 ring-amber-400/30' };
+        return { label: 'High (> 2.5 m)', cls: 'bg-red-500/15 text-red-300 ring-red-400/30' };
     }
 
     function fnGetWeatherDetails(code) {
