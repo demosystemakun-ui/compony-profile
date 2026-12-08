@@ -54,10 +54,39 @@
         object-position: center;
     }
 
+    /* PERBAIKAN: Tampilan Hero di Mobile */
     @media (max-width: 1023px) {
+        .pict-hero {
+            min-height: auto;
+            padding-top: 7rem;
+            padding-bottom: 7rem;
+            background-color: #0f172a;
+        }
         .hero-split-wrapper { 
-            opacity: 0.15; 
+            opacity: 1; 
             width: 100%;
+        }
+        /* Tambahkan overlay gelap transparan agar teks putih mudah dibaca */
+        .pict-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.6));
+            z-index: 1;
+        }
+        .hero-content-wrap {
+            z-index: 10; 
+        }
+        
+        /* Ubah warna teks menjadi putih khusus di HP */
+        .pict-hero h1 {
+            color: #ffffff !important;
+        }
+        .pict-hero h1 span {
+            color: #ec2029 !important; 
+        }
+        .pict-hero p {
+            color: #cbd5e1 !important; 
         }
     }
 
