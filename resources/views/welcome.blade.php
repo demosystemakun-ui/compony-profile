@@ -23,16 +23,16 @@
     }
 
     /* ═══ HERO BASE (Split Layout Putih / Foto) ═══ */
-    .pict-hero { 
-        position: relative; 
-        overflow: hidden; 
+    .pict-hero {
+        position: relative;
+        overflow: hidden;
         background-color: #ffffff;
         min-height: 100vh;
         display: flex;
         align-items: center;
         border-bottom: 1px solid #e2e8f0;
     }
-    
+
     .hero-split-wrapper {
         position: absolute;
         top: 0; right: 0; bottom: 0; left: 0;
@@ -54,7 +54,7 @@
         object-position: center;
     }
 
-    /* PERBAIKAN: Tampilan Hero di Mobile */
+    /* Tampilan Hero di Mobile */
     @media (max-width: 1023px) {
         .pict-hero {
             min-height: auto;
@@ -62,11 +62,10 @@
             padding-bottom: 7rem;
             background-color: #0f172a;
         }
-        .hero-split-wrapper { 
-            opacity: 1; 
+        .hero-split-wrapper {
+            opacity: 1;
             width: 100%;
         }
-        /* Overlay gelap transparan agar teks putih mudah dibaca */
         .pict-hero::before {
             content: '';
             position: absolute;
@@ -75,18 +74,16 @@
             z-index: 1;
         }
         .hero-content-wrap {
-            z-index: 10; 
+            z-index: 10;
         }
-        
-        /* Ubah warna teks menjadi putih khusus di HP */
         .pict-hero h1 {
             color: #ffffff !important;
         }
         .pict-hero h1 span {
-            color: #ec2029 !important; 
+            color: #ec2029 !important;
         }
         .pict-hero p {
-            color: #cbd5e1 !important; 
+            color: #cbd5e1 !important;
         }
     }
 
@@ -96,29 +93,8 @@
         width: 100%;
     }
 
-    /* ═══ STATS CARD ═══ */
+    /* ═══ STATS STRIP ═══ */
     .stats-strip-container { margin-top: -60px; position: relative; z-index: 30; }
-    .stats-card-main {
-        background: linear-gradient(135deg, #ffffff 0%, #fcfdfd 100%);
-        border-radius: 1.5rem;
-        box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.12), 0 0 1px 1px rgba(255, 255, 255, 0.8) inset;
-        position: relative; overflow: hidden;
-    }
-    .stats-card-main::before {
-        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-        background: linear-gradient(90deg, var(--color-signal) 0%, var(--color-navy) 100%);
-    }
-    .stat-item {
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
-        border-radius: 1rem; padding: 1rem 0.5rem;
-    }
-    .stats-strip.is-visible .stat-item:hover {
-        background-color: rgba(38, 52, 122, 0.03);
-        transform: translateY(-6px);
-    }
-    .stat-divider {
-        background: linear-gradient(to bottom, transparent, rgba(203, 213, 225, 0.8), transparent);
-    }
 
     /* ═══ ABOUT SECTION ═══ */
     .about-section { position: relative; overflow: hidden; }
@@ -190,10 +166,9 @@
         gap: 1.5rem;
         width: max-content;
         will-change: transform;
-        transition: transform 0.1s linear; 
+        transition: transform 0.1s linear;
     }
 
-    /* Animasi CSS Otomatis (Hanya Desktop) */
     @media (min-width: 1024px) {
         .hero-case-row.is-auto-animate.is-one {
             animation: slide-left 40s linear infinite;
@@ -212,7 +187,7 @@
         100% { transform: translateX(0); }
     }
 
-    /* PERBAIKAN: Pengaturan Galeri untuk Mobile (Swipe + Peeking) */
+    /* Galeri Mobile (Swipe + Peeking) */
     @media (max-width: 1023px) {
         .hero-case-wrapper {
             mask-image: none !important;
@@ -227,26 +202,23 @@
             padding-left: 1.5rem;
             padding-right: 1.5rem;
             -webkit-overflow-scrolling: touch;
-            scrollbar-width: none; 
-            transition: none; 
+            scrollbar-width: none;
+            transition: none;
         }
         .hero-case-row::-webkit-scrollbar {
             display: none;
         }
-        .hero-case-row.is-one, 
+        .hero-case-row.is-one,
         .hero-case-row.is-two {
             animation: none !important;
         }
-        
-        /* Efek Mengintip (Peeking) */
         .hero-case-item {
-            width: 85vw !important; 
+            width: 85vw !important;
             max-width: 320px;
             scroll-snap-align: start;
         }
     }
 
-    /* Desain Kartu */
     .hero-case-item {
         position: relative;
         flex: 0 0 auto !important;
@@ -258,9 +230,9 @@
     }
 
     @media (min-width: 1024px) {
-        .hero-case-item { 
-            width: 320px; 
-            height: 400px; 
+        .hero-case-item {
+            width: 320px;
+            height: 400px;
         }
     }
 
@@ -300,7 +272,7 @@
         word-wrap: break-word;
         overflow-wrap: break-word;
     }
-    
+
     .hero-case-content h3 {
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -328,8 +300,7 @@
         margin-top: 0.5rem;
         align-self: flex-start;
     }
-    
-    /* Empty state card */
+
     .gallery-empty-state {
         border: 1px dashed var(--color-line, #cbd5e1);
         border-radius: 1rem;
@@ -389,32 +360,45 @@
 ═══════════════════════════════════════════════════════════════ --}}
 @php
     $homeStats = [
-        ['img' => 'vehicle-car.png', 'target' => '200', 'suffix' => 'k', 'suffixColor' => 'text-[#ec2029]', 'label' => 'Vehicle Capacity'],
-        ['img' => 'vehicle.png',     'target' => '600', 'suffix' => 'k', 'suffixColor' => 'text-[#ec2029]', 'label' => 'Expansion Target'],
-        ['img' => 'berth.png',       'target' => '300', 'suffix' => 'm', 'suffixColor' => 'text-slate-400', 'label' => 'Berth Length'],
-        ['img' => 'terminal.png',    'target' => '800', 'suffix' => 'k', 'suffixColor' => 'text-slate-400', 'label' => 'Terminal Infrastructure', 'prefix' => '±'],
+        [
+            'target' => '200', 'unit' => 'k units', 'label' => 'Vehicle Capacity',
+            'icon'   => '<path d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>',
+        ],
+        [
+            'target' => '600', 'unit' => 'k units', 'label' => 'Expansion Target',
+            'icon'   => '<path d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>',
+        ],
+        [
+            'target' => '300', 'unit' => 'm', 'label' => 'Berth Length',
+            'icon'   => '<path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>',
+        ],
+        [
+            'target' => '800', 'unit' => 'k m²', 'label' => 'Terminal Area', 'prefix' => '±',
+            'icon'   => '<path d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/>',
+        ],
     ];
 @endphp
 
-<section class="stats-strip stats-strip-container max-w-7xl mx-auto px-4 sm:px-6 relative z-20" data-aos="fade-up">
-    <div class="stats-card-main p-6 sm:p-10 grid grid-cols-2 md:grid-cols-4 gap-y-8 sm:gap-y-0">
-        @foreach($homeStats as $i => $s)
-            @if($i > 0)
-                <div class="hidden md:block absolute top-1/4 bottom-1/4 w-[1px] stat-divider" style="left: {{ 25 * $i }}%;"></div>
-            @endif
-
-            <div class="stat-item text-center px-3 sm:px-4 relative flex flex-col items-center">
-                <div class="w-12 h-12 rounded-xl {{ $i % 2 === 0 ? 'bg-[#26347a]/10' : 'bg-[#ec2029]/10' }} flex items-center justify-center mb-3 shadow-inner">
-                    <img src="{{ asset('assets/images/' . $s['img']) }}" alt="" class="w-6 h-6 object-contain">
+<section class="stats-strip-container max-w-7xl mx-auto px-4 sm:px-6 relative z-20" data-aos="fade-up">
+    <div class="bg-white rounded-2xl ring-1 ring-slate-200 shadow-[0_20px_40px_-20px_rgba(15,23,42,0.18)] p-6 sm:p-8
+                grid grid-cols-2 md:grid-cols-4 gap-y-8 md:gap-y-0 md:divide-x md:divide-slate-200">
+        @foreach($homeStats as $s)
+            <div class="px-2 md:px-8 md:first:pl-2 md:last:pr-2">
+                <div class="flex items-center gap-2 text-slate-500">
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                         stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        {!! $s['icon'] !!}
+                    </svg>
+                    <span class="text-xs sm:text-sm font-medium">{{ $s['label'] }}</span>
                 </div>
-                <p class="text-3xl sm:text-5xl font-extrabold text-[#26347a] mb-1 tracking-tight">
+                <p class="mt-3 flex items-baseline gap-1 text-[#26347a] tabular-nums">
                     @if(!empty($s['prefix']))
-                        <span class="text-slate-400 text-2xl mr-0.5">{{ $s['prefix'] }}</span>
+                        <span class="text-xl sm:text-2xl font-semibold text-slate-400">{{ $s['prefix'] }}</span>
                     @endif
-                    <span class="stat-number" data-target="{{ $s['target'] }}">{{ $s['target'] }}</span>
-                    <span class="{{ $s['suffixColor'] }} text-xl sm:text-2xl font-bold ml-0.5">{{ $s['suffix'] }}</span>
+                    <span class="stat-number text-4xl sm:text-5xl font-extrabold tracking-tight leading-none"
+                          data-target="{{ $s['target'] }}">{{ $s['target'] }}</span>
+                    <span class="text-sm sm:text-base font-semibold text-slate-400">{{ $s['unit'] }}</span>
                 </p>
-                <p class="text-slate-500 text-xs sm:text-sm font-semibold uppercase tracking-wider">{{ $s['label'] }}</p>
             </div>
         @endforeach
     </div>
@@ -481,35 +465,32 @@
         </p>
     </div>
 
-    {{-- Container Full-Width untuk Efek Marquee --}}
     <div class="w-full relative">
-        
-        {{-- FITUR BARU: Petunjuk Geser Khusus HP --}}
+
+        {{-- Petunjuk geser khusus HP --}}
         <div id="swipeHint" class="md:hidden flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-slate-500 animate-pulse transition-opacity duration-500">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-            <span>Geser untuk melihat gambar lainnya</span>
+            <span>Swipe to see other images</span>
         </div>
 
         @php
             $galleryCount = $terminalGallery->count();
-            
-            // Bagi data menjadi dua baris
+
             $halfCount = ceil($galleryCount / 2);
             $rowOne = $terminalGallery->slice(0, $halfCount);
             $rowTwo = $terminalGallery->slice($halfCount);
 
-            // Fungsi helper untuk duplikasi data (3x lipat) agar tidak ada ruang kosong
             $renderRow = function($items, $rowClass) {
                 if ($items->isEmpty()) return;
-                $duplicatedItems = $items->concat($items)->concat($items); 
+                $duplicatedItems = $items->concat($items)->concat($items);
                 echo '<div class="hero-case-row ' . $rowClass . '">';
                 foreach ($duplicatedItems as $index => $item) {
                     echo '<div class="hero-case-item">';
                     echo '  <div class="hero-case-gradient"></div>';
-                    echo '  <img src="' . $item->image_url . '" alt="' . $item->title . '" loading="lazy">';
+                    echo '  <img src="' . e($item->image_url) . '" alt="' . e($item->title) . '" loading="lazy">';
                     echo '  <div class="hero-case-content">';
-                    echo '      <h3 class="text-lg font-bold leading-snug line-clamp-2">' . $item->title . '</h3>';
-                    echo '      <p class="text-xs text-gray-300 line-clamp-2">' . $item->description . '</p>';
+                    echo '      <h3 class="text-lg font-bold leading-snug line-clamp-2">' . e($item->title) . '</h3>';
+                    echo '      <p class="text-xs text-gray-300 line-clamp-2">' . e($item->description) . '</p>';
                     echo '      <div class="hero-case-tag bg-white/20 backdrop-blur-sm">Gallery</div>';
                     echo '  </div>';
                     echo '</div>';
@@ -520,10 +501,8 @@
 
         @if($galleryCount > 0)
             <div class="hero-case-wrapper" id="galleryScrollArea">
-                {{-- Baris Kiri --}}
                 @php $renderRow($rowOne, 'is-one'); @endphp
-                
-                {{-- Baris Kanan --}}
+
                 @if($rowTwo->isNotEmpty())
                     @php $renderRow($rowTwo, 'is-two'); @endphp
                 @else
@@ -675,7 +654,6 @@
     </div>
 </section>
 
-
 {{-- ═══════════════════════════════════════════════════════════════
      7. MAP & GOOGLE ADDRESS
 ═══════════════════════════════════════════════════════════════ --}}
@@ -690,21 +668,20 @@
             <p class="text-slate-600 leading-relaxed text-sm">
                 Situated within the Patimban National Strategic Project zone in Subang Regency, offering optimized transit routes for automotive manufacturers.
             </p>
-            <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 shadow-sm">
-                <div class="w-10 h-10 rounded-lg bg-red-600/10 text-red-600 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                </div>
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 ring-1 ring-slate-200">
+                <svg class="w-5 h-5 text-slate-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
+                    <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
                 <div>
-                    <h5 class="font-bold text-slate-900 mb-1 text-sm">Port Location</h5>
+                    <h5 class="font-semibold text-slate-900 mb-1 text-sm">Port Location</h5>
                     <p class="text-slate-600 text-xs leading-relaxed">Patimban Port, Pusakanagara, Subang Regency, West Java, Indonesia</p>
                 </div>
             </div>
         </div>
 
-      <div class="lg:col-span-7 location-reveal rounded-2xl overflow-hidden shadow-lg border border-slate-200 h-80 md:h-[420px] bg-slate-100" data-aos="fade-left">
+        <div class="lg:col-span-7 location-reveal rounded-2xl overflow-hidden shadow-lg border border-slate-200 h-80 md:h-[420px] bg-slate-100" data-aos="fade-left">
             <iframe
                 src="https://www.google.com/maps?q=Pelabuhan+Patimban,+Subang,+Jawa+Barat&z=15&t=k&output=embed"
                 class="w-full h-full"
@@ -809,16 +786,14 @@ window.initHomeScripts = function() {
     ═══════════════════════════════════════════════════════════════ */
     const gallerySection = document.getElementById('gallerySection');
     const galleryScrollArea = document.getElementById('galleryScrollArea');
-    
-    // Sembunyikan petunjuk geser setelah user swipe galeri
+
     const swipeHint = document.getElementById('swipeHint');
     if (galleryScrollArea && swipeHint) {
         galleryScrollArea.addEventListener('touchstart', function() {
             swipeHint.style.opacity = '0';
             setTimeout(() => { swipeHint.style.display = 'none'; }, 500);
         }, { once: true });
-        
-        // Fallback untuk scroll manual pakai mouse
+
         galleryScrollArea.addEventListener('scroll', function() {
             if (swipeHint.style.display !== 'none') {
                 swipeHint.style.opacity = '0';
@@ -830,70 +805,45 @@ window.initHomeScripts = function() {
     if (gallerySection && galleryScrollArea) {
         const rowOne = galleryScrollArea.querySelector('.is-one');
         const rowTwo = galleryScrollArea.querySelector('.is-two');
-        
+
         let isHovering = false;
 
         if (rowOne) rowOne.classList.add('is-auto-animate');
         if (rowTwo) rowTwo.classList.add('is-auto-animate');
 
-        // Kursor masuk: Hentikan animasi otomatis & siapkan parallax
         galleryScrollArea.addEventListener('mouseenter', () => {
             isHovering = true;
-            
-            if (rowOne) {
-                const style = window.getComputedStyle(rowOne);
-                const matrix = new WebKitCSSMatrix(style.transform);
-                rowOne.classList.remove('is-auto-animate');
-                rowOne.style.transition = 'none';
-                rowOne.style.transform = `translateX(${matrix.m41}px)`;
+
+            [rowOne, rowTwo].forEach(row => {
+                if (!row) return;
+                const matrix = new WebKitCSSMatrix(window.getComputedStyle(row).transform);
+                row.classList.remove('is-auto-animate');
+                row.style.transition = 'none';
+                row.style.transform = `translateX(${matrix.m41}px)`;
                 requestAnimationFrame(() => {
-                    rowOne.style.transition = 'transform 0.1s linear';
+                    row.style.transition = 'transform 0.1s linear';
                 });
-            }
-            
-            if (rowTwo) {
-                const style = window.getComputedStyle(rowTwo);
-                const matrix = new WebKitCSSMatrix(style.transform);
-                rowTwo.classList.remove('is-auto-animate');
-                rowTwo.style.transition = 'none';
-                rowTwo.style.transform = `translateX(${matrix.m41}px)`;
-                requestAnimationFrame(() => {
-                    rowTwo.style.transition = 'transform 0.1s linear';
-                });
-            }
+            });
         });
 
-        // Kursor keluar: Kembalikan ke animasi otomatis
         galleryScrollArea.addEventListener('mouseleave', () => {
             isHovering = false;
-            
-            if (rowOne) {
-                rowOne.style.transform = ''; 
-                rowOne.style.transition = '';
-                rowOne.classList.add('is-auto-animate');
-            }
-            if (rowTwo) {
-                rowTwo.style.transform = ''; 
-                rowTwo.style.transition = '';
-                rowTwo.classList.add('is-auto-animate');
-            }
+
+            [rowOne, rowTwo].forEach(row => {
+                if (!row) return;
+                row.style.transform = '';
+                row.style.transition = '';
+                row.classList.add('is-auto-animate');
+            });
         });
 
-        // Logika Parallax (Murni dihitung dari posisi Scroll)
         function updateGalleryParallax() {
             if (window.innerWidth >= 1024 && isHovering) {
-                // Dapatkan posisi tengah layar (viewport)
                 const viewportCenter = window.innerHeight / 2;
                 const rect = gallerySection.getBoundingClientRect();
-                
-                // Berapa jarak section dari tengah layar?
                 const distanceFromCenter = (rect.top + rect.height / 2) - viewportCenter;
-                
-                // Kalikan dengan kecepatan parallax (misal 0.3)
-                let translateX = distanceFromCenter * 0.3;
 
-                // CLAMP: Kunci pergerakan maksimal hanya 400px ke kiri/kanan
-                // Ini memastikan gambar tidak pernah melewati batas dan menyisakan ruang kosong
+                let translateX = distanceFromCenter * 0.3;
                 translateX = Math.max(-400, Math.min(400, translateX));
 
                 if (rowOne) rowOne.style.transform = `translateX(${translateX}px)`;
@@ -1066,10 +1016,10 @@ window.initHomeScripts = function() {
                     opacity: 1,
                     className: 'custom-tooltip'
                 })
-                .bindPopup(popupContent, { 
-                    closeButton: true, 
+                .bindPopup(popupContent, {
+                    closeButton: true,
                     maxWidth: 260,
-                    autoPan: true 
+                    autoPan: true
                 })
                 .addTo(markersLayer);
 
@@ -1107,8 +1057,7 @@ window.initHomeScripts = function() {
 
     function setActiveRoute(category) {
         filterButtons.forEach(btn => {
-            const isActive = btn.dataset.route === category;
-            btn.classList.toggle('is-active', isActive);
+            btn.classList.toggle('is-active', btn.dataset.route === category);
         });
 
         markerRefs.forEach(({ marker, category: cat }) => {
