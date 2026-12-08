@@ -66,7 +66,7 @@
             opacity: 1; 
             width: 100%;
         }
-        /* Tambahkan overlay gelap transparan agar teks putih mudah dibaca */
+        /* Overlay gelap transparan agar teks putih mudah dibaca */
         .pict-hero::before {
             content: '';
             position: absolute;
@@ -190,7 +190,6 @@
         gap: 1.5rem;
         width: max-content;
         will-change: transform;
-        /* Transisi halus */
         transition: transform 0.1s linear; 
     }
 
@@ -206,14 +205,14 @@
 
     @keyframes slide-left {
         0% { transform: translateX(0); }
-        100% { transform: translateX(-33.333%); } /* 3 set gambar */
+        100% { transform: translateX(-33.333%); }
     }
     @keyframes slide-right {
         0% { transform: translateX(-33.333%); }
         100% { transform: translateX(0); }
     }
 
-    /* Pengaturan untuk Mobile */
+    /* PERBAIKAN: Pengaturan Galeri untuk Mobile (Swipe + Peeking) */
     @media (max-width: 1023px) {
         .hero-case-wrapper {
             mask-image: none !important;
@@ -224,7 +223,9 @@
             width: 100%;
             overflow-x: auto !important;
             scroll-snap-type: x mandatory;
-            padding-bottom: 1rem;
+            padding-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none; 
             transition: none; 
@@ -236,17 +237,22 @@
         .hero-case-row.is-two {
             animation: none !important;
         }
+        
+        /* Efek Mengintip (Peeking) */
+        .hero-case-item {
+            width: 85vw !important; 
+            max-width: 320px;
+            scroll-snap-align: start;
+        }
     }
 
     /* Desain Kartu */
     .hero-case-item {
         position: relative;
         flex: 0 0 auto !important;
-        width: 280px;
         height: 360px;
         border-radius: 1.25rem;
         overflow: hidden;
-        scroll-snap-align: start;
         box-shadow: 0 4px 20px rgba(0,0,0,0.08);
         background-color: #e2e8f0;
     }
@@ -295,7 +301,6 @@
         overflow-wrap: break-word;
     }
     
-    /* Potong teks maksimal 2 baris */
     .hero-case-content h3 {
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -477,7 +482,14 @@
     </div>
 
     {{-- Container Full-Width untuk Efek Marquee --}}
-    <div class="w-full">
+    <div class="w-full relative">
+        
+        {{-- FITUR BARU: Petunjuk Geser Khusus HP --}}
+        <div id="swipeHint" class="md:hidden flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-slate-500 animate-pulse transition-opacity duration-500">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            <span>Geser untuk melihat gambar lainnya</span>
+        </div>
+
         @php
             $galleryCount = $terminalGallery->count();
             
@@ -798,6 +810,23 @@ window.initHomeScripts = function() {
     const gallerySection = document.getElementById('gallerySection');
     const galleryScrollArea = document.getElementById('galleryScrollArea');
     
+    // Sembunyikan petunjuk geser setelah user swipe galeri
+    const swipeHint = document.getElementById('swipeHint');
+    if (galleryScrollArea && swipeHint) {
+        galleryScrollArea.addEventListener('touchstart', function() {
+            swipeHint.style.opacity = '0';
+            setTimeout(() => { swipeHint.style.display = 'none'; }, 500);
+        }, { once: true });
+        
+        // Fallback untuk scroll manual pakai mouse
+        galleryScrollArea.addEventListener('scroll', function() {
+            if (swipeHint.style.display !== 'none') {
+                swipeHint.style.opacity = '0';
+                setTimeout(() => { swipeHint.style.display = 'none'; }, 500);
+            }
+        }, { once: true });
+    }
+
     if (gallerySection && galleryScrollArea) {
         const rowOne = galleryScrollArea.querySelector('.is-one');
         const rowTwo = galleryScrollArea.querySelector('.is-two');
