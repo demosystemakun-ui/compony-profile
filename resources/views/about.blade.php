@@ -97,6 +97,19 @@
     .pict-about .stat-card:nth-child(4) { border-radius: 1rem 2.25rem 2.25rem 2.25rem; background: #e3eefb;          transform: translateY(8px) rotate(-1deg); }
     .pict-about .stat-card:hover { transform: translateY(-6px) rotate(0deg); box-shadow: 0 26px 48px -18px rgba(12,28,54,.32); }
 
+    /* PERBAIKAN MOBILE: Matikan efek miring di HP agar rapi */
+    @media (max-width: 640px) {
+        .pict-about .stat-card,
+        .pict-about .stat-card:nth-child(1),
+        .pict-about .stat-card:nth-child(2),
+        .pict-about .stat-card:nth-child(3),
+        .pict-about .stat-card:nth-child(4) {
+            transform: none !important;
+            translate: none !important;
+            border-radius: 1.25rem !important;
+        }
+    }
+
     /* ---------- Kapasitas ---------- */
     .pict-about .capacity-track { background: #dbe6f2; }
     .pict-about .capacity-fill {
@@ -231,7 +244,7 @@
 @endpush
 
 @section('content')
-<div class="pict-about">
+<div class="pict-about pb-24 lg:pb-0"> {{-- Tambahan pb-24 agar tidak tertutup bottom nav --}}
 
     {{-- 1. Hero --}}
     <section class="relative isolate overflow-hidden bg-[#0c1c36]">
@@ -245,12 +258,13 @@
         <div class="blob -z-10 -right-24 top-10 h-72 w-72 bg-[#ec2029]/25 blur-3xl" aria-hidden="true"></div>
         <div class="blob -z-10 -left-20 bottom-24 h-60 w-60 bg-sky-300/20 blur-3xl" aria-hidden="true"></div>
 
-        <div class="hero-in mx-auto flex min-h-[600px] max-w-6xl flex-col justify-end px-6 pb-36 pt-36 sm:px-8 sm:pb-44 sm:pt-40 lg:min-h-[680px] lg:pb-52">
-            <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        {{-- PERBAIKAN: justify-center untuk HP, min-h dikurangi --}}
+        <div class="hero-in mx-auto flex min-h-[50vh] max-w-6xl flex-col justify-center px-6 pb-24 pt-32 sm:min-h-[600px] sm:justify-end sm:px-8 sm:pb-44 sm:pt-40 lg:min-h-[680px] lg:pb-52">
+            <h1 class="max-w-3xl text-center sm:text-left text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
                 The vehicle terminal at Patimban Port
             </h1>
 
-            <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-100/90 sm:text-lg">
+            <p class="mt-5 max-w-xl text-center sm:text-left text-base leading-relaxed text-slate-100/90 sm:text-lg">
                 PT Patimban International Car Terminal (PICT) has operated the terminal since December 2021, handling vehicle imports and exports for Indonesia's automotive industry.
             </p>
         </div>
@@ -283,7 +297,7 @@
     @endphp
 
     <section class="relative z-10 bg-[#eef5fb] px-6 pb-8 sm:px-8">
-        <div class="mx-auto -mt-24 max-w-6xl sm:-mt-28 lg:-mt-32">
+        <div class="mx-auto -mt-16 max-w-6xl sm:-mt-28 lg:-mt-32">
             <dl class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
                 @foreach($facts as $fact)
                     <div class="stat-card p-5 sm:p-7">
@@ -412,8 +426,10 @@
             @endphp
 
             <div class="mt-14 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-                <div class="order-2 lg:order-1 lg:col-span-5">
-                    <div id="ownershipChart" class="relative mx-auto aspect-square w-full max-w-[300px] rounded-full bg-white p-3 shadow-[0_24px_50px_-24px_rgba(12,28,54,.45)]" aria-hidden="true">
+                {{-- Chart: Urutan 2 di HP (bawah), 1 di Desktop (kiri) --}}
+                <div class="order-2 lg:order-1 lg:col-span-5 mt-4 lg:mt-0">
+                    {{-- PERBAIKAN MOBILE: Ukuran max-w dikecilkan di HP --}}
+                    <div id="ownershipChart" class="relative mx-auto aspect-square w-full max-w-[220px] sm:max-w-[300px] rounded-full bg-white p-3 shadow-[0_24px_50px_-24px_rgba(12,28,54,.45)]" aria-hidden="true">
                         <svg viewBox="0 0 42 42" class="h-full w-full -rotate-90">
                             <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#e8eef5" stroke-width="{{ $capWidth }}"></circle>
                             @foreach($shareholders as $company)
@@ -430,12 +446,13 @@
 
                         <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-12 text-center">
                             <span id="chartLabel" class="text-xs font-semibold text-slate-500">Ownership</span>
-                            <span id="chartValue" class="mt-1 text-4xl font-extrabold tabular-nums tracking-tight text-slate-900">100%</span>
+                            <span id="chartValue" class="mt-1 text-3xl sm:text-4xl font-extrabold tabular-nums tracking-tight text-slate-900">100%</span>
                             <span id="chartNote" class="mt-1 text-xs text-slate-500">4 shareholders</span>
                         </div>
                     </div>
                 </div>
 
+                {{-- List: Urutan 1 di HP (atas), 2 di Desktop (kanan) --}}
                 <div class="order-1 lg:order-2 lg:col-span-7">
                     <ul id="shareholderList" class="space-y-3">
                         @foreach($shareholders as $company)
@@ -446,18 +463,19 @@
                                    data-shareholder="{{ $company['id'] }}"
                                    data-name="{{ $company['name'] }}"
                                    data-share="{{ $company['share'] }}">
-                                    <span class="flex items-center gap-4">
-                                        <span class="flex h-12 w-16 shrink-0 items-center justify-center rounded-2xl bg-slate-50">
+                                    <span class="flex items-center gap-3 sm:gap-4">
+                                        {{-- PERBAIKAN MOBILE: Kotak logo sedikit dikecilkan di HP --}}
+                                        <span class="flex h-10 w-14 sm:h-12 sm:w-16 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-slate-50">
                                             <img src="{{ asset($company['logo']) }}"
                                                  alt="" width="112" height="32"
                                                  loading="lazy" decoding="async"
-                                                 class="shareholder-logo max-h-8 w-auto max-w-[3rem] object-contain">
+                                                 class="shareholder-logo max-h-6 sm:max-h-8 w-auto max-w-[2.5rem] sm:max-w-[3rem] object-contain">
                                         </span>
                                         <span class="min-w-0 flex-1">
                                             <span class="block truncate text-sm font-bold text-slate-900">{{ $company['name'] }}</span>
                                             <span class="block text-xs text-slate-500">{{ $company['sector'] }}</span>
                                         </span>
-                                        <span class="shrink-0 text-xl font-extrabold tabular-nums text-slate-900">{{ $company['share'] }}%</span>
+                                        <span class="shrink-0 text-lg sm:text-xl font-extrabold tabular-nums text-slate-900">{{ $company['share'] }}%</span>
                                     </span>
                                     <span class="share-bar mt-3 block rounded-full" aria-hidden="true">
                                         <span class="rounded-full" style="width: {{ $company['share'] }}%; background: {{ $company['color'] }}"></span>
