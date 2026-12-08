@@ -16,8 +16,8 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-        <!-- Tailwind CSS via CDN -->
-        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- 1. HAPUS TAILWIND CDN, GANTI DENGAN VITE -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         <style>
             :root { --admin-tab-h: 64px; }
@@ -64,13 +64,16 @@
     <body class="font-sans antialiased bg-[#f6f9fc] text-gray-900">
 
         @php
-            try {
-                $__unreadContact = \Illuminate\Support\Facades\Schema::hasTable('contact_messages')
-                    ? \App\Models\ContactMessage::where('is_read', false)->count()
-                    : 0;
-            } catch (\Throwable $e) {
-                $__unreadContact = 0;
-            }
+            // 2. BUNGKUS QUERY DENGAN CACHE AGAR TIDAK LEMOT
+            $__unreadContact = \Illuminate\Support\Facades\Cache::remember('unread_contact_count', 60, function() {
+                try {
+                    return \Illuminate\Support\Facades\Schema::hasTable('contact_messages')
+                        ? \App\Models\ContactMessage::where('is_read', false)->count()
+                        : 0;
+                } catch (\Throwable $e) {
+                    return 0;
+                }
+            });
 
             $__isSuperAdmin = auth()->check() && auth()->user()->isSuperAdmin();
 
@@ -164,7 +167,6 @@
         <div id="adminShell" class="flex min-h-dvh lg:h-screen lg:overflow-hidden overflow-x-clip">
 
             {{-- SIDEBAR (DESKTOP ONLY) --}}
-            {{-- Menggunakan hidden lg:flex agar mutlak tidak muncul di HP --}}
             <aside id="sidebar"
                    aria-label="Sidebar Navigation"
                    class="hidden lg:flex w-64 flex-col shrink-0 bg-[#0A2540] text-white lg:static lg:inset-0">
@@ -245,8 +247,6 @@
                 {{-- TOP HEADER --}}
                 <header class="bg-white border-b border-gray-200 min-h-16 shrink-0 z-30 flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-3 shadow-sm">
                     <div class="flex items-center gap-3 min-w-0">
-                        {{-- Tombol Hamburger (Sidebar Toggle) DIHAPUS karena sidebar hanya untuk desktop --}}
-
                         <div class="min-w-0">
                             @isset($header)
                                 {{ $header }}
