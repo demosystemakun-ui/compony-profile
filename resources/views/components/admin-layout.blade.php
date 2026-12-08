@@ -163,25 +163,17 @@
 
         <div id="adminShell" class="flex min-h-dvh lg:h-screen lg:overflow-hidden overflow-x-clip">
 
-            {{-- SIDEBAR --}}
+            {{-- SIDEBAR (DESKTOP ONLY) --}}
+            {{-- Menggunakan hidden lg:flex agar mutlak tidak muncul di HP --}}
             <aside id="sidebar"
                    aria-label="Sidebar Navigation"
-                   class="fixed inset-y-0 left-0 z-50 w-64 bg-[#0A2540] text-white transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 transition-transform duration-300 ease-in-out flex flex-col shrink-0">
+                   class="hidden lg:flex w-64 flex-col shrink-0 bg-[#0A2540] text-white lg:static lg:inset-0">
 
-                <div class="flex items-center justify-between lg:justify-center h-16 px-4 bg-[#081c30] border-b border-white/10 shrink-0">
+                <div class="flex items-center justify-center h-16 px-4 bg-[#081c30] border-b border-white/10 shrink-0">
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-2">
                         <img src="{{ asset('assets/images/pict.png') }}" alt="PICT Logo" class="h-8 w-auto object-contain" />
                         <span class="font-bold text-lg tracking-wider">PICT Admin</span>
                     </a>
-
-                    <button type="button"
-                            id="sidebarClose"
-                            aria-label="Tutup sidebar"
-                            class="lg:hidden p-1.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/10">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
                 </div>
 
                 <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
@@ -250,14 +242,10 @@
             {{-- MAIN CONTENT AREA --}}
             <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:overflow-hidden relative">
 
-                {{-- SINGLE TOP HEADER (MENYATUKAN JUDUL HALAMAN & PROFIL) --}}
+                {{-- TOP HEADER --}}
                 <header class="bg-white border-b border-gray-200 min-h-16 shrink-0 z-30 flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-3 shadow-sm">
                     <div class="flex items-center gap-3 min-w-0">
-                        <button type="button" id="sidebarToggle" class="lg:hidden p-2 rounded-md text-gray-500 hover:bg-gray-100 focus:outline-none shrink-0">
-                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                            </svg>
-                        </button>
+                        {{-- Tombol Hamburger (Sidebar Toggle) DIHAPUS karena sidebar hanya untuk desktop --}}
 
                         <div class="min-w-0">
                             @isset($header)
@@ -314,9 +302,6 @@
                         </div>
                     </div>
                 </header>
-
-                {{-- Overlay (Mobile Sidebar) --}}
-                <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
 
                 {{-- Page Content --}}
                 <main id="adminMainScroll" class="flex-1 min-w-0 lg:overflow-y-auto bg-[#f6f9fc] p-4 sm:p-6 lg:p-8">
@@ -414,29 +399,9 @@
             </svg>
         </button>
 
-        {{-- SCRIPT: SIDEBAR, MORE SHEET, DROPDOWN & BACK TO TOP --}}
+        {{-- SCRIPT: MORE SHEET, DROPDOWN & BACK TO TOP --}}
         <script>
             document.addEventListener('DOMContentLoaded', () => {
-                const sidebar = document.getElementById('sidebar');
-                const toggleBtn = document.getElementById('sidebarToggle');
-                const closeBtn = document.getElementById('sidebarClose');
-                const overlay = document.getElementById('sidebarOverlay');
-
-                function toggleSidebar(forceClose = false) {
-                    if (!sidebar || !overlay) return;
-                    if (forceClose) {
-                        sidebar.classList.add('-translate-x-full');
-                        overlay.classList.add('hidden');
-                        return;
-                    }
-                    sidebar.classList.toggle('-translate-x-full');
-                    overlay.classList.toggle('hidden');
-                }
-
-                if (toggleBtn) toggleBtn.addEventListener('click', () => toggleSidebar(false));
-                if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(true));
-                if (overlay) overlay.addEventListener('click', () => toggleSidebar(true));
-
                 // Desktop Profile Dropdown
                 const profileBtn = document.getElementById('profileDropdownBtn');
                 const profileMenu = document.getElementById('profileDropdownMenu');
