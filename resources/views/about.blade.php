@@ -427,7 +427,7 @@
 
             <div class="mt-14 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
                 {{-- Chart: Urutan 2 di HP (bawah), 1 di Desktop (kiri) --}}
-                <div class="order-2 lg:order-1 lg:col-span-5 mt-4 lg:mt-0">
+                <div class="order-2 lg:order-1 lg:col-span-5 mt-6 lg:mt-0 mb-12 lg:mb-0">
                     {{-- PERBAIKAN MOBILE: Ukuran max-w dikecilkan di HP --}}
                     <div id="ownershipChart" class="relative mx-auto aspect-square w-full max-w-[220px] sm:max-w-[300px] rounded-full bg-white p-3 shadow-[0_24px_50px_-24px_rgba(12,28,54,.45)]" aria-hidden="true">
                         <svg viewBox="0 0 42 42" class="h-full w-full -rotate-90">
@@ -453,30 +453,36 @@
                 </div>
 
                 {{-- List: Urutan 1 di HP (atas), 2 di Desktop (kanan) --}}
-                <div class="order-1 lg:order-2 lg:col-span-7">
-                    <ul id="shareholderList" class="space-y-3">
+                {{-- PERBAIKAN: Tambahkan w-full dan min-w-0 di sini --}}
+                <div class="order-1 lg:order-2 lg:col-span-7 w-full min-w-0">
+                    <ul id="shareholderList" class="space-y-3 w-full">
                         @foreach($shareholders as $company)
-                            <li>
+                            <li class="w-full">
+                                {{-- PERBAIKAN: Tambahkan w-full dan overflow-hidden pada tag <a> --}}
                                 <a href="{{ $company['url'] }}"
                                    target="_blank" rel="noopener noreferrer"
-                                   class="shareholder-row block px-4 py-4 sm:px-5"
+                                   class="shareholder-row block px-4 py-4 sm:px-5 w-full overflow-hidden"
                                    data-shareholder="{{ $company['id'] }}"
                                    data-name="{{ $company['name'] }}"
                                    data-share="{{ $company['share'] }}">
-                                    <span class="flex items-center gap-3 sm:gap-4">
-                                        {{-- PERBAIKAN MOBILE: Kotak logo sedikit dikecilkan di HP --}}
+                                    <span class="flex items-center gap-3 sm:gap-4 w-full">
+                                        
                                         <span class="flex h-10 w-14 sm:h-12 sm:w-16 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-slate-50">
                                             <img src="{{ asset($company['logo']) }}"
                                                  alt="" width="112" height="32"
                                                  loading="lazy" decoding="async"
                                                  class="shareholder-logo max-h-6 sm:max-h-8 w-auto max-w-[2.5rem] sm:max-w-[3rem] object-contain">
                                         </span>
+                                        
+                                        {{-- min-w-0 penting agar teks truncate berfungsi di dalam flexbox --}}
                                         <span class="min-w-0 flex-1">
                                             <span class="block truncate text-sm font-bold text-slate-900">{{ $company['name'] }}</span>
                                             <span class="block text-xs text-slate-500">{{ $company['sector'] }}</span>
                                         </span>
+                                        
                                         <span class="shrink-0 text-lg sm:text-xl font-extrabold tabular-nums text-slate-900">{{ $company['share'] }}%</span>
                                     </span>
+                                    
                                     <span class="share-bar mt-3 block rounded-full" aria-hidden="true">
                                         <span class="rounded-full" style="width: {{ $company['share'] }}%; background: {{ $company['color'] }}"></span>
                                     </span>
