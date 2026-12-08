@@ -598,7 +598,7 @@
                     </div>
                 </div>
             @empty
-                <div class="w-full text-center py-10 text-slate-400">Belum ada data galeri. Silakan tambahkan melalui Admin Panel.</div>
+                <div class="w-full text-center py-10 text-slate-400">No galleries available yet.</div>
             @endforelse
         </div>
     </div>
