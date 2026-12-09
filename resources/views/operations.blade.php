@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Operations — PT Patimban International Car Terminal')
@@ -175,8 +174,55 @@
     ::-webkit-scrollbar-thumb { background: #b8c9dc; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #93abc6; }
 
+    /* ═══ IKON LEBIH HIDUP ═══ */
+    @keyframes blob {
+        0%,100% { border-radius: 42% 58% 55% 45% / 50% 45% 55% 50%; }
+        50%     { border-radius: 58% 42% 45% 55% / 45% 55% 45% 55%; }
+    }
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes pulseRing {
+        0%   { box-shadow: 0 0 0 0 rgba(236,32,41,.35); }
+        70%  { box-shadow: 0 0 0 12px rgba(236,32,41,0); }
+        100% { box-shadow: 0 0 0 0 rgba(236,32,41,0); }
+    }
+
+    /* Gelembung ikon organik (kartu cuaca) */
+    .icon-bubble {
+        display: flex; align-items: center; justify-content: center;
+        animation: blob 9s ease-in-out infinite;
+    }
+    .icon-bubble svg { transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+    .weather-card { transition: transform .35s cubic-bezier(.22,1,.36,1), background-color .3s ease; }
+    .weather-card:hover { transform: translateY(-4px); background-color: rgba(30,41,59,.8); }
+    .weather-card:hover .icon-bubble svg { transform: rotate(-12deg) scale(1.15); }
+
+    /* Chip parameter maritim */
+    .chip { transition: transform .3s cubic-bezier(.34,1.56,.64,1), background-color .2s ease; }
+    .chip:hover { transform: translateY(-2px); background-color: rgba(30,41,59,.95); }
+    .chip svg { flex: none; opacity: .75; }
+    #marine-wind-arrow, #marine-current-arrow { transition: transform 1s cubic-bezier(.34,1.56,.64,1); }
+
+    /* Why PICT: bentuk blob bernapas + ikon melayang pelan */
+    .why-icon { animation: blob 11s ease-in-out infinite; }
+    .why-item:nth-child(2) .why-icon { animation-delay: -3.5s; }
+    .why-item:nth-child(3) .why-icon { animation-delay: -7s; }
+    .why-icon img { animation: floaty 5s ease-in-out infinite; }
+    .why-item:nth-child(2) .why-icon img { animation-delay: -1.7s; }
+    .why-item:nth-child(3) .why-icon img { animation-delay: -3.3s; }
+
+    /* Langkah operasi: denyut lembut pada tahap aktif */
+    .flow-btn.active .node-indicator { animation: pulseRing 2.2s ease-out infinite; }
+
+    /* Kartu kargo: ikon sedikit "mengangguk" saat hover */
+    .cargo-card img { transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+    .cargo-card:hover img { transform: rotate(-6deg) scale(1.1); }
+
+    /* Emoji ramalan cuaca melayang */
+    .forecast-emoji { display: inline-block; animation: floaty 4.5s ease-in-out infinite; }
+
     @media (prefers-reduced-motion: reduce) {
         .hero-in > *, .wave-back, .wave-front, .fade-content { animation: none !important; }
+        .icon-bubble, .why-icon, .why-icon img, .forecast-emoji, .flow-btn.active .node-indicator { animation: none !important; }
         .stat-card, .why-icon, .cargo-card, .gallery-card, .btn-soft, .flow-btn .node-indicator { transition: none !important; }
     }
 </style>
@@ -283,21 +329,21 @@
 
         @php
             $weatherCards = [
-                ['id' => 'weather-temp',     'subId' => 'weather-temp-sub',     'label' => 'Temperature',  'default' => '-- °C',    'sub' => 'Patimban Harbor Area',   'iconColor' => 'text-amber-400',   'icon' => 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z'],
-                ['id' => 'weather-wind',     'subId' => 'weather-wind-sub',     'label' => 'Wind Speed',   'default' => '-- km/h',  'sub' => 'Checking Wind...',       'iconColor' => 'text-sky-400',     'icon' => 'M14 5l7 7m0 0l-7 7m7-7H3'],
-                ['id' => 'weather-humidity', 'subId' => 'weather-humidity-sub', 'label' => 'Humidity',     'default' => '-- %',     'sub' => 'Atmospheric Moisture',   'iconColor' => 'text-blue-400',    'icon' => 'M19 14l-7 7m0 0l-7-7m7 7V3'],
-                ['id' => 'berth-status',     'subId' => 'berth-status-sub',     'label' => 'Berth Status', 'default' => 'CHECKING', 'sub' => 'Evaluating Conditions',  'iconColor' => 'text-emerald-400', 'icon' => 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', 'isStatus' => true],
+                ['id' => 'weather-temp',     'subId' => 'weather-temp-sub',     'label' => 'Temperature',  'default' => '-- °C',    'sub' => 'Patimban Harbor Area',  'iconColor' => 'text-amber-300',   'bubble' => 'bg-amber-400/15',   'icon' => 'M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z'],
+                ['id' => 'weather-wind',     'subId' => 'weather-wind-sub',     'label' => 'Wind Speed',   'default' => '-- km/h',  'sub' => 'Checking Wind...',      'iconColor' => 'text-sky-300',     'bubble' => 'bg-sky-400/15',     'icon' => 'M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2'],
+                ['id' => 'weather-humidity', 'subId' => 'weather-humidity-sub', 'label' => 'Humidity',     'default' => '-- %',     'sub' => 'Atmospheric Moisture',  'iconColor' => 'text-blue-300',    'bubble' => 'bg-blue-400/15',    'icon' => 'M12 2.69l5.66 5.66a8 8 0 11-11.31 0z'],
+                ['id' => 'berth-status',     'subId' => 'berth-status-sub',     'label' => 'Berth Status', 'default' => 'CHECKING', 'sub' => 'Evaluating Conditions', 'iconColor' => 'text-emerald-300', 'bubble' => 'bg-emerald-400/15', 'icon' => 'M12 8a3 3 0 100-6 3 3 0 000 6zM12 22V8M5 12H2a10 10 0 0020 0h-3', 'isStatus' => true],
             ];
         @endphp
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-6">
-            @foreach($weatherCards as $w)
-                <div class="bg-slate-800/60 ring-1 ring-slate-700/70 rounded-[1.75rem] p-4 sm:p-6 backdrop-blur-md">
+            @foreach($weatherCards as $i => $w)
+                <div class="weather-card bg-slate-800/60 ring-1 ring-slate-700/70 rounded-[1.75rem] p-4 sm:p-6 backdrop-blur-md">
                     <div class="flex items-center justify-between text-slate-400 mb-2 sm:mb-4">
                         <span class="text-xs sm:text-sm font-semibold">{{ $w['label'] }}</span>
-                        <span class="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white/5">
+                        <span class="icon-bubble h-9 w-9 sm:h-11 sm:w-11 {{ $w['bubble'] }}" style="animation-delay: -{{ $i * 2 }}s">
                             <svg class="w-4 h-4 sm:w-5 sm:h-5 {{ $w['iconColor'] }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $w['icon'] }}"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="{{ $w['icon'] }}"/>
                             </svg>
                         </span>
                     </div>
@@ -320,31 +366,24 @@
                 </span>
             </div>
 
+            @php
+                $marineChips = [
+                    ['label' => 'Wave',          'id' => 'marine-wave-height',   'def' => '-- m',    'cls' => 'text-white',       'icon' => 'M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0'],
+                    ['label' => 'Wind Dir',      'id' => 'marine-wind-dir',      'def' => '--',      'cls' => 'text-sky-300',     'icon' => 'M12 2l5 18-5-4-5 4z', 'arrow' => 'marine-wind-arrow'],
+                    ['label' => 'Current Speed', 'id' => 'marine-current-speed', 'def' => '-- knot', 'cls' => 'text-white',       'icon' => 'M22 12h-4l-3 9L9 3l-3 9H2'],
+                    ['label' => 'Current Dir',   'id' => 'marine-current-dir',   'def' => '--',      'cls' => 'text-sky-300',     'icon' => 'M12 2l5 18-5-4-5 4z', 'arrow' => 'marine-current-arrow'],
+                    ['label' => 'Visibility',    'id' => 'marine-visibility',    'def' => '-- km',   'cls' => 'text-white',       'icon' => 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 100-6 3 3 0 000 6z'],
+                    ['label' => 'Tide (MSL)',    'id' => 'marine-tide-level',    'def' => '-- m',    'cls' => 'text-emerald-300', 'icon' => 'M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4'],
+                ];
+            @endphp
             <div class="flex flex-wrap gap-2.5 text-xs">
-                <div class="inline-flex items-center gap-2 rounded-full bg-slate-900/80 ring-1 ring-slate-700/80 px-3.5 py-2">
-                    <span class="text-slate-400">Wave:</span>
-                    <strong id="marine-wave-height" class="font-mono text-white">-- m</strong>
-                </div>
-                <div class="inline-flex items-center gap-2 rounded-full bg-slate-900/80 ring-1 ring-slate-700/80 px-3.5 py-2">
-                    <span class="text-slate-400">Wind Dir:</span>
-                    <strong id="marine-wind-dir" class="font-mono text-sky-300">--</strong>
-                </div>
-                <div class="inline-flex items-center gap-2 rounded-full bg-slate-900/80 ring-1 ring-slate-700/80 px-3.5 py-2">
-                    <span class="text-slate-400">Current Speed:</span>
-                    <strong id="marine-current-speed" class="font-mono text-white">-- knot</strong>
-                </div>
-                <div class="inline-flex items-center gap-2 rounded-full bg-slate-900/80 ring-1 ring-slate-700/80 px-3.5 py-2">
-                    <span class="text-slate-400">Current Dir:</span>
-                    <strong id="marine-current-dir" class="font-mono text-sky-300">--</strong>
-                </div>
-                <div class="inline-flex items-center gap-2 rounded-full bg-slate-900/80 ring-1 ring-slate-700/80 px-3.5 py-2">
-                    <span class="text-slate-400">Visibility:</span>
-                    <strong id="marine-visibility" class="font-mono text-white">-- km</strong>
-                </div>
-                <div class="inline-flex items-center gap-2 rounded-full bg-slate-900/80 ring-1 ring-slate-700/80 px-3.5 py-2">
-                    <span class="text-slate-400">Tide (MSL):</span>
-                    <strong id="marine-tide-level" class="font-mono text-emerald-300">-- m</strong>
-                </div>
+                @foreach($marineChips as $c)
+                    <div class="chip inline-flex items-center gap-2 rounded-full bg-slate-900/80 ring-1 ring-slate-700/80 px-3.5 py-2">
+                        <svg @if(!empty($c['arrow'])) id="{{ $c['arrow'] }}" @endif class="w-3.5 h-3.5 text-sky-300" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $c['icon'] }}"/></svg>
+                        <span class="text-slate-400">{{ $c['label'] }}:</span>
+                        <strong id="{{ $c['id'] }}" class="font-mono {{ $c['cls'] }}">{{ $c['def'] }}</strong>
+                    </div>
+                @endforeach
             </div>
         </div>
 
@@ -805,6 +844,18 @@
         if (visEl)      visEl.innerText      = visMeters !== undefined && visMeters !== null ? `${(Number(visMeters) / 1000).toFixed(1)} km` : '-- km';
         if (tideEl)     tideEl.innerText     = tideVal !== undefined && tideVal !== null ? `${Number(tideVal) >= 0 ? '+' : ''}${Number(tideVal).toFixed(2)} m` : '-- m';
 
+        // Panah arah angin & arus berputar sesuai derajat
+        const rotate = (id, deg) => {
+            const el = document.getElementById(id);
+            if (el && deg !== undefined && deg !== null && !Number.isNaN(Number(deg))) {
+                el.style.transform = `rotate(${(Number(deg) + 180) % 360}deg)`;
+            }
+        };
+        rotate('marine-wind-arrow', windDirDeg);                  // angin: arah datang → panah menunjuk arah tiup
+        if (currentDirDeg !== undefined && currentDirDeg !== null) {
+            rotate('marine-current-arrow', Number(currentDirDeg) - 180); // arus: sudah "menuju"
+        }
+
         if (badgeEl) {
             const st = getSeaStateLabel(waveVal);
             badgeEl.innerText = st.label;
@@ -881,7 +932,7 @@
                                     <span class="text-xs font-semibold text-slate-200 block">${item.desc}</span>
                                     <span class="text-[11px] text-sky-400">Peak ${item.maxWind} km/h</span>
                                 </div>
-                                <span class="text-3xl leading-none">${item.icon}</span>
+                                <span class="forecast-emoji text-3xl leading-none" style="animation-delay:-${index * 1.4}s">${item.icon}</span>
                             </div>
                         </div>
 
