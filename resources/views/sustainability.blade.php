@@ -189,17 +189,6 @@
     </div>
     <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/10 blur-3xl"></div>
 
-    <div class="max-w-7xl mx-auto px-6 relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6" data-aos="fade-up">
-        <div class="max-w-2xl">
-            <span class="eyebrow block mb-3" style="color: rgba(255,255,255,0.7);">Get in touch</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
-                Would You Like to Learn More?
-            </h2>
-            <p class="text-red-100 text-sm sm:text-base mt-2">
-                Get in touch with us for further information on PICT's sustainability framework and initiatives.
-            </p>
-        </div>
-
         <a href="{{ url('/contact') }}"
            class="group inline-flex items-center gap-2 shrink-0 px-7 py-3.5 bg-[#0A2540] text-white text-sm font-bold rounded-full border-2 border-[#0A2540] hover:bg-transparent hover:border-white transition-all duration-300 shadow-lg hover:shadow-xl">
             Contact Us

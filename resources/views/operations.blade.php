@@ -191,10 +191,10 @@
         display: flex; align-items: center; justify-content: center;
         animation: blob 9s ease-in-out infinite;
     }
-    .icon-bubble svg { transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+    /* .icon-bubble svg { transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
     .weather-card { transition: transform .35s cubic-bezier(.22,1,.36,1), background-color .3s ease; }
     .weather-card:hover { transform: translateY(-4px); background-color: rgba(30,41,59,.8); }
-    .weather-card:hover .icon-bubble svg { transform: rotate(-12deg) scale(1.15); }
+    .weather-card:hover .icon-bubble svg { transform: rotate(-12deg) scale(1.15); } */
 
     /* Chip parameter maritim */
     .chip { transition: transform .3s cubic-bezier(.34,1.56,.64,1), background-color .2s ease; }
@@ -327,16 +327,16 @@
             </div>
         </div>
 
-        @php
+        <!-- @php
             $weatherCards = [
                 ['id' => 'weather-temp',     'subId' => 'weather-temp-sub',     'label' => 'Temperature',  'default' => '-- °C',    'sub' => 'Patimban Harbor Area',  'iconColor' => 'text-amber-300',   'bubble' => 'bg-amber-400/15',   'icon' => 'M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z'],
                 ['id' => 'weather-wind',     'subId' => 'weather-wind-sub',     'label' => 'Wind Speed',   'default' => '-- km/h',  'sub' => 'Checking Wind...',      'iconColor' => 'text-sky-300',     'bubble' => 'bg-sky-400/15',     'icon' => 'M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2'],
                 ['id' => 'weather-humidity', 'subId' => 'weather-humidity-sub', 'label' => 'Humidity',     'default' => '-- %',     'sub' => 'Atmospheric Moisture',  'iconColor' => 'text-blue-300',    'bubble' => 'bg-blue-400/15',    'icon' => 'M12 2.69l5.66 5.66a8 8 0 11-11.31 0z'],
                 ['id' => 'berth-status',     'subId' => 'berth-status-sub',     'label' => 'Berth Status', 'default' => 'CHECKING', 'sub' => 'Evaluating Conditions', 'iconColor' => 'text-emerald-300', 'bubble' => 'bg-emerald-400/15', 'icon' => 'M12 8a3 3 0 100-6 3 3 0 000 6zM12 22V8M5 12H2a10 10 0 0020 0h-3', 'isStatus' => true],
             ];
-        @endphp
+        @endphp -->
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-6">
+        <!-- <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-6">
             @foreach($weatherCards as $i => $w)
                 <div class="weather-card bg-slate-800/60 ring-1 ring-slate-700/70 rounded-[1.75rem] p-4 sm:p-6 backdrop-blur-md">
                     <div class="flex items-center justify-between text-slate-400 mb-2 sm:mb-4">
@@ -408,7 +408,7 @@
 
 <div class="divider bg-[#0f172a] text-white" aria-hidden="true">
     <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="wave flip"><path d="M0 40 Q360 90 720 40 T1440 40 V80 H0Z"/></svg>
-</div>
+</div> -->
 
 {{-- 4. WHY PICT --}}
 <section class="pt-6 pb-14 sm:pb-20 bg-white relative">
@@ -449,7 +449,7 @@
     <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 50 Q360 0 720 50 T1440 50 V80 H0Z"/></svg>
 </div>
 
-{{-- 5. TERMINAL OPERATION FLOW --}}
+<!-- {{-- 5. TERMINAL OPERATION FLOW --}}
 <section id="operations-flow" class="pt-6 pb-14 sm:pb-20 bg-[#eef5fb] relative">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 relative">
         <div class="max-w-2xl mb-10 sm:mb-14">
@@ -524,7 +524,7 @@
 
 <div class="divider bg-[#eef5fb] text-white" aria-hidden="true">
     <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="wave flip"><path d="M0 40 Q360 -10 720 40 T1440 40 V80 H0Z"/></svg>
-</div>
+</div> -->
 
 {{-- 6. SERVICES --}}
 <section class="pt-6 pb-16 sm:pb-24 bg-white relative">
