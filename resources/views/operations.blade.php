@@ -647,7 +647,7 @@
     <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 50 Q360 0 720 50 T1440 50 V80 H0Z"/></svg>
 </div>
 
-{{-- 9. CALL TO ACTION --}}
+<!-- {{-- 9. CALL TO ACTION --}}
 <section id="contact" class="pt-6 pb-16 sm:pb-24 relative bg-[#0A2540]">
     <div class="max-w-4xl mx-auto px-5 sm:px-6 text-center relative z-10">
         <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 leading-tight">
@@ -665,389 +665,389 @@
             <a href="{{ url('/services') }}" class="btn-soft px-8 py-3.5 rounded-full text-white font-semibold text-sm bg-white/10 ring-1 ring-white/30 hover:bg-white/20">View services</a>
         </div>
     </div>
-</section>
+</section> -->
 
 @endsection
 
 @push('scripts')
 <script>
-(function () {
-    const STEPS = @json($steps);
-    const YARD_IMAGES = @json($yardImages);
+// (function () {
+//     const STEPS = @json($steps);
+//     const YARD_IMAGES = @json($yardImages);
 
-    const PATIMBAN_LAT = -6.244;
-    const PATIMBAN_LON = 107.9015;
-    const MARINE_LAT   = -6.225;
-    const MARINE_LON   = 107.905;
+//     const PATIMBAN_LAT = -6.244;
+//     const PATIMBAN_LON = 107.9015;
+//     const MARINE_LAT   = -6.225;
+//     const MARINE_LON   = 107.905;
 
-    const safe = (name, fn) => { try { fn(); } catch (e) { console.error('[operations] ' + name + ' gagal:', e); } };
+//     const safe = (name, fn) => { try { fn(); } catch (e) { console.error('[operations] ' + name + ' gagal:', e); } };
 
-    /* ─── 1. Jam ─── */
-    function updateRealTimeClock() {
-        const el = document.getElementById('live-clock');
-        if (!el) return;
-        el.innerText = new Date().toLocaleDateString('en-US', {
-            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
-            hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short'
-        });
-    }
+//     /* ─── 1. Jam ─── */
+//     // function updateRealTimeClock() {
+//     //     const el = document.getElementById('live-clock');
+//     //     if (!el) return;
+//     //     el.innerText = new Date().toLocaleDateString('en-US', {
+//     //         weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+//     //         hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short'
+//     //     });
+//     // }
+    
+//     // /* ─── 2. Cuaca, Maritim & Berth Status ─── */
+//     function degToCompassId(deg) {
+//         if (deg === null || deg === undefined || Number.isNaN(Number(deg))) return '--';
+//         const dirs = [
+//             'North', 'Northeast', 'East', 'Southeast',
+//             'South', 'Southwest', 'West', 'Northwest'
+//         ];
+//         const idx = Math.round((((Number(deg) % 360) + 360) % 360) / 45) % 8;
+//         return `${dirs[idx]} (${Math.round(Number(deg))}°)`;
+//     }
 
-    /* ─── 2. Cuaca, Maritim & Berth Status ─── */
-    function degToCompassId(deg) {
-        if (deg === null || deg === undefined || Number.isNaN(Number(deg))) return '--';
-        const dirs = [
-            'North', 'Northeast', 'East', 'Southeast',
-            'South', 'Southwest', 'West', 'Northwest'
-        ];
-        const idx = Math.round((((Number(deg) % 360) + 360) % 360) / 45) % 8;
-        return `${dirs[idx]} (${Math.round(Number(deg))}°)`;
-    }
+//     function getSeaStateLabel(waveMeters) {
+//         const w = Number(waveMeters);
+//         if (Number.isNaN(w)) return { label: 'Unknown', cls: 'bg-slate-700/50 text-slate-300 ring-slate-600' };
+//         if (w <= 0.5)  return { label: 'Calm (0.1–0.5 m)', cls: 'bg-emerald-500/15 text-emerald-300 ring-emerald-400/30' };
+//         if (w <= 1.25) return { label: 'Low (0.5–1.25 m)', cls: 'bg-sky-500/15 text-sky-300 ring-sky-400/30' };
+//         if (w <= 2.5)  return { label: 'Moderate (1.25–2.5 m)', cls: 'bg-amber-500/15 text-amber-300 ring-amber-400/30' };
+//         return { label: 'High (> 2.5 m)', cls: 'bg-red-500/15 text-red-300 ring-red-400/30' };
+//     }
 
-    function getSeaStateLabel(waveMeters) {
-        const w = Number(waveMeters);
-        if (Number.isNaN(w)) return { label: 'Unknown', cls: 'bg-slate-700/50 text-slate-300 ring-slate-600' };
-        if (w <= 0.5)  return { label: 'Calm (0.1–0.5 m)', cls: 'bg-emerald-500/15 text-emerald-300 ring-emerald-400/30' };
-        if (w <= 1.25) return { label: 'Low (0.5–1.25 m)', cls: 'bg-sky-500/15 text-sky-300 ring-sky-400/30' };
-        if (w <= 2.5)  return { label: 'Moderate (1.25–2.5 m)', cls: 'bg-amber-500/15 text-amber-300 ring-amber-400/30' };
-        return { label: 'High (> 2.5 m)', cls: 'bg-red-500/15 text-red-300 ring-red-400/30' };
-    }
+//     function fnGetWeatherDetails(code) {
+//         if (code === 0) return { icon: '☀️', desc: 'Sunny' };
+//         if ([1, 2, 3].includes(code)) return { icon: '⛅', desc: 'Partly Cloudy' };
+//         if ([45, 48].includes(code)) return { icon: '🌫️', desc: 'Foggy' };
+//         if ([51, 53, 55, 56, 57].includes(code)) return { icon: '🌧️', desc: 'Drizzle' };
+//         if ([61, 63, 65, 66, 67].includes(code)) return { icon: '🌧️', desc: 'Rain' };
+//         if ([71, 73, 75, 77].includes(code)) return { icon: '❄️', desc: 'Snow' };
+//         if ([95, 96, 99].includes(code)) return { icon: '⛈️', desc: 'Thunderstorm' };
+//         return { icon: '🌤️', desc: 'Fair' };
+//     }
 
-    function fnGetWeatherDetails(code) {
-        if (code === 0) return { icon: '☀️', desc: 'Sunny' };
-        if ([1, 2, 3].includes(code)) return { icon: '⛅', desc: 'Partly Cloudy' };
-        if ([45, 48].includes(code)) return { icon: '🌫️', desc: 'Foggy' };
-        if ([51, 53, 55, 56, 57].includes(code)) return { icon: '🌧️', desc: 'Drizzle' };
-        if ([61, 63, 65, 66, 67].includes(code)) return { icon: '🌧️', desc: 'Rain' };
-        if ([71, 73, 75, 77].includes(code)) return { icon: '❄️', desc: 'Snow' };
-        if ([95, 96, 99].includes(code)) return { icon: '⛈️', desc: 'Thunderstorm' };
-        return { icon: '🌤️', desc: 'Fair' };
-    }
+//     function mapBmkgIcon(descEn) {
+//         const d = (descEn || '').toLowerCase();
+//         if (d.includes('thunder')) return '⛈️';
+//         if (d.includes('heavy rain') || d.includes('rain')) return '🌧️';
+//         if (d.includes('drizzle') || d.includes('light rain')) return '🌦️';
+//         if (d.includes('fog') || d.includes('haze') || d.includes('mist')) return '🌫️';
+//         if (d.includes('overcast') || d.includes('cloudy')) return '⛅';
+//         if (d.includes('clear') || d.includes('sunny')) return '☀️';
+//         return '🌤️';
+//     }
 
-    function mapBmkgIcon(descEn) {
-        const d = (descEn || '').toLowerCase();
-        if (d.includes('thunder')) return '⛈️';
-        if (d.includes('heavy rain') || d.includes('rain')) return '🌧️';
-        if (d.includes('drizzle') || d.includes('light rain')) return '🌦️';
-        if (d.includes('fog') || d.includes('haze') || d.includes('mist')) return '🌫️';
-        if (d.includes('overcast') || d.includes('cloudy')) return '⛅';
-        if (d.includes('clear') || d.includes('sunny')) return '☀️';
-        return '🌤️';
-    }
+//     function extractDateAndTime(raw) {
+//         if (!raw || typeof raw !== 'object') return { date: '', time: '--:--', full: '' };
+//         const fullStr = String(
+//             raw.local_datetime ?? raw.datetime ?? raw.date_time ?? raw.waktu ?? raw.time ?? raw.date ?? ''
+//         ).trim();
 
-    function extractDateAndTime(raw) {
-        if (!raw || typeof raw !== 'object') return { date: '', time: '--:--', full: '' };
-        const fullStr = String(
-            raw.local_datetime ?? raw.datetime ?? raw.date_time ?? raw.waktu ?? raw.time ?? raw.date ?? ''
-        ).trim();
+//         let datePart = String(raw.date ?? '').slice(0, 10);
+//         let timePart = '';
 
-        let datePart = String(raw.date ?? '').slice(0, 10);
-        let timePart = '';
+//         const timeMatch = fullStr.match(/(\d{2}:\d{2})/);
+//         if (timeMatch) timePart = timeMatch[1];
 
-        const timeMatch = fullStr.match(/(\d{2}:\d{2})/);
-        if (timeMatch) timePart = timeMatch[1];
+//         const dateMatch = fullStr.match(/(\d{4}-\d{2}-\d{2})/);
+//         if (!datePart && dateMatch) datePart = dateMatch[1];
 
-        const dateMatch = fullStr.match(/(\d{4}-\d{2}-\d{2})/);
-        if (!datePart && dateMatch) datePart = dateMatch[1];
+//         return { date: datePart, time: timePart || '--:--', full: fullStr };
+//     }
 
-        return { date: datePart, time: timePart || '--:--', full: fullStr };
-    }
+//     function updateBerthStatus(windSpeed, conditionTextOrCode, waveMeters = 0) {
+//         const berthEl    = document.getElementById('berth-status');
+//         const berthSubEl = document.getElementById('berth-status-sub');
+//         const windSubEl  = document.getElementById('weather-wind-sub');
+//         if (!berthEl) return;
 
-    function updateBerthStatus(windSpeed, conditionTextOrCode, waveMeters = 0) {
-        const berthEl    = document.getElementById('berth-status');
-        const berthSubEl = document.getElementById('berth-status-sub');
-        const windSubEl  = document.getElementById('weather-wind-sub');
-        if (!berthEl) return;
+//         const isStorm = typeof conditionTextOrCode === 'number'
+//             ? [95, 96, 99].includes(conditionTextOrCode)
+//             : /thunder|storm/i.test(String(conditionTextOrCode));
 
-        const isStorm = typeof conditionTextOrCode === 'number'
-            ? [95, 96, 99].includes(conditionTextOrCode)
-            : /thunder|storm/i.test(String(conditionTextOrCode));
+//         const isRain = typeof conditionTextOrCode === 'number'
+//             ? [61, 63, 65, 66, 67].includes(conditionTextOrCode)
+//             : /rain/i.test(String(conditionTextOrCode));
 
-        const isRain = typeof conditionTextOrCode === 'number'
-            ? [61, 63, 65, 66, 67].includes(conditionTextOrCode)
-            : /rain/i.test(String(conditionTextOrCode));
+//         if (windSpeed >= 45 || isStorm || Number(waveMeters) >= 2.0) {
+//             berthEl.innerText = 'SUSPENDED';
+//             berthEl.className = 'text-lg sm:text-2xl font-extrabold text-red-400';
+//             if (berthSubEl) berthSubEl.innerText = 'High Wind / Wave / Storm';
+//             if (windSubEl)  windSubEl.innerText  = 'Unsafe for Berthing';
+//         } else if (windSpeed >= 28 || isRain || Number(waveMeters) >= 1.25) {
+//             berthEl.innerText = 'CAUTION';
+//             berthEl.className = 'text-lg sm:text-2xl font-extrabold text-amber-400';
+//             if (berthSubEl) berthSubEl.innerText = 'Monitor Mooring & Ramp';
+//             if (windSubEl)  windSubEl.innerText  = 'Moderate Wind / Rain / Swell';
+//         } else {
+//             berthEl.innerText = 'OPTIMAL';
+//             berthEl.className = 'text-lg sm:text-2xl font-extrabold text-emerald-400';
+//             if (berthSubEl) berthSubEl.innerText = 'Normal Ro-Ro Condition';
+//             if (windSubEl)  windSubEl.innerText  = 'Safe for Berthing';
+//         }
+//     }
 
-        if (windSpeed >= 45 || isStorm || Number(waveMeters) >= 2.0) {
-            berthEl.innerText = 'SUSPENDED';
-            berthEl.className = 'text-lg sm:text-2xl font-extrabold text-red-400';
-            if (berthSubEl) berthSubEl.innerText = 'High Wind / Wave / Storm';
-            if (windSubEl)  windSubEl.innerText  = 'Unsafe for Berthing';
-        } else if (windSpeed >= 28 || isRain || Number(waveMeters) >= 1.25) {
-            berthEl.innerText = 'CAUTION';
-            berthEl.className = 'text-lg sm:text-2xl font-extrabold text-amber-400';
-            if (berthSubEl) berthSubEl.innerText = 'Monitor Mooring & Ramp';
-            if (windSubEl)  windSubEl.innerText  = 'Moderate Wind / Rain / Swell';
-        } else {
-            berthEl.innerText = 'OPTIMAL';
-            berthEl.className = 'text-lg sm:text-2xl font-extrabold text-emerald-400';
-            if (berthSubEl) berthSubEl.innerText = 'Normal Ro-Ro Condition';
-            if (windSubEl)  windSubEl.innerText  = 'Safe for Berthing';
-        }
-    }
+//     async function fetchOpenMeteoForecastAndMarine() {
+//         const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${PATIMBAN_LAT}&longitude=${PATIMBAN_LON}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,visibility,weather_code&hourly=temperature_2m,wind_speed_10m,weather_code&daily=weathercode,temperature_2m_max,temperature_2m_min,wind_speed_10m_max&timezone=Asia%2FJakarta&forecast_days=3`;
+//         const marineUrl  = `https://marine-api.open-meteo.com/v1/marine?latitude=${MARINE_LAT}&longitude=${MARINE_LON}&current=wave_height,ocean_current_velocity,ocean_current_direction,sea_level_height_msl&timezone=Asia%2FJakarta&forecast_days=3`;
 
-    async function fetchOpenMeteoForecastAndMarine() {
-        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${PATIMBAN_LAT}&longitude=${PATIMBAN_LON}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,visibility,weather_code&hourly=temperature_2m,wind_speed_10m,weather_code&daily=weathercode,temperature_2m_max,temperature_2m_min,wind_speed_10m_max&timezone=Asia%2FJakarta&forecast_days=3`;
-        const marineUrl  = `https://marine-api.open-meteo.com/v1/marine?latitude=${MARINE_LAT}&longitude=${MARINE_LON}&current=wave_height,ocean_current_velocity,ocean_current_direction,sea_level_height_msl&timezone=Asia%2FJakarta&forecast_days=3`;
+//         const [wRes, mRes] = await Promise.all([
+//             fetch(weatherUrl),
+//             fetch(marineUrl).catch(() => null),
+//         ]);
 
-        const [wRes, mRes] = await Promise.all([
-            fetch(weatherUrl),
-            fetch(marineUrl).catch(() => null),
-        ]);
+//         const data   = await wRes.json();
+//         const marine = mRes && mRes.ok ? await mRes.json() : null;
 
-        const data   = await wRes.json();
-        const marine = mRes && mRes.ok ? await mRes.json() : null;
+//         const slotsByDate = {};
+//         if (data?.hourly?.time) {
+//             data.hourly.time.forEach((isoTime, hIdx) => {
+//                 const dateStr = isoTime.slice(0, 10);
+//                 const hourNum = Number(isoTime.slice(11, 13));
+//                 if (hourNum % 3 === 0) {
+//                     const hw = fnGetWeatherDetails(data.hourly.weather_code[hIdx]);
+//                     if (!slotsByDate[dateStr]) slotsByDate[dateStr] = [];
+//                     slotsByDate[dateStr].push({
+//                         time: isoTime.slice(11, 16),
+//                         icon: hw.icon,
+//                         desc: hw.desc,
+//                         temp: Math.round(data.hourly.temperature_2m[hIdx]),
+//                         wind: Math.round(data.hourly.wind_speed_10m[hIdx]),
+//                     });
+//                 }
+//             });
+//         }
 
-        const slotsByDate = {};
-        if (data?.hourly?.time) {
-            data.hourly.time.forEach((isoTime, hIdx) => {
-                const dateStr = isoTime.slice(0, 10);
-                const hourNum = Number(isoTime.slice(11, 13));
-                if (hourNum % 3 === 0) {
-                    const hw = fnGetWeatherDetails(data.hourly.weather_code[hIdx]);
-                    if (!slotsByDate[dateStr]) slotsByDate[dateStr] = [];
-                    slotsByDate[dateStr].push({
-                        time: isoTime.slice(11, 16),
-                        icon: hw.icon,
-                        desc: hw.desc,
-                        temp: Math.round(data.hourly.temperature_2m[hIdx]),
-                        wind: Math.round(data.hourly.wind_speed_10m[hIdx]),
-                    });
-                }
-            });
-        }
+//         return { data, marine, slotsByDate };
+//     }
 
-        return { data, marine, slotsByDate };
-    }
+//     function renderMarineParameters(weatherCurrent, marineCurrent) {
+//         const waveVal       = marineCurrent?.wave_height;
+//         const currentKmh    = marineCurrent?.ocean_current_velocity;
+//         const currentKnots  = currentKmh !== undefined && currentKmh !== null
+//             ? (Number(currentKmh) / 1.852).toFixed(1)
+//             : null;
+//         const currentDirDeg = marineCurrent?.ocean_current_direction;
+//         const tideVal       = marineCurrent?.sea_level_height_msl;
+//         const windDirDeg    = weatherCurrent?.wind_direction_10m;
+//         const visMeters     = weatherCurrent?.visibility;
 
-    function renderMarineParameters(weatherCurrent, marineCurrent) {
-        const waveVal       = marineCurrent?.wave_height;
-        const currentKmh    = marineCurrent?.ocean_current_velocity;
-        const currentKnots  = currentKmh !== undefined && currentKmh !== null
-            ? (Number(currentKmh) / 1.852).toFixed(1)
-            : null;
-        const currentDirDeg = marineCurrent?.ocean_current_direction;
-        const tideVal       = marineCurrent?.sea_level_height_msl;
-        const windDirDeg    = weatherCurrent?.wind_direction_10m;
-        const visMeters     = weatherCurrent?.visibility;
+//         const waveEl      = document.getElementById('marine-wave-height');
+//         const windDirEl   = document.getElementById('marine-wind-dir');
+//         const curSpeedEl  = document.getElementById('marine-current-speed');
+//         const curDirEl    = document.getElementById('marine-current-dir');
+//         const visEl       = document.getElementById('marine-visibility');
+//         const tideEl      = document.getElementById('marine-tide-level');
+//         const badgeEl     = document.getElementById('marine-wave-badge');
 
-        const waveEl      = document.getElementById('marine-wave-height');
-        const windDirEl   = document.getElementById('marine-wind-dir');
-        const curSpeedEl  = document.getElementById('marine-current-speed');
-        const curDirEl    = document.getElementById('marine-current-dir');
-        const visEl       = document.getElementById('marine-visibility');
-        const tideEl      = document.getElementById('marine-tide-level');
-        const badgeEl     = document.getElementById('marine-wave-badge');
+//         if (waveEl)     waveEl.innerText     = waveVal !== undefined && waveVal !== null ? `${Number(waveVal).toFixed(1)} m` : '-- m';
+//         if (windDirEl)  windDirEl.innerText  = degToCompassId(windDirDeg);
+//         if (curSpeedEl) curSpeedEl.innerText = currentKnots !== null ? `${currentKnots} knot` : '-- knot';
+//         if (curDirEl)   curDirEl.innerText   = degToCompassId(currentDirDeg);
+//         if (visEl)      visEl.innerText      = visMeters !== undefined && visMeters !== null ? `${(Number(visMeters) / 1000).toFixed(1)} km` : '-- km';
+//         if (tideEl)     tideEl.innerText     = tideVal !== undefined && tideVal !== null ? `${Number(tideVal) >= 0 ? '+' : ''}${Number(tideVal).toFixed(2)} m` : '-- m';
 
-        if (waveEl)     waveEl.innerText     = waveVal !== undefined && waveVal !== null ? `${Number(waveVal).toFixed(1)} m` : '-- m';
-        if (windDirEl)  windDirEl.innerText  = degToCompassId(windDirDeg);
-        if (curSpeedEl) curSpeedEl.innerText = currentKnots !== null ? `${currentKnots} knot` : '-- knot';
-        if (curDirEl)   curDirEl.innerText   = degToCompassId(currentDirDeg);
-        if (visEl)      visEl.innerText      = visMeters !== undefined && visMeters !== null ? `${(Number(visMeters) / 1000).toFixed(1)} km` : '-- km';
-        if (tideEl)     tideEl.innerText     = tideVal !== undefined && tideVal !== null ? `${Number(tideVal) >= 0 ? '+' : ''}${Number(tideVal).toFixed(2)} m` : '-- m';
+//         // Panah arah angin & arus berputar sesuai derajat
+//         const rotate = (id, deg) => {
+//             const el = document.getElementById(id);
+//             if (el && deg !== undefined && deg !== null && !Number.isNaN(Number(deg))) {
+//                 el.style.transform = `rotate(${(Number(deg) + 180) % 360}deg)`;
+//             }
+//         };
+//         rotate('marine-wind-arrow', windDirDeg);                  // angin: arah datang → panah menunjuk arah tiup
+//         if (currentDirDeg !== undefined && currentDirDeg !== null) {
+//             rotate('marine-current-arrow', Number(currentDirDeg) - 180); // arus: sudah "menuju"
+//         }
 
-        // Panah arah angin & arus berputar sesuai derajat
-        const rotate = (id, deg) => {
-            const el = document.getElementById(id);
-            if (el && deg !== undefined && deg !== null && !Number.isNaN(Number(deg))) {
-                el.style.transform = `rotate(${(Number(deg) + 180) % 360}deg)`;
-            }
-        };
-        rotate('marine-wind-arrow', windDirDeg);                  // angin: arah datang → panah menunjuk arah tiup
-        if (currentDirDeg !== undefined && currentDirDeg !== null) {
-            rotate('marine-current-arrow', Number(currentDirDeg) - 180); // arus: sudah "menuju"
-        }
+//         if (badgeEl) {
+//             const st = getSeaStateLabel(waveVal);
+//             badgeEl.innerText = st.label;
+//             badgeEl.className = `inline-flex items-center rounded-full ring-1 px-2.5 py-0.5 text-[11px] font-semibold ${st.cls}`;
+//         }
 
-        if (badgeEl) {
-            const st = getSeaStateLabel(waveVal);
-            badgeEl.innerText = st.label;
-            badgeEl.className = `inline-flex items-center rounded-full ring-1 px-2.5 py-0.5 text-[11px] font-semibold ${st.cls}`;
-        }
+//         return Number(waveVal) || 0;
+//     }
 
-        return Number(waveVal) || 0;
-    }
+//     function renderForecastCards(items, badgeText = 'BMKG + Open-Meteo') {
+//         const container = document.getElementById('weather-forecast-container');
+//         const badge     = document.getElementById('weather-window-badge');
+//         if (!container) return;
 
-    function renderForecastCards(items, badgeText = 'BMKG + Open-Meteo') {
-        const container = document.getElementById('weather-forecast-container');
-        const badge     = document.getElementById('weather-window-badge');
-        if (!container) return;
+//         if (badge) badge.innerText = badgeText;
+//         container.innerHTML = '';
 
-        if (badge) badge.innerText = badgeText;
-        container.innerHTML = '';
+//         const now = new Date();
+//         const nowMinutes = now.getHours() * 60 + now.getMinutes();
 
-        const now = new Date();
-        const nowMinutes = now.getHours() * 60 + now.getMinutes();
+//         items.forEach((item, index) => {
+//             const dateObj = new Date(item.date + 'T00:00:00');
+//             const isValidDate = !Number.isNaN(dateObj.getTime());
+//             const dayName = index === 0 ? 'Today' : (isValidDate ? dateObj.toLocaleDateString('en-US', { weekday: 'short' }) : `Day ${index + 1}`);
+//             const formattedDate = isValidDate ? dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : item.date;
 
-        items.forEach((item, index) => {
-            const dateObj = new Date(item.date + 'T00:00:00');
-            const isValidDate = !Number.isNaN(dateObj.getTime());
-            const dayName = index === 0 ? 'Today' : (isValidDate ? dateObj.toLocaleDateString('en-US', { weekday: 'short' }) : `Day ${index + 1}`);
-            const formattedDate = isValidDate ? dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : item.date;
+//             let slots = Array.isArray(item.slots) ? [...item.slots] : [];
 
-            let slots = Array.isArray(item.slots) ? [...item.slots] : [];
+//             if (index === 0 && slots.length > 0) {
+//                 const upcoming = slots.filter(s => {
+//                     const parts = String(s.time || '').split(':');
+//                     if (parts.length < 2) return true;
+//                     const mins = Number(parts[0]) * 60 + Number(parts[1]);
+//                     return mins >= nowMinutes - 90;
+//                 });
+//                 if (upcoming.length > 0) {
+//                     slots = upcoming;
+//                 }
+//             }
 
-            if (index === 0 && slots.length > 0) {
-                const upcoming = slots.filter(s => {
-                    const parts = String(s.time || '').split(':');
-                    if (parts.length < 2) return true;
-                    const mins = Number(parts[0]) * 60 + Number(parts[1]);
-                    return mins >= nowMinutes - 90;
-                });
-                if (upcoming.length > 0) {
-                    slots = upcoming;
-                }
-            }
+//             const slotsHtml = slots.length > 0
+//                 ? `<div class="mt-4 pt-3 border-t border-slate-700/60">
+//                         <div class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
+//                             <span>3-Hour Window</span>
+//                             <span>${index === 0 ? 'Next Slots' : 'All Slots'}</span>
+//                         </div>
+//                         <div class="grid grid-cols-2 gap-1.5 max-h-48 overflow-y-auto pr-0.5">
+//                             ${slots.map((s, sIdx) => `
+//                                 <div class="flex items-center justify-between rounded-xl ${index === 0 && sIdx === 0 ? 'bg-sky-500/15 ring-1 ring-sky-400/40' : 'bg-slate-900/70'} px-2.5 py-1.5 text-[11px]">
+//                                     <div class="flex items-center gap-1.5 min-w-0">
+//                                         <span class="font-mono font-bold text-slate-200">${s.time}</span>
+//                                         <span class="text-sm leading-none shrink-0">${s.icon}</span>
+//                                     </div>
+//                                     <div class="flex items-center gap-1.5 font-mono shrink-0">
+//                                         <span class="font-bold text-white">${s.temp}°</span>
+//                                         <span class="text-sky-400">${s.wind}k</span>
+//                                     </div>
+//                                 </div>
+//                             `).join('')}
+//                         </div>
+//                    </div>`
+//                 : '';
 
-            const slotsHtml = slots.length > 0
-                ? `<div class="mt-4 pt-3 border-t border-slate-700/60">
-                        <div class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                            <span>3-Hour Window</span>
-                            <span>${index === 0 ? 'Next Slots' : 'All Slots'}</span>
-                        </div>
-                        <div class="grid grid-cols-2 gap-1.5 max-h-48 overflow-y-auto pr-0.5">
-                            ${slots.map((s, sIdx) => `
-                                <div class="flex items-center justify-between rounded-xl ${index === 0 && sIdx === 0 ? 'bg-sky-500/15 ring-1 ring-sky-400/40' : 'bg-slate-900/70'} px-2.5 py-1.5 text-[11px]">
-                                    <div class="flex items-center gap-1.5 min-w-0">
-                                        <span class="font-mono font-bold text-slate-200">${s.time}</span>
-                                        <span class="text-sm leading-none shrink-0">${s.icon}</span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5 font-mono shrink-0">
-                                        <span class="font-bold text-white">${s.temp}°</span>
-                                        <span class="text-sky-400">${s.wind}k</span>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                   </div>`
-                : '';
+//             container.innerHTML += `
+//                 <div class="bg-slate-800/70 ${index === 0 ? 'ring-2 ring-[#EC2029]/70' : 'ring-1 ring-slate-700/80'} rounded-[1.75rem] p-4 sm:p-5 flex flex-col justify-between backdrop-blur-md transition hover:-translate-y-1 hover:ring-slate-500">
+//                     <div>
+//                         <div class="flex items-center justify-between pb-3 border-b border-slate-700/60">
+//                             <div>
+//                                 <p class="text-sm font-bold text-slate-100">${dayName}</p>
+//                                 <p class="text-[11px] text-slate-400">${formattedDate}</p>
+//                             </div>
+//                             <div class="flex items-center gap-2.5 text-right">
+//                                 <div>
+//                                     <span class="text-xs font-semibold text-slate-200 block">${item.desc}</span>
+//                                     <span class="text-[11px] text-sky-400">Peak ${item.maxWind} km/h</span>
+//                                 </div>
+//                                 <span class="forecast-emoji text-3xl leading-none" style="animation-delay:-${index * 1.4}s">${item.icon}</span>
+//                             </div>
+//                         </div>
 
-            container.innerHTML += `
-                <div class="bg-slate-800/70 ${index === 0 ? 'ring-2 ring-[#EC2029]/70' : 'ring-1 ring-slate-700/80'} rounded-[1.75rem] p-4 sm:p-5 flex flex-col justify-between backdrop-blur-md transition hover:-translate-y-1 hover:ring-slate-500">
-                    <div>
-                        <div class="flex items-center justify-between pb-3 border-b border-slate-700/60">
-                            <div>
-                                <p class="text-sm font-bold text-slate-100">${dayName}</p>
-                                <p class="text-[11px] text-slate-400">${formattedDate}</p>
-                            </div>
-                            <div class="flex items-center gap-2.5 text-right">
-                                <div>
-                                    <span class="text-xs font-semibold text-slate-200 block">${item.desc}</span>
-                                    <span class="text-[11px] text-sky-400">Peak ${item.maxWind} km/h</span>
-                                </div>
-                                <span class="forecast-emoji text-3xl leading-none" style="animation-delay:-${index * 1.4}s">${item.icon}</span>
-                            </div>
-                        </div>
+//                         <div class="grid grid-cols-2 gap-2 mt-3 text-xs text-center">
+//                             <div class="bg-red-500/20 text-red-300 font-bold py-1.5 px-2 rounded-full text-[11px]">Max: ${item.maxTemp} °C</div>
+//                             <div class="bg-amber-500/20 text-amber-300 font-bold py-1.5 px-2 rounded-full text-[11px]">Min: ${item.minTemp} °C</div>
+//                         </div>
+//                     </div>
 
-                        <div class="grid grid-cols-2 gap-2 mt-3 text-xs text-center">
-                            <div class="bg-red-500/20 text-red-300 font-bold py-1.5 px-2 rounded-full text-[11px]">Max: ${item.maxTemp} °C</div>
-                            <div class="bg-amber-500/20 text-amber-300 font-bold py-1.5 px-2 rounded-full text-[11px]">Min: ${item.minTemp} °C</div>
-                        </div>
-                    </div>
+//                     ${slotsHtml}
+//                 </div>`;
+//         });
+//     }
 
-                    ${slotsHtml}
-                </div>`;
-        });
-    }
+//     async function fetchPatimbanWeatherCombined() {
+//         const sourceLabel = document.getElementById('weather-source-label');
 
-    async function fetchPatimbanWeatherCombined() {
-        const sourceLabel = document.getElementById('weather-source-label');
+//         try {
+//             const [bmkgRes, omBundle] = await Promise.all([
+//                 fetch("{{ route('api.patimban.weather') }}").catch(() => null),
+//                 fetchOpenMeteoForecastAndMarine().catch(() => ({ data: null, marine: null, slotsByDate: {} })),
+//             ]);
 
-        try {
-            const [bmkgRes, omBundle] = await Promise.all([
-                fetch("{{ route('api.patimban.weather') }}").catch(() => null),
-                fetchOpenMeteoForecastAndMarine().catch(() => ({ data: null, marine: null, slotsByDate: {} })),
-            ]);
+//             const bmkg = bmkgRes && bmkgRes.ok ? await bmkgRes.json() : null;
+//             const { data: omData, marine: omMarine, slotsByDate } = omBundle;
 
-            const bmkg = bmkgRes && bmkgRes.ok ? await bmkgRes.json() : null;
-            const { data: omData, marine: omMarine, slotsByDate } = omBundle;
+//             const waveMeters = renderMarineParameters(omData?.current, omMarine?.current);
 
-            const waveMeters = renderMarineParameters(omData?.current, omMarine?.current);
+//             if (bmkg && bmkg.source !== 'FALLBACK' && bmkg.current) {
+//                 document.getElementById('weather-temp').innerText = bmkg.current.temp + ' °C';
+//                 document.getElementById('weather-wind').innerText = bmkg.current.wind + ' km/h';
+//                 document.getElementById('weather-humidity').innerText = bmkg.current.humidity + ' %';
+//                 updateBerthStatus(Number(bmkg.current.wind), bmkg.current.desc_en, waveMeters);
 
-            if (bmkg && bmkg.source !== 'FALLBACK' && bmkg.current) {
-                document.getElementById('weather-temp').innerText = bmkg.current.temp + ' °C';
-                document.getElementById('weather-wind').innerText = bmkg.current.wind + ' km/h';
-                document.getElementById('weather-humidity').innerText = bmkg.current.humidity + ' %';
-                updateBerthStatus(Number(bmkg.current.wind), bmkg.current.desc_en, waveMeters);
+//                 const rawHourly = Array.isArray(bmkg.hourly)
+//                     ? bmkg.hourly
+//                     : (Array.isArray(bmkg.slots) ? bmkg.slots : (Array.isArray(bmkg.forecasts) ? bmkg.forecasts : []));
 
-                const rawHourly = Array.isArray(bmkg.hourly)
-                    ? bmkg.hourly
-                    : (Array.isArray(bmkg.slots) ? bmkg.slots : (Array.isArray(bmkg.forecasts) ? bmkg.forecasts : []));
+//                 const hasAnyBmkgSlots = rawHourly.length > 0 || (bmkg.daily || []).some(d =>
+//                     (Array.isArray(d.hourly) && d.hourly.length > 0) ||
+//                     (Array.isArray(d.slots) && d.slots.length > 0) ||
+//                     (Array.isArray(d.forecasts) && d.forecasts.length > 0)
+//                 );
 
-                const hasAnyBmkgSlots = rawHourly.length > 0 || (bmkg.daily || []).some(d =>
-                    (Array.isArray(d.hourly) && d.hourly.length > 0) ||
-                    (Array.isArray(d.slots) && d.slots.length > 0) ||
-                    (Array.isArray(d.forecasts) && d.forecasts.length > 0)
-                );
+//                 const mappedDaily = (bmkg.daily || []).slice(0, 3).map(d => {
+//                     const dateStr = String(d.date ?? '').slice(0, 10);
+//                     const inlineSlots = d.hourly || d.slots || d.forecasts || rawHourly.filter(h => {
+//                         const dt = extractDateAndTime(h);
+//                         return dt.date === dateStr || dt.full.startsWith(dateStr);
+//                     });
 
-                const mappedDaily = (bmkg.daily || []).slice(0, 3).map(d => {
-                    const dateStr = String(d.date ?? '').slice(0, 10);
-                    const inlineSlots = d.hourly || d.slots || d.forecasts || rawHourly.filter(h => {
-                        const dt = extractDateAndTime(h);
-                        return dt.date === dateStr || dt.full.startsWith(dateStr);
-                    });
+//                     let normalizedSlots = (inlineSlots || []).map(h => {
+//                         const dt = extractDateAndTime(h);
+//                         const descText = h.desc_en || h.weather_desc_en || h.desc || d.desc_en;
+//                         return {
+//                             time: dt.time,
+//                             icon: mapBmkgIcon(descText),
+//                             desc: descText,
+//                             temp: Math.round(h.temp ?? h.t ?? d.temp_max),
+//                             wind: Math.round(h.wind ?? h.ws ?? d.wind_max),
+//                         };
+//                     });
 
-                    let normalizedSlots = (inlineSlots || []).map(h => {
-                        const dt = extractDateAndTime(h);
-                        const descText = h.desc_en || h.weather_desc_en || h.desc || d.desc_en;
-                        return {
-                            time: dt.time,
-                            icon: mapBmkgIcon(descText),
-                            desc: descText,
-                            temp: Math.round(h.temp ?? h.t ?? d.temp_max),
-                            wind: Math.round(h.wind ?? h.ws ?? d.wind_max),
-                        };
-                    });
+//                     if (normalizedSlots.length === 0 && slotsByDate[dateStr]) {
+//                         normalizedSlots = slotsByDate[dateStr];
+//                     }
 
-                    if (normalizedSlots.length === 0 && slotsByDate[dateStr]) {
-                        normalizedSlots = slotsByDate[dateStr];
-                    }
+//                     return {
+//                         date: dateStr || d.date,
+//                         icon: mapBmkgIcon(d.desc_en),
+//                         desc: d.desc_en,
+//                         maxTemp: Math.round(d.temp_max),
+//                         minTemp: Math.round(d.temp_min),
+//                         maxWind: Math.round(d.wind_max),
+//                         slots: normalizedSlots,
+//                     };
+//                 });
 
-                    return {
-                        date: dateStr || d.date,
-                        icon: mapBmkgIcon(d.desc_en),
-                        desc: d.desc_en,
-                        maxTemp: Math.round(d.temp_max),
-                        minTemp: Math.round(d.temp_min),
-                        maxWind: Math.round(d.wind_max),
-                        slots: normalizedSlots,
-                    };
-                });
+//                 renderForecastCards(mappedDaily, 'BMKG + Open-Meteo');
+//                 if (sourceLabel) {
+//                     sourceLabel.innerText = `Source: BMKG (adm4: 32.13.10.2008) & Open-Meteo Marine — Patimban Port (${PATIMBAN_LAT}, ${PATIMBAN_LON}). Advisory model data; official port & berth decisions follow port authorities & VTS.`;
+//                 }
+//                 return;
+//             }
 
-                renderForecastCards(mappedDaily, 'BMKG + Open-Meteo');
-                if (sourceLabel) {
-                    sourceLabel.innerText = `Source: BMKG (adm4: 32.13.10.2008) & Open-Meteo Marine — Patimban Port (${PATIMBAN_LAT}, ${PATIMBAN_LON}). Advisory model data; official port & berth decisions follow port authorities & VTS.`;
-                }
-                return;
-            }
+//             if (omData?.current) {
+//                 document.getElementById('weather-temp').innerText = omData.current.temperature_2m + ' °C';
+//                 document.getElementById('weather-wind').innerText = omData.current.wind_speed_10m + ' km/h';
+//                 document.getElementById('weather-humidity').innerText = omData.current.relative_humidity_2m + ' %';
+//                 updateBerthStatus(omData.current.wind_speed_10m, omData.current.weather_code ?? 0, waveMeters);
+//             }
 
-            if (omData?.current) {
-                document.getElementById('weather-temp').innerText = omData.current.temperature_2m + ' °C';
-                document.getElementById('weather-wind').innerText = omData.current.wind_speed_10m + ' km/h';
-                document.getElementById('weather-humidity').innerText = omData.current.relative_humidity_2m + ' %';
-                updateBerthStatus(omData.current.wind_speed_10m, omData.current.weather_code ?? 0, waveMeters);
-            }
+//             if (omData?.daily) {
+//                 const mappedFallback = omData.daily.time.slice(0, 3).map((dateStr, index) => {
+//                     const w = fnGetWeatherDetails(omData.daily.weathercode[index]);
+//                     return {
+//                         date: dateStr,
+//                         icon: w.icon,
+//                         desc: w.desc,
+//                         maxTemp: Math.round(omData.daily.temperature_2m_max[index]),
+//                         minTemp: Math.round(omData.daily.temperature_2m_min[index]),
+//                         maxWind: Math.round(omData.daily.wind_speed_10m_max[index]),
+//                         slots: slotsByDate[dateStr] || [],
+//                     };
+//                 });
+//                 renderForecastCards(mappedFallback, 'Open-Meteo · Patimban Port');
+//             }
 
-            if (omData?.daily) {
-                const mappedFallback = omData.daily.time.slice(0, 3).map((dateStr, index) => {
-                    const w = fnGetWeatherDetails(omData.daily.weathercode[index]);
-                    return {
-                        date: dateStr,
-                        icon: w.icon,
-                        desc: w.desc,
-                        maxTemp: Math.round(omData.daily.temperature_2m_max[index]),
-                        minTemp: Math.round(omData.daily.temperature_2m_min[index]),
-                        maxWind: Math.round(omData.daily.wind_speed_10m_max[index]),
-                        slots: slotsByDate[dateStr] || [],
-                    };
-                });
-                renderForecastCards(mappedFallback, 'Open-Meteo · Patimban Port');
-            }
-
-            if (sourceLabel) {
-                sourceLabel.innerText = `Source: Open-Meteo Weather & Marine — Patimban Port (${PATIMBAN_LAT}, ${PATIMBAN_LON}). Advisory model data; official port & berth decisions follow port authorities & VTS.`;
-            }
-        } catch (error) {
-            console.error('Failed to load weather data:', error);
-        }
-    }
+//             if (sourceLabel) {
+//                 sourceLabel.innerText = `Source: Open-Meteo Weather & Marine — Patimban Port (${PATIMBAN_LAT}, ${PATIMBAN_LON}). Advisory model data; official port & berth decisions follow port authorities & VTS.`;
+//             }
+//         } catch (error) {
+//             console.error('Failed to load weather data:', error);
+//         }
+//     }
 
     /* ─── 3. Tahap operasi 01–07 (bisa diklik) ─── */
     function initFlow() {
