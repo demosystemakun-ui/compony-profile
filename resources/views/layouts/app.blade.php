@@ -39,7 +39,7 @@
         body *,
         h1, h2, h3, h4, h5, h6,
         p, span, a, button {
-            font-family: 'Poppins', sans-serif !important;
+            font-family: 'Century Gothic', 'CenturyGothic', 'Poppins', sans-serif !important;
         }
 
         .tap-highlight-transparent { -webkit-tap-highlight-color: transparent; }
