@@ -25,8 +25,77 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    {{-- ═══ TAILWIND ═══ --}}
+        {{-- ═══ TAILWIND ═══ --}}
     <script src="https://cdn.tailwindcss.com"></script>
+
+    {{-- ═══ TAILWIND TEXT COLOR → GLOBAL TOKENS ═══ --}}
+    <script>
+        (function () {
+            const txt = (v) => `rgb(var(${v}) / <alpha-value>)`;
+            const scale = (lightVar, mainVar) => ({
+                50:  txt(lightVar),
+                100: txt(lightVar),
+                200: txt(lightVar),
+                300: txt(lightVar),
+                400: txt(mainVar),
+                500: txt(mainVar),
+                600: txt(mainVar),
+                700: txt(mainVar),
+                800: txt(mainVar),
+                900: txt(mainVar),
+                950: txt(mainVar)
+            });
+            const neutral = {
+                50:  txt('--font-inverse-rgb'),
+                100: txt('--font-inverse-rgb'),
+                200: txt('--font-inverse-rgb'),
+                300: txt('--font-inverse-rgb'),
+                400: txt('--font-inverse-muted-rgb'),
+                500: txt('--font-muted-rgb'),
+                600: txt('--font-body-rgb'),
+                700: txt('--font-body-rgb'),
+                800: txt('--font-body-rgb'),
+                900: txt('--font-heading-rgb'),
+                950: txt('--font-heading-rgb')
+            };
+
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        textColor: {
+                            slate: neutral,
+                            gray: neutral,
+                            zinc: neutral,
+                            neutral: neutral,
+                            stone: neutral,
+
+                            white: txt('--font-inverse-rgb'),
+                            black: txt('--font-body-rgb'),
+
+                            red:     scale('--font-accent-light-rgb',  '--font-accent-rgb'),
+                            rose:    scale('--font-accent-light-rgb',  '--font-accent-rgb'),
+                            pink:    scale('--font-accent-light-rgb',  '--font-accent-rgb'),
+
+                            blue:    scale('--font-info-light-rgb',    '--font-info-rgb'),
+                            sky:     scale('--font-info-light-rgb',    '--font-info-rgb'),
+                            indigo:  scale('--font-info-light-rgb',    '--font-info-rgb'),
+                            violet:  scale('--font-info-light-rgb',    '--font-info-rgb'),
+                            purple:  scale('--font-info-light-rgb',    '--font-info-rgb'),
+
+                            amber:   scale('--font-warning-light-rgb', '--font-warning-rgb'),
+                            orange:  scale('--font-warning-light-rgb', '--font-warning-rgb'),
+                            yellow:  scale('--font-warning-light-rgb', '--font-warning-rgb'),
+
+                            emerald: scale('--font-success-light-rgb', '--font-success-rgb'),
+                            green:   scale('--font-success-light-rgb', '--font-success-rgb'),
+                            teal:    scale('--font-success-light-rgb', '--font-success-rgb'),
+                            lime:    scale('--font-success-light-rgb', '--font-success-rgb')
+                        }
+                    }
+                }
+            };
+        })();
+    </script>
 
     {{-- ═══ STYLESHEETS ═══ --}}
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
@@ -189,7 +258,77 @@
         }
     </style>
 
-    @stack('styles')
+      @stack('styles')
+
+    {{-- ═══════════════════════════════════════════════════════════════
+         🎨 GLOBAL THEME CONTROL — UBAH FONT & WARNA SEMUA HALAMAN DI SINI
+         Format warna: "R G B" (tanpa koma, tanpa #)
+    ═══════════════════════════════════════════════════════════════ --}}
+    <style id="global-theme-control">
+        :root {
+            /* ═══ 1. FONT GLOBAL ═══ */
+            --site-font: 'Century Gothic', 'CenturyGothic', 'Poppins', sans-serif;
+
+            /* ═══ 2. WARNA TEKS GLOBAL ═══ */
+            --font-body-rgb:            30 41 59;     /* #1e293b — teks utama / paragraf */
+            --font-heading-rgb:         15 23 42;     /* #0f172a — judul h1–h6 */
+            --font-muted-rgb:           100 116 139;  /* #64748b — teks sekunder / label */
+            --font-link-rgb:            38 52 122;    /* #26347a — link / navy brand */
+            --font-inverse-rgb:         255 255 255;  /* #ffffff — teks di atas background gelap */
+            --font-inverse-muted-rgb:   148 163 184;  /* #94a3b8 — teks muted di atas gelap */
+
+            /* ═══ 3. WARNA AKSEN TEKS ═══ */
+            --font-accent-rgb:          236 32 41;    /* #ec2029 — aksen merah */
+            --font-accent-light-rgb:    253 164 175;  /* #fda4af — aksen merah terang */
+            --font-info-rgb:            37 99 235;    /* #2563eb — aksen biru */
+            --font-info-light-rgb:      191 219 254;  /* #bfdbfe — biru terang */
+            --font-warning-rgb:         217 119 6;    /* #d97706 — aksen kuning/oranye */
+            --font-warning-light-rgb:   253 230 138;  /* #fde68a — kuning terang */
+            --font-success-rgb:         5 150 105;    /* #059669 — aksen hijau */
+            --font-success-light-rgb:   167 243 208;  /* #a7f3d0 — hijau terang */
+            --font-gold-rgb:            180 83 9;     /* #b45309 — gold/brown */
+        }
+
+        /* ── Font family global ── */
+        body, body *, h1, h2, h3, h4, h5, h6,
+        p, span, a, button, input, textarea, select {
+            font-family: var(--site-font) !important;
+        }
+
+        /* ── Warna dasar (utility Tailwind tetap bisa menimpa) ── */
+        body { color: rgb(var(--font-body-rgb)); }
+        h1, h2, h3, h4, h5, h6 { color: rgb(var(--font-heading-rgb)); }
+        a { color: rgb(var(--font-link-rgb)); }
+
+        /* ── Arbitrary hex yang dipakai di project → ikut token global ── */
+        .text-\[\#26347a\] { color: rgb(var(--font-link-rgb)) !important; }
+        .text-\[\#ec2029\] { color: rgb(var(--font-accent-rgb)) !important; }
+        .text-\[\#0f1f4b\] { color: rgb(var(--font-heading-rgb)) !important; }
+        .text-\[\#1e295d\] { color: rgb(var(--font-link-rgb)) !important; }
+
+        /* ── Custom utility di layout ── */
+        .text-gold { color: rgb(var(--font-gold-rgb)); }
+
+        /* ── Token halaman home disambungkan ke token global ── */
+        :root {
+            --color-navy:   rgb(var(--font-link-rgb));
+            --color-signal: rgb(var(--font-accent-rgb));
+            --color-ink:    rgb(var(--font-body-rgb));
+            --color-muted:  rgb(var(--font-muted-rgb));
+        }
+
+        /* ── Token Showcase disambungkan ke token global ── */
+        .sc {
+            --sc-navy:  rgb(var(--font-heading-rgb));
+            --sc-red:   rgb(var(--font-accent-rgb));
+            --sc-muted: rgb(var(--font-muted-rgb));
+        }
+        .sc-lbl,
+        .sc-unit,
+        .sc-donut-lbl {
+            color: rgb(var(--font-muted-rgb)) !important;
+        }
+    </style>
 </head>
 
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased tap-highlight-transparent">
