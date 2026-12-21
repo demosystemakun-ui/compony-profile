@@ -52,6 +52,8 @@
         position: absolute; inset: 0; width: 100%; height: 100%;
         object-fit: cover; z-index: 0;
         object-position: center;
+        transform-origin: 60% 50%;
+        animation: kenBurns 24s ease-in-out infinite alternate;
     }
 
     /* Tampilan Hero di Mobile */
@@ -85,6 +87,10 @@
         .pict-hero p {
             color: #cbd5e1 !important;
         }
+        .showcase-btn {
+            color: #ffffff !important;
+            border-color: rgba(255,255,255,.6) !important;
+        }
     }
 
     .hero-content-wrap {
@@ -93,8 +99,116 @@
         width: 100%;
     }
 
+    /* ═══ ANIMASI HERO ═══ */
+    @keyframes kenBurns {
+        from { transform: scale(1.02) translate3d(0, 0, 0); }
+        to   { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
+    }
+    @keyframes heroRise {
+        from { opacity: 0; transform: translateY(34px); }
+        to   { opacity: 1; transform: none; }
+    }
+    @keyframes floatY {
+        0%, 100% { transform: translateY(0); }
+        50%      { transform: translateY(-14px); }
+    }
+    @keyframes shimmer {
+        to { background-position: -200% 0; }
+    }
+    @keyframes ringPulse {
+        0%   { box-shadow: 0 0 0 0 rgba(236, 32, 41, .45); }
+        100% { box-shadow: 0 0 0 16px rgba(236, 32, 41, 0); }
+    }
+
+    .hero-rise {
+        animation: heroRise .9s cubic-bezier(.22, 1, .36, 1) both;
+        animation-delay: var(--d, 0ms);
+    }
+
+    .text-shimmer {
+        background: linear-gradient(90deg, #ec2029 0%, #ff7a80 35%, #ec2029 70%);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shimmer 4s linear infinite;
+    }
+
+    .hero-chip {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        gap: .15rem;
+        padding: .9rem 1.2rem;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, .9);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-left: 4px solid #ec2029;
+        box-shadow: 0 18px 40px -16px rgba(15, 23, 42, .45);
+        animation: floatY 6s ease-in-out infinite;
+        animation-delay: var(--fd, 0s);
+        z-index: 5;
+    }
+    .hero-chip-num { font-size: 1.6rem; font-weight: 800; color: #26347a; line-height: 1; }
+    .hero-chip-lbl { font-size: .72rem; font-weight: 600; color: #64748b; letter-spacing: .04em; }
+
+    .showcase-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: .65rem;
+        padding: .8rem 1.4rem;
+        font-size: .875rem;
+        font-weight: 700;
+        color: #26347a;
+        border: 2px solid #26347a;
+        background: transparent;
+        transition: background-color .25s ease, color .25s ease, transform .25s ease;
+        cursor: pointer;
+    }
+    .showcase-btn:hover { background: #26347a; color: #fff !important; transform: translateY(-2px); }
+    .showcase-btn .play-dot {
+        display: grid; place-items: center;
+        width: 1.6rem; height: 1.6rem; border-radius: 9999px;
+        background: #ec2029; color: #fff;
+        animation: ringPulse 1.6s ease-out infinite;
+    }
+
+    /* ═══ MARQUEE ═══ */
+    .marquee-strip {
+        position: relative;
+        margin-top: 3.5rem;
+        background: #0c1c36;
+        color: #fff;
+        overflow: hidden;
+        border-block: 1px solid rgba(255,255,255,.08);
+    }
+    .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marquee 40s linear infinite;
+    }
+    .marquee-strip:hover .marquee-track { animation-play-state: paused; }
+    .marquee-group { display: flex; }
+    .marquee-item {
+        display: flex; align-items: center; gap: 1.25rem;
+        padding: 1rem 1.25rem 1rem 0;
+        font-size: .8rem; font-weight: 700;
+        letter-spacing: .14em; text-transform: uppercase;
+        white-space: nowrap;
+    }
+    .marquee-item::after {
+        content: ''; width: .5rem; height: .5rem;
+        background: #ec2029; transform: rotate(45deg);
+    }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
     /* ═══ STATS STRIP ═══ */
     .stats-strip-container { margin-top: -60px; position: relative; z-index: 30; }
+    .stat-cell { transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+    .stat-cell:hover { transform: translateY(-6px); }
+    .stat-cell svg { transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), color .3s ease; }
+    .stat-cell:hover svg { transform: scale(1.35) rotate(-8deg); color: #ec2029; }
 
     /* ═══ EYEBROW ═══ */
     .eyebrow {
@@ -108,6 +222,10 @@
         background: #ffffff; color: var(--color-ink);
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
+
+    /* Garis rute yang "mengalir" */
+    .route-flow { stroke-dasharray: 6 6; animation: routeFlow 1s linear infinite; }
+    @keyframes routeFlow { to { stroke-dashoffset: -12; } }
 
     /* ═══ LEAFLET CUSTOM POPUP ═══ */
     .leaflet-popup-content-wrapper {
@@ -128,6 +246,15 @@
     @keyframes pulse {
         0%, 100% { transform: scale(1); opacity: 0.4; }
         50%      { transform: scale(1.5); opacity: 0; }
+    }
+
+    /* ═══ ACTION STRIP ═══ */
+    .float-slow { animation: floatY 9s ease-in-out infinite; }
+    .btn-pulse { position: relative; }
+    .btn-pulse::after {
+        content: ''; position: absolute; inset: 0; border-radius: 9999px;
+        animation: ringPulse 2s ease-out infinite;
+        pointer-events: none;
     }
 
     /* ═══ CASE STUDY / EDITORIAL GALLERY (HYBRID MODE) ═══ */
@@ -295,13 +422,216 @@
         align-items: center;
         gap: 0.75rem;
     }
+
+    /* ═══════════════════════════════════════════════════════════════
+       SHOWCASE MODE — presentasi otomatis layar penuh (tanpa scroll)
+    ═══════════════════════════════════════════════════════════════ */
+    .sc {
+        position: fixed; inset: 0;
+        z-index: 2147483000;
+        background: #070f1f;
+        color: #fff;
+        overflow: hidden;
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transition: opacity .5s ease, visibility 0s linear .5s;
+        outline: none;
+        --sc-pt: clamp(64px, 11vh, 110px);
+        --sc-pb: clamp(64px, 11vh, 100px);
+        --sc-px: clamp(18px, 5vw, 84px);
+    }
+    .sc.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .5s ease, visibility 0s; }
+    .sc.is-idle { cursor: none; }
+    .sc.is-idle .sc-controls { opacity: 0; pointer-events: none; }
+
+    /* Latar belakang bergerak */
+    .sc-bg { position: absolute; inset: 0; background: radial-gradient(120% 90% at 80% 0%, #16306b 0%, #0c1c36 45%, #070f1f 100%); }
+    .sc-blob { position: absolute; border-radius: 9999px; filter: blur(70px); animation: scDrift 18s ease-in-out infinite alternate; }
+    .sc-b1 { width: 42vmax; height: 42vmax; background: #ec2029; opacity: .22; left: -12vmax; top: -10vmax; }
+    .sc-b2 { width: 38vmax; height: 38vmax; background: #26347a; opacity: .55; right: -10vmax; bottom: -12vmax; animation-delay: -6s; }
+    .sc-b3 { width: 26vmax; height: 26vmax; background: #0ea5e9; opacity: .14; left: 40%; top: 30%; animation-delay: -11s; }
+    @keyframes scDrift { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.15); } }
+    .sc-grid-lines {
+        position: absolute; inset: 0;
+        background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+        background-size: 64px 64px;
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+        mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+    }
+    .sc-dot { position: absolute; width: 6px; height: 6px; border-radius: 9999px; background: rgba(255,255,255,.55); animation: scRise linear infinite; }
+    @keyframes scRise { from { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } to { transform: translateY(-110vh); opacity: 0; } }
+    .sc-wave { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(60px, 12vh, 120px); opacity: .14; overflow: hidden; pointer-events: none; }
+    .sc-wave > div { display: flex; width: 200%; height: 100%; animation: scWave 22s linear infinite; }
+    .sc-wave svg { width: 50%; height: 100%; flex: none; display: block; }
+    @keyframes scWave { to { transform: translateX(-50%); } }
+
+    /* Bar atas & bawah */
+    .sc-top {
+        position: absolute; top: 0; left: 0; right: 0; z-index: 30;
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        padding: clamp(12px, 2vh, 22px) var(--sc-px);
+    }
+    .sc-brand { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+    .sc-logo {
+        flex: none; width: clamp(34px, 4.4vh, 48px); aspect-ratio: 1; border-radius: 9999px;
+        background: #fff; color: #ec2029; display: grid; place-items: center;
+        font-weight: 800; font-size: .72rem; letter-spacing: -.04em;
+    }
+    .sc-brand-name { font-size: clamp(.65rem, 1.1vw, .9rem); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sc-controls { display: flex; gap: .5rem; transition: opacity .4s ease; }
+    .sc-btn {
+        width: 40px; height: 40px; border-radius: 9999px; display: grid; place-items: center;
+        background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #fff;
+        cursor: pointer; transition: background-color .2s ease, transform .2s ease;
+    }
+    .sc-btn:hover { background: rgba(255,255,255,.24); transform: scale(1.08); }
+    .sc-btn svg { width: 18px; height: 18px; }
+    .sc .ico-play { display: none; }
+    .sc.is-paused .ico-play { display: block; }
+    .sc.is-paused .ico-pause { display: none; }
+
+    .sc-bottom {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 30;
+        display: flex; gap: .5rem;
+        padding: 0 var(--sc-px) clamp(12px, 2.2vh, 24px);
+    }
+    .sc-seg {
+        position: relative; flex: 1; min-width: 0; padding: .6rem 0 0;
+        background: none; border: 0; text-align: left; cursor: pointer;
+        color: rgba(255,255,255,.5);
+        font-size: clamp(.55rem, .9vw, .75rem); font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sc-seg::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 3px; background: rgba(255,255,255,.18); }
+    .sc-seg-fill { position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 3px; background: #ec2029; transform-origin: left; transform: scaleX(0); }
+    .sc-seg.is-current { color: #fff; }
+    @media (max-width: 640px) { .sc-seg .lbl { display: none; } }
+
+    .sc-hint {
+        position: absolute; left: 50%; bottom: clamp(48px, 9vh, 90px); transform: translateX(-50%); z-index: 40;
+        padding: .7rem 1.2rem; border-radius: 9999px; background: rgba(255,255,255,.14); backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,.25); font-size: .8rem; font-weight: 700; letter-spacing: .06em;
+        opacity: 0; pointer-events: none; transition: opacity .4s ease; animation: floatY 3s ease-in-out infinite;
+    }
+    .sc-hint.is-show { opacity: 1; }
+
+    /* Slide */
+    .sc-stage { position: absolute; inset: 0; z-index: 10; }
+    .sc-slide {
+        position: absolute; inset: 0; box-sizing: border-box;
+        padding: var(--sc-pt) var(--sc-px) var(--sc-pb);
+        opacity: 0; visibility: hidden;
+        transition: opacity .7s ease, visibility 0s linear .7s;
+    }
+    .sc-slide.is-active { opacity: 1; visibility: visible; transition: opacity .7s ease, visibility 0s; }
+    .sc-wrap { position: relative; z-index: 2; width: 100%; height: 100%; min-height: 0; }
+    .sc-gap  { gap: clamp(1rem, 3vw, 3rem); }
+    .sc-gap-s { gap: clamp(.6rem, 1.6vw, 1.5rem); }
+
+    /* Animasi masuk tiap elemen (diulang setiap slide aktif) */
+    .sa-up { --an: scUp; } .sa-left { --an: scLeft; } .sa-right { --an: scRight; }
+    .sa-zoom { --an: scZoom; } .sa-grow { --an: scGrow; }
+    .sc-slide.is-active .sa {
+        animation-name: var(--an, scUp);
+        animation-duration: .9s;
+        animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+        animation-fill-mode: both;
+        animation-delay: calc(var(--d, 0) * 1ms);
+    }
+    @keyframes scUp    { from { opacity: 0; transform: translateY(44px); } to { opacity: 1; transform: none; } }
+    @keyframes scLeft  { from { opacity: 0; transform: translateX(-56px); } to { opacity: 1; transform: none; } }
+    @keyframes scRight { from { opacity: 0; transform: translateX(56px); } to { opacity: 1; transform: none; } }
+    @keyframes scZoom  { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
+    @keyframes scGrow  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes scPop   { 0% { transform: scale(0); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+    @keyframes scSeg   { from { stroke-dasharray: 0 100; } }
+    .sc-slide.is-active .sc-seg-arc { animation: scSeg 1.2s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i, 0) * .25s + .3s); }
+
+    /* Tipografi responsif (aman untuk TV & HP) */
+    .sc-eyebrow { display: inline-block; font-size: clamp(.65rem, 1.1vw, .95rem); letter-spacing: .28em; text-transform: uppercase; font-weight: 800; color: #ff5a62; }
+    .sc-h1 { font-size: clamp(2rem, min(6.2vw, 10vh), 6rem); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; }
+    .sc-h2 { font-size: clamp(1.45rem, min(3.8vw, 6.5vh), 3.6rem); line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
+    .sc-p  { font-size: clamp(.82rem, min(1.45vw, 2.4vh), 1.4rem); line-height: 1.6; color: #cbd5e1; }
+    .sc-red { color: #ff3b44; }
+    .sc-lbl { font-size: clamp(.65rem, 1vw, .9rem); font-weight: 600; color: #94a3b8; letter-spacing: .04em; }
+    .sc-num { font-size: clamp(2rem, min(6vw, 11vh), 5.5rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: .3rem; }
+    .sc-unit { font-size: clamp(.75rem, 1.4vw, 1.3rem); font-weight: 700; color: #94a3b8; }
+    .sc-pre { font-size: clamp(1rem, 2vw, 2rem); color: #94a3b8; }
+    .sc-ico { width: clamp(20px, 2.4vw, 32px); height: clamp(20px, 2.4vw, 32px); color: #ff5a62; }
+    .sc-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 1.25rem; }
+    .sc-pill { display: inline-block; padding: .45rem .95rem; border-radius: 9999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font-size: clamp(.65rem, 1vw, .85rem); font-weight: 700; letter-spacing: .04em; }
+    .sc-bar { height: 4px; border-radius: 4px; margin-top: 1rem; background: rgba(255,255,255,.12); overflow: hidden; }
+    .sc-bar > i { display: block; height: 100%; background: linear-gradient(90deg, #ec2029, #ff7a80); transform-origin: left; }
+    .sc-slide.is-active .sc-bar > i { animation: scGrow 1.4s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--d, 0) * 1ms + 500ms); }
+
+    /* Slide: intro */
+    .sc-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; animation: kenBurns 24s ease-in-out infinite alternate; }
+    .sc-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,15,31,.92) 0%, rgba(7,15,31,.55) 55%, rgba(7,15,31,.25) 100%); }
+    .sc-ship { position: absolute; bottom: clamp(40px, 9vh, 90px); left: 0; width: clamp(120px, 16vw, 240px); z-index: 1; opacity: .9; }
+    .sc-slide.is-active .sc-ship { animation: scSail 26s linear infinite; }
+    @keyframes scSail { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
+
+    /* Slide: timeline */
+    .sc-tl-item { position: relative; padding: 0 0 0 1.6rem; border-left: 2px dashed rgba(255,255,255,.25); }
+    .sc-tl-dot { position: absolute; left: -8px; top: .2rem; width: 14px; height: 14px; border-radius: 9999px; background: #ec2029; box-shadow: 0 0 0 4px rgba(236,32,41,.25); }
+    .sc-slide.is-active .sc-tl-dot { animation: scPop .6s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(var(--d, 0) * 1ms); }
+    .sc-tl-date { display: inline-block; padding: .2rem .7rem; border-radius: 9999px; background: rgba(236,32,41,.18); color: #ff8d93; font-size: clamp(.65rem, 1vw, .85rem); font-weight: 800; }
+    .sc-tl-title { margin-top: .5rem; font-size: clamp(.85rem, 1.5vw, 1.3rem); font-weight: 800; line-height: 1.2; }
+    .sc-tl-line { display: none; }
+    @media (min-width: 768px) {
+        .sc-tl-item { padding: 2.2rem 0 0; border-left: 0; }
+        .sc-tl-dot { left: 0; top: 0; }
+        .sc-tl-line { display: block; position: absolute; top: 6px; left: 0; right: 0; height: 3px; border-radius: 3px; transform-origin: left; background: linear-gradient(90deg, #ec2029, #26347a); }
+    }
+
+    /* Slide: gallery */
+    .sc-photos { position: absolute; inset: 0; }
+    .sc-photo { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.1s ease; }
+    .sc-photo.is-on { opacity: 1; }
+    .sc-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .sc-photo.is-on img { animation: scKenA 9s ease-out both; }
+    .sc-photo.kb-b.is-on img { animation-name: scKenB; }
+    @keyframes scKenA { from { transform: scale(1.02); } to { transform: scale(1.16) translate(-2%, -1%); } }
+    @keyframes scKenB { from { transform: scale(1.16) translate(2%, 1%); } to { transform: scale(1.02); } }
+    .sc-photos-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,15,31,.92) 0%, rgba(7,15,31,.35) 45%, rgba(7,15,31,.2) 100%); }
+    .sc-swap .sc-ptitle, .sc-swap .sc-pdesc { animation: scUp .8s cubic-bezier(.22, 1, .36, 1) both; }
+    .sc-swap .sc-pdesc { animation-delay: .12s; }
+    .sc-pcount { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: .2em; color: #ff8d93; font-size: clamp(.75rem, 1.2vw, 1rem); }
+
+    /* Slide: rute */
+    .sc-pin { position: relative; }
+    .sc-pin i { display: block; border-radius: 9999px; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.4); animation: scPop .6s cubic-bezier(.34, 1.56, .64, 1) both; }
+    .sc-route-line { stroke-dasharray: 6 8; animation: routeFlow 1.1s linear infinite; }
+    .sc-tooltip { background: rgba(7,15,31,.88) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.25) !important; border-radius: 8px !important; box-shadow: none !important; padding: 3px 8px !important; font-weight: 700; font-size: 11px; }
+    .sc-tooltip::before { display: none !important; }
+    .sc-route-name { font-size: clamp(1rem, 2.2vw, 1.8rem); font-weight: 800; line-height: 1.15; min-height: 1.2em; }
+
+    /* Slide: spesifikasi */
+    .sc-spec-row { display: flex; align-items: baseline; gap: .75rem; }
+    .sc-spec-row .dots { flex: 1; border-bottom: 2px dotted rgba(255,255,255,.25); transform: translateY(-5px); }
+    .sc-spec-val { font-size: clamp(1rem, 2.2vw, 2rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* Slide: lokasi */
+    .sc-map-frame { position: relative; border-radius: 1.5rem; overflow: hidden; border: 1px solid rgba(255,255,255,.18); min-height: 34vh; }
+    .sc-map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .sc-cta { display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.5rem; border-radius: 9999px; background: #ec2029; color: #fff; font-weight: 800; font-size: clamp(.75rem, 1.2vw, 1rem); position: relative; }
+    .sc-cta::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; animation: ringPulse 2s ease-out infinite; }
+
+    /* ═══ Hormati preferensi "kurangi gerakan" ═══ */
+    @media (prefers-reduced-motion: reduce) {
+        .hero-bg-img, .hero-chip, .marquee-track, .float-slow, .route-flow, .text-shimmer,
+        .showcase-btn .play-dot, .btn-pulse::after, .hero-rise {
+            animation: none !important;
+        }
+        .text-shimmer { -webkit-text-fill-color: initial; background: none; color: #ec2029; }
+        .sc-blob, .sc-dot, .sc-wave > div, .sc-ship, .sc-hero-img, .sc-route-line, .sc-hint, .sc-cta::after { animation: none !important; }
+    }
 </style>
 @endpush
 
 @section('content')
 
 {{-- ═══════════════════════════════════════════════════════════════
-     1. HERO SECTION — SPLIT WHITE / DIAGONAL IMAGE
+     1. HERO SECTION — SPLIT WHITE / DIAGONAL IMAGE (ANIMATED)
 ═══════════════════════════════════════════════════════════════ --}}
 <section class="pict-hero pt-32 pb-16 lg:pt-0 lg:pb-0">
     <div class="hero-split-wrapper">
@@ -314,26 +644,48 @@
     <div class="hero-content-wrap max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-12 lg:py-0">
         <div class="grid lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-6 xl:col-span-5 flex flex-col justify-center space-y-6">
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] tracking-tight">
+                <h1 class="hero-rise text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] tracking-tight" style="--d:100ms">
                     PATIMBAN<br>
                     INTERNATIONAL<br>
-                    <span class="text-[#ec2029]">CAR TERMINAL</span>
+                    <span class="text-[#ec2029] text-shimmer">CAR TERMINAL</span>
                 </h1>
 
-                <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-md">
+                <p class="hero-rise text-slate-600 text-base sm:text-lg leading-relaxed max-w-md" style="--d:300ms">
                     Providing professional Cargo Handling services at Patimban Port with world-class smart logistics capabilities, operational excellence, and unmatched safety standards.
                 </p>
 
-                <div class="pt-2">
+                <div class="hero-rise pt-2 flex flex-wrap items-center gap-3" style="--d:500ms">
                     <a href="{{ url('/about') }}" class="inline-flex items-center gap-3 bg-[#ec2029] hover:bg-[#d11922] text-white px-6 py-3.5 text-sm font-bold transition-all duration-300 shadow-md hover:shadow-lg">
                         Learn More About PICT
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
                     </a>
+
+                    <button type="button" class="showcase-btn" data-showcase-open>
+                        <span class="play-dot" aria-hidden="true">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        </span>
+                        Showcase Mode
+                    </button>
                 </div>
             </div>
-            <div class="hidden lg:block lg:col-span-6 xl:col-span-7"></div>
+
+            {{-- Kartu melayang di atas foto (desktop) --}}
+            <div class="hidden lg:block lg:col-span-6 xl:col-span-7 relative min-h-[460px]" aria-hidden="true">
+                <div class="hero-chip" style="top:6%; right:6%; --fd:0s">
+                    <span class="hero-chip-num">200K</span>
+                    <span class="hero-chip-lbl">units / year capacity</span>
+                </div>
+                <div class="hero-chip" style="top:46%; left:8%; --fd:-2s">
+                    <span class="hero-chip-num">300 m</span>
+                    <span class="hero-chip-lbl">Ro-Ro berth length</span>
+                </div>
+                <div class="hero-chip" style="bottom:6%; right:22%; --fd:-4s">
+                    <span class="hero-chip-num">24/7</span>
+                    <span class="hero-chip-lbl">CCTV surveillance</span>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -360,13 +712,24 @@
             'icon'   => '<path d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5"/>',
         ],
     ];
+
+    $marquee = [
+        '200,000 CBU / year capacity',
+        '300 m Ro-Ro berth',
+        '-14.0 m water depth',
+        '24/7 CCTV surveillance',
+        'ISO certified operations',
+        'Toyota Tsusho Group',
+        'Patimban Port, Subang',
+        'Best vehicle port in Asia',
+    ];
 @endphp
 
-<section class="stats-strip-container max-w-7xl mx-auto px-4 sm:px-6 relative z-20" data-aos="fade-up">
+<section class="stats-strip-container max-w-7xl mx-auto px-4 sm:px-6 relative z-20" data-aos="zoom-in-up">
     <div class="bg-white rounded-2xl ring-1 ring-slate-200 shadow-[0_20px_40px_-20px_rgba(15,23,42,0.18)] p-6 sm:p-8
                 grid grid-cols-2 md:grid-cols-4 gap-y-8 md:gap-y-0 md:divide-x md:divide-slate-200">
         @foreach($homeStats as $s)
-            <div class="px-2 md:px-8 md:first:pl-2 md:last:pr-2">
+            <div class="stat-cell px-2 md:px-8 md:first:pl-2 md:last:pr-2">
                 <div class="flex items-center gap-2 text-slate-500">
                     <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -387,10 +750,23 @@
     </div>
 </section>
 
+{{-- ═══ MARQUEE TICKER ═══ --}}
+<section class="marquee-strip" aria-label="PICT highlights">
+    <div class="marquee-track" aria-hidden="true">
+        @for($g = 0; $g < 2; $g++)
+            <div class="marquee-group">
+                @foreach($marquee as $m)
+                    <span class="marquee-item">{{ $m }}</span>
+                @endforeach
+            </div>
+        @endfor
+    </div>
+</section>
+
 {{-- ═══════════════════════════════════════════════════════════════
      3. SHIPPING ROUTE NETWORK — LEAFLET.JS
 ═══════════════════════════════════════════════════════════════ --}}
-<section class="py-20 bg-slate-50 relative overflow-hidden border-y border-slate-200 mt-20" data-aos="fade-up">
+<section class="py-20 bg-slate-50 relative overflow-hidden border-b border-slate-200" data-aos="fade-up">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
 
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 pb-4 border-b border-slate-200 gap-4">
@@ -476,10 +852,10 @@
             ];
         @endphp
 
-        <div class="mt-12 grid grid-cols-1 md:grid-cols-5 gap-5" data-aos="fade-up" data-aos-delay="100">
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-5 gap-5">
 
             {{-- Angka utama --}}
-            <div class="md:col-span-2 rounded-xl bg-blue-950 text-white p-8 flex flex-col justify-between min-h-[260px]">
+            <div class="md:col-span-2 rounded-xl bg-blue-950 text-white p-8 flex flex-col justify-between min-h-[260px]" data-aos="fade-right" data-aos-delay="100">
                 <p class="text-sm text-blue-200">{{ $featured['label'] }}</p>
                 <div>
                     <span class="block text-7xl sm:text-8xl font-semibold tracking-tighter leading-none tabular-nums">
@@ -490,7 +866,7 @@
             </div>
 
             {{-- Daftar spesifikasi --}}
-            <div class="md:col-span-3 rounded-xl bg-white ring-1 ring-slate-200 p-8 flex flex-col justify-center">
+            <div class="md:col-span-3 rounded-xl bg-white ring-1 ring-slate-200 p-8 flex flex-col justify-center" data-aos="fade-left" data-aos-delay="200">
                 <dl class="space-y-5">
                     @foreach($specs as $spec)
                         <div class="flex items-baseline gap-3">
@@ -556,6 +932,37 @@
                 title="Peta lokasi Patimban Port">
             </iframe>
         </div>
+    </div>
+</section>
+
+{{-- ═══════════════════════════════════════════════════════════════
+     6. ACTION STRIP
+═══════════════════════════════════════════════════════════════ --}}
+<section class="relative overflow-hidden bg-gradient-to-br from-[#ec2029] to-[#b91c1c] py-16 text-white">
+    <div class="pointer-events-none absolute inset-0 opacity-[0.06]">
+        <svg class="h-full w-full" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 200 L120 40 L240 200 Z" fill="white"></path>
+            <path d="M180 200 L320 20 L400 200 Z" fill="white"></path>
+        </svg>
+    </div>
+    <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/10 blur-3xl float-slow"></div>
+    <div class="pointer-events-none absolute -bottom-20 left-10 h-48 w-48 rounded-full bg-white/10 blur-2xl float-slow" style="animation-delay:-4s"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6" data-aos="fade-up">
+        <div class="max-w-2xl">
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Ready to Partner with PICT?</h2>
+            <p class="text-red-100 text-sm sm:text-base mt-2">
+                Inquire about terminal tariffs, berthing schedules, and automotive handling solutions.
+            </p>
+        </div>
+
+        <a href="{{ url('/contact') }}"
+           class="btn-pulse group inline-flex items-center gap-2 shrink-0 px-7 py-3.5 bg-[#26347a] text-white text-sm font-bold rounded-full border-2 border-[#26347a] hover:bg-transparent hover:border-white transition-all duration-300 shadow-lg hover:shadow-xl">
+            Contact Us
+            <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+        </a>
     </div>
 </section>
 
@@ -634,6 +1041,337 @@
     </div>
 </section>
 
+{{-- ═══════════════════════════════════════════════════════════════
+     8. SHOWCASE MODE — PRESENTASI OTOMATIS LAYAR PENUH
+     Dibuka dari tombol "Showcase Mode", ?showcase=1, atau otomatis
+     saat browser masuk fullscreen (F11).
+═══════════════════════════════════════════════════════════════ --}}
+@php
+    $scPhotos = $terminalGallery->take(12)->values();
+    $scGalleryMs = min(26000, max(9000, $scPhotos->count() * 3200));
+
+    $scTimeline = [
+        ['date' => '2018',          'title' => 'Port construction begins', 'desc' => 'A National Strategic Project, built in phases with ODA loan financing.'],
+        ['date' => 'November 2021', 'title' => 'PICT established',         'desc' => 'Founded by the Toyota Tsusho Group to operate the vehicle terminal.'],
+        ['date' => 'December 2021', 'title' => 'Operations begin',         'desc' => 'PICT took over the terminal from PT Pelabuhan Indonesia (Pelindo).'],
+        ['date' => '30 June 2023',  'title' => 'Shareholding expanded',    'desc' => 'Toyofuji Shipping, NYK Line and Kamigumi joined the ownership.'],
+        ['date' => 'Ongoing',       'title' => 'Capacity expansion',       'desc' => 'Facilities grow as later phases of Patimban Port are completed.'],
+    ];
+
+    $scShareholders = [
+        ['name' => 'Toyota Tsusho Corporation',   'sector' => 'General trading',      'share' => 34, 'color' => '#ffffff', 'logo' => 'assets/images/logo-toyota.png'],
+        ['name' => 'Toyofuji Shipping Co., Ltd.', 'sector' => 'Marine transport',     'share' => 26, 'color' => '#ff5a62', 'logo' => 'assets/images/toyofuji-logo.jpg'],
+        ['name' => 'NYK Line',                    'sector' => 'Global shipping',      'share' => 25, 'color' => '#6f8fbd', 'logo' => 'assets/images/nyk-logo.jpg'],
+        ['name' => 'Kamigumi Co., Ltd.',          'sector' => 'Port and warehousing', 'share' => 15, 'color' => '#b4c6df', 'logo' => 'assets/images/logo-kamigumi.png'],
+    ];
+    $scCap = 5.5; $scSpace = 1.2; $scOffset = 0;
+@endphp
+
+<div id="showcase" class="sc" role="dialog" aria-modal="true" aria-label="PICT company showcase" aria-hidden="true" tabindex="-1">
+
+    {{-- Latar bergerak --}}
+    <div class="sc-bg" aria-hidden="true">
+        <div class="sc-blob sc-b1"></div>
+        <div class="sc-blob sc-b2"></div>
+        <div class="sc-blob sc-b3"></div>
+        <div class="sc-grid-lines"></div>
+        @for($i = 0; $i < 16; $i++)
+            <span class="sc-dot" style="left:{{ ($i * 53) % 100 }}%; bottom:-10px; animation-duration:{{ 12 + ($i * 7) % 12 }}s; animation-delay:-{{ ($i * 5) % 14 }}s"></span>
+        @endfor
+        <div class="sc-wave">
+            <div>
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#fff" d="M0 70 Q360 10 720 70 T1440 70 V120 H0Z"/></svg>
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#fff" d="M0 70 Q360 10 720 70 T1440 70 V120 H0Z"/></svg>
+            </div>
+        </div>
+    </div>
+
+    {{-- Bar atas --}}
+    <div class="sc-top">
+        <div class="sc-brand">
+            <span class="sc-logo">PICT</span>
+            <span class="sc-brand-name">PT Patimban International Car Terminal</span>
+        </div>
+        <div class="sc-controls">
+            <button type="button" class="sc-btn" data-sc="prev" aria-label="Previous slide">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="sc-btn" data-sc="play" aria-label="Pause or play">
+                <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+                <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button type="button" class="sc-btn" data-sc="next" aria-label="Next slide">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="sc-btn" data-sc="fs" aria-label="Toggle full screen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            </button>
+            <button type="button" class="sc-btn" data-sc="close" aria-label="Close showcase">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+    </div>
+
+    {{-- Slides --}}
+    <div class="sc-stage">
+
+        {{-- ── 1. INTRO ── --}}
+        <section class="sc-slide is-active" data-slide="intro" data-title="Welcome" data-duration="8000">
+            <img class="sc-hero-img" src="{{ asset('assets/images/harmoni.png') }}" alt="">
+            <div class="sc-hero-shade"></div>
+            <svg class="sc-ship" viewBox="0 0 220 80" aria-hidden="true">
+                <path d="M4 52h212l-22 22H30z" fill="#ffffff"/>
+                <rect x="30" y="24" width="120" height="28" fill="#e2e8f0"/>
+                <rect x="150" y="12" width="26" height="40" fill="#ffffff"/>
+                <rect x="158" y="3" width="10" height="11" fill="#ec2029"/>
+                <g fill="#26347a">
+                    <rect x="40" y="32" width="14" height="8"/><rect x="62" y="32" width="14" height="8"/>
+                    <rect x="84" y="32" width="14" height="8"/><rect x="106" y="32" width="14" height="8"/>
+                    <rect x="156" y="22" width="14" height="8"/>
+                </g>
+            </svg>
+            <div class="sc-wrap flex flex-col justify-center" style="max-width:60rem">
+                <span class="sc-eyebrow sa sa-left" style="--d:100">Patimban Port · Subang, West Java</span>
+                <h1 class="sc-h1 mt-4 sa sa-up" style="--d:250">
+                    PATIMBAN<br>INTERNATIONAL<br><span class="sc-red">CAR TERMINAL</span>
+                </h1>
+                <p class="sc-p mt-5 max-w-2xl sa sa-up" style="--d:500">
+                    Providing professional Cargo Handling services at Patimban Port with world-class smart logistics capabilities, operational excellence, and unmatched safety standards.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3 sa sa-up" style="--d:750">
+                    <span class="sc-pill">Operating since December 2021</span>
+                    <span class="sc-pill">Toyota Tsusho Group</span>
+                </div>
+            </div>
+        </section>
+
+        {{-- ── 2. ABOUT ── --}}
+        <section class="sc-slide" data-slide="about" data-title="About PICT" data-duration="10000">
+            <div class="sc-wrap grid items-center sc-gap lg:grid-cols-12">
+                <div class="lg:col-span-7">
+                    <span class="sc-eyebrow sa sa-left" style="--d:50">Company Profile</span>
+                    <h2 class="sc-h2 mt-3 sa sa-up" style="--d:200">Indonesia's Strategic Gateway for Automotive Export and Import</h2>
+                    <p class="sc-p mt-4 sa sa-up" style="--d:400">
+                        PT Patimban International Car Terminal (PICT) is a vehicle terminal operator at Patimban Port, Subang Regency, West Java approximately 120 kilometers east of central Jakarta. Established in November 2021 by the Toyota Tsusho Group, PICT began operations in December 2021.
+                    </p>
+                    <p class="sc-p mt-3 hidden sm:block sa sa-up" style="--d:600">
+                        Backed by a consortium of leading Japanese enterprises in automotive logistics and shipping, PICT is committed to delivering world-class vehicle handling services to support Indonesia's growing automotive industry.
+                    </p>
+                    <div class="mt-5 grid grid-cols-3 gap-3 sa sa-up" style="--d:800">
+                        <div class="sc-card p-4"><div class="sc-lbl">Established</div><div class="mt-1 font-extrabold">Nov 2021</div></div>
+                        <div class="sc-card p-4"><div class="sc-lbl">Operations</div><div class="mt-1 font-extrabold">Dec 2021</div></div>
+                        <div class="sc-card p-4"><div class="sc-lbl">From Jakarta</div><div class="mt-1 font-extrabold">±120 km</div></div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 grid gap-4">
+                    <div class="sc-card p-6 sa sa-right" style="--d:500">
+                        <span class="sc-eyebrow">Vision</span>
+                        <p class="sc-h2 mt-2" style="font-size:clamp(1.1rem,2.4vw,2rem)">Becoming the best vehicle port in Asia.</p>
+                    </div>
+                    <div class="sc-card p-6 sa sa-right" style="--d:800">
+                        <span class="sc-eyebrow">Mission</span>
+                        <p class="sc-p mt-2" style="color:#fff">Delivering customers' vehicles to end users with the highest quality and to their satisfaction.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- ── 3. KEY FIGURES ── --}}
+        <section class="sc-slide" data-slide="figures" data-title="Key Figures" data-duration="8000">
+            <div class="sc-wrap flex flex-col justify-center">
+                <span class="sc-eyebrow sa sa-left" style="--d:50">Key Figures</span>
+                <h2 class="sc-h2 mt-3 sa sa-up" style="--d:200">Built for scale</h2>
+                <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 sc-gap-s">
+                    @foreach($homeStats as $s)
+                        <div class="sc-card p-5 sa sa-zoom" style="--d:{{ 400 + $loop->index * 200 }}">
+                            <svg class="sc-ico" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $s['icon'] !!}</svg>
+                            <div class="sc-lbl mt-3">{{ $s['label'] }}</div>
+                            <div class="sc-num mt-2">
+                                @if(!empty($s['prefix']))<span class="sc-pre">{{ $s['prefix'] }}</span>@endif
+                                <span data-count="{{ $s['target'] }}">0</span>
+                                <span class="sc-unit">{{ $s['unit'] }}</span>
+                            </div>
+                            <div class="sc-bar"><i style="--d:{{ $loop->index * 200 }}"></i></div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        {{-- ── 4. HISTORY ── --}}
+        <section class="sc-slide" data-slide="history" data-title="History" data-duration="10000">
+            <div class="sc-wrap flex flex-col justify-center">
+                <span class="sc-eyebrow sa sa-left" style="--d:50">History</span>
+                <h2 class="sc-h2 mt-3 sa sa-up" style="--d:200">From a National Strategic Project to a world-class terminal</h2>
+                <ol class="relative mt-8 grid gap-4 md:grid-cols-5 md:gap-6">
+                    <span class="sc-tl-line sa sa-grow" style="--d:300" aria-hidden="true"></span>
+                    @foreach($scTimeline as $t)
+                        <li class="sc-tl-item sa sa-up" style="--d:{{ 500 + $loop->index * 350 }}">
+                            <i class="sc-tl-dot" style="--d:{{ 500 + $loop->index * 350 }}" aria-hidden="true"></i>
+                            <span class="sc-tl-date">{{ $t['date'] }}</span>
+                            <div class="sc-tl-title">{{ $t['title'] }}</div>
+                            <p class="sc-p mt-1 hidden sm:block" style="font-size:clamp(.72rem,1.05vw,1rem)">{{ $t['desc'] }}</p>
+                        </li>
+                    @endforeach
+                </ol>
+            </div>
+        </section>
+
+        {{-- ── 5. SHAREHOLDERS ── --}}
+        <section class="sc-slide" data-slide="owners" data-title="Shareholders" data-duration="9000">
+            <div class="sc-wrap grid items-center sc-gap lg:grid-cols-12">
+                <div class="lg:col-span-5 flex justify-center sa sa-zoom" style="--d:200">
+                    <div class="relative" style="width:min(44vh,70vw,26rem);aspect-ratio:1">
+                        <svg viewBox="0 0 42 42" class="h-full w-full" style="transform:rotate(-90deg)" aria-hidden="true">
+                            <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="rgba(255,255,255,.12)" stroke-width="{{ $scCap }}"></circle>
+                            @foreach($scShareholders as $c)
+                                @php $dash = $c['share'] - $scCap - $scSpace; @endphp
+                                <circle cx="21" cy="21" r="15.9155" fill="transparent"
+                                        stroke="{{ $c['color'] }}" stroke-width="{{ $scCap }}" stroke-linecap="round"
+                                        stroke-dasharray="{{ $dash }} {{ 100 - $dash }}"
+                                        stroke-dashoffset="{{ -($scOffset + $scCap / 2) }}"
+                                        class="sc-seg-arc" style="--i:{{ $loop->index }}"></circle>
+                                @php $scOffset += $c['share']; @endphp
+                            @endforeach
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                            <span class="sc-num" style="font-size:clamp(1.8rem,5vw,4rem)">4</span>
+                            <span class="sc-lbl mt-1">Japanese shareholders</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7">
+                    <span class="sc-eyebrow sa sa-left" style="--d:50">Ownership</span>
+                    <h2 class="sc-h2 mt-3 mb-5 sa sa-up" style="--d:150">A consortium of leading Japanese enterprises</h2>
+                    <div class="grid sc-gap-s">
+                        @foreach($scShareholders as $c)
+                            <div class="sc-card px-4 py-3 sa sa-right" style="--d:{{ 400 + $loop->index * 250 }}">
+                                <div class="flex items-center gap-3">
+                                    <span class="flex h-10 w-14 shrink-0 items-center justify-center rounded-xl bg-white">
+                                        <img src="{{ asset($c['logo']) }}" alt="" class="max-h-6 w-auto max-w-[3rem] object-contain" loading="lazy" decoding="async">
+                                    </span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate font-bold" style="font-size:clamp(.8rem,1.4vw,1.15rem)">{{ $c['name'] }}</span>
+                                        <span class="block sc-lbl">{{ $c['sector'] }}</span>
+                                    </span>
+                                    <span class="font-extrabold tabular-nums" style="font-size:clamp(1.1rem,2.2vw,1.8rem)">{{ $c['share'] }}%</span>
+                                </div>
+                                <div class="sc-bar" style="margin-top:.6rem"><i style="width:{{ $c['share'] * 2.5 }}%;background:{{ $c['color'] }};--d:{{ $loop->index * 250 }}"></i></div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- ── 6. GALLERY (foto bergerak) ── --}}
+        @if($scPhotos->isNotEmpty())
+        <section class="sc-slide" data-slide="gallery" data-title="Gallery" data-duration="{{ $scGalleryMs }}">
+            <div class="sc-photos" aria-hidden="true">
+                @foreach($scPhotos as $p)
+                    <figure class="sc-photo {{ $loop->odd ? 'kb-a' : 'kb-b' }}" data-title="{{ $p->title }}" data-desc="{{ $p->description }}">
+                        <img src="{{ $p->image_url }}" alt="{{ $p->title }}" decoding="async">
+                    </figure>
+                @endforeach
+                <div class="sc-photos-shade"></div>
+            </div>
+            <div class="sc-wrap flex items-end">
+                <div id="scPhotoCopy" class="max-w-3xl">
+                    <span class="sc-eyebrow sa sa-left" style="--d:100">Terminal Gallery</span>
+                    <h2 id="scPhotoTitle" class="sc-h2 sc-ptitle mt-3"></h2>
+                    <p id="scPhotoDesc" class="sc-p sc-pdesc mt-3"></p>
+                    <div id="scPhotoCount" class="sc-pcount mt-4"></div>
+                </div>
+            </div>
+        </section>
+        @endif
+
+        {{-- ── 7. SHIPPING ROUTES ── --}}
+        <section class="sc-slide" data-slide="routes" data-title="Shipping Routes" data-duration="12000">
+            <div class="sc-wrap grid sc-gap lg:grid-cols-12" style="grid-template-rows:auto minmax(0,1fr)">
+                <div class="lg:col-span-4 flex flex-col justify-center min-h-0">
+                    <span class="sc-eyebrow sa sa-left" style="--d:50">Global Connectivity</span>
+                    <h2 class="sc-h2 mt-3 sa sa-up" style="--d:200">Shipping Route Network</h2>
+                    <p class="sc-p mt-3 hidden sm:block sa sa-up" style="--d:350">Domestic feeder channels and international deep-sea lanes connecting major Asian automotive hubs.</p>
+                    <div class="mt-5 grid grid-cols-2 sc-gap-s sa sa-up" style="--d:500">
+                        <div class="sc-card p-4"><div class="sc-lbl">International</div><div class="sc-num mt-1" style="font-size:clamp(1.6rem,4vw,3.2rem)"><span id="scIntl" data-count="0">0</span></div></div>
+                        <div class="sc-card p-4"><div class="sc-lbl">Domestic</div><div class="sc-num mt-1" style="font-size:clamp(1.6rem,4vw,3.2rem)"><span id="scDom" data-count="0">0</span></div></div>
+                    </div>
+                    <div class="sc-card p-4 mt-4 sa sa-up" style="--d:700">
+                        <div class="sc-lbl">Now connecting</div>
+                        <div id="scRouteName" class="sc-route-name mt-1">Patimban Port</div>
+                        <div id="scRouteMeta" class="sc-lbl mt-1">&nbsp;</div>
+                    </div>
+                </div>
+                <div class="lg:col-span-8 relative min-h-[36vh] lg:min-h-0 rounded-3xl overflow-hidden sa sa-zoom" style="--d:300;border:1px solid rgba(255,255,255,.18)">
+                    <div id="scMap" class="absolute inset-0"></div>
+                </div>
+            </div>
+        </section>
+
+        {{-- ── 8. SPECIFICATIONS ── --}}
+        <section class="sc-slide" data-slide="specs" data-title="Specifications" data-duration="9000">
+            <div class="sc-wrap flex flex-col justify-center">
+                <span class="sc-eyebrow sa sa-left" style="--d:50">Terminal Specifications</span>
+                <h2 class="sc-h2 mt-3 sa sa-up" style="--d:200">An integrated vehicle terminal facility</h2>
+                <div class="mt-6 grid items-stretch sc-gap-s lg:grid-cols-5">
+                    <div class="sc-card lg:col-span-2 p-6 flex flex-col justify-between sa sa-zoom" style="--d:400;background:rgba(38,52,122,.55)">
+                        <span class="sc-lbl">{{ $featured['label'] }}</span>
+                        <div>
+                            <div class="sc-num" style="font-size:clamp(3rem,min(10vw,16vh),8rem)"><span data-count="{{ $featured['value'] }}">0</span></div>
+                            <div class="sc-p mt-1">{{ $featured['unit'] }} of quay length</div>
+                        </div>
+                    </div>
+                    <div class="sc-card lg:col-span-3 p-6 flex flex-col justify-center sa sa-right" style="--d:600">
+                        <div class="grid" style="gap:clamp(.8rem,2.4vh,1.6rem)">
+                            @foreach($specs as $spec)
+                                <div class="sc-spec-row">
+                                    <span class="sc-p">{{ $spec['label'] }}</span>
+                                    <span class="dots" aria-hidden="true"></span>
+                                    <span class="sc-spec-val">{{ $spec['value'] }}</span>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-5 flex flex-wrap gap-3 sa sa-up" style="--d:900">
+                    @foreach($compliance as $item)
+                        <span class="sc-pill">✓ {{ $item }}</span>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        {{-- ── 9. LOCATION & CONTACT ── --}}
+        <section class="sc-slide" data-slide="contact" data-title="Contact" data-duration="10000">
+            <div class="sc-wrap grid items-center sc-gap lg:grid-cols-12">
+                <div class="lg:col-span-5">
+                    <span class="sc-eyebrow sa sa-left" style="--d:50">Our Address</span>
+                    <h2 class="sc-h2 mt-3 sa sa-up" style="--d:200">Ready to Partner with <span class="sc-red">PICT?</span></h2>
+                    <p class="sc-p mt-4 sa sa-up" style="--d:400">
+                        Inquire about terminal tariffs, berthing schedules, and automotive handling solutions.
+                    </p>
+                    <div class="sc-card p-4 mt-5 sa sa-up" style="--d:600">
+                        <div class="sc-lbl">Port Location</div>
+                        <div class="mt-1 font-bold" style="font-size:clamp(.85rem,1.4vw,1.15rem)">Patimban Port, Pusakanagara, Subang Regency, West Java, Indonesia</div>
+                    </div>
+                    <div class="mt-5 sa sa-zoom" style="--d:800">
+                        <span class="sc-cta">Contact us · {{ url('/contact') }}</span>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 sc-map-frame sa sa-zoom" style="--d:300">
+                    <iframe data-src="https://www.google.com/maps?q=Pelabuhan+Patimban,+Subang,+Jawa+Barat&z=15&t=k&output=embed"
+                            referrerpolicy="no-referrer-when-downgrade" title="Peta lokasi Patimban Port"></iframe>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    {{-- Bar progres --}}
+    <div class="sc-bottom" id="scBar"></div>
+    <div class="sc-hint" id="scHint">Click anywhere to enter full screen</div>
+</div>
+
 @endsection
 
 @push('scripts')
@@ -643,6 +1381,9 @@
 <script src="https://cdn.jsdelivr.net/npm/i18n-iso-countries@7.7.0/langs/en.min.js"></script>
 
 <script>
+/* ═══ DATA RUTE (dipakai halaman utama & Showcase Mode) ═══ */
+window.__pictRoutes = @json($shippingRoutes ?? []);
+
 /* ═══ HELPER ═══ */
 function nearestLng(lng, ref) {
     while (lng - ref > 180)  lng -= 360;
@@ -769,7 +1510,7 @@ window.initHomeScripts = function() {
         window.myRouteMap = null;
     }
 
-    const routesData = @json($shippingRoutes ?? []);
+    const routesData = window.__pictRoutes;
 
     if (!Array.isArray(routesData) || routesData.length === 0) {
         return;
@@ -830,7 +1571,7 @@ window.initHomeScripts = function() {
             try {
                 const line = L.polyline(
                     [[hub.latitude, hub.mapLng], [route.latitude, route.mapLng]],
-                    { color: route.color || markerColor(route.category), weight: 2, dashArray: '6 4', opacity: 0.7 }
+                    { color: route.color || markerColor(route.category), weight: 2, dashArray: '6 4', opacity: 0.7, className: 'route-flow' }
                 );
                 line.addTo(linesLayer);
                 lineRefs.push({ line, category: route.category });
@@ -999,5 +1740,363 @@ window.initHomeScripts = function() {
 
 document.addEventListener('DOMContentLoaded', window.initHomeScripts);
 document.addEventListener('swup:page:view', window.initHomeScripts);
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   SHOWCASE MODE — presentasi otomatis layar penuh
+   Pemicu: tombol [data-showcase-open], ?showcase=1,
+           atau otomatis saat browser masuk fullscreen (F11).
+═══════════════════════════════════════════════════════════════ */
+(function () {
+    if (window.__pictShowcaseCleanup) window.__pictShowcaseCleanup();
+
+    function initShowcase() {
+        const root = document.getElementById('showcase');
+        if (!root) return null;
+
+        const listeners = [];
+        const on = (target, type, fn, opts) => {
+            target.addEventListener(type, fn, opts);
+            listeners.push(() => target.removeEventListener(type, fn, opts));
+        };
+
+        /* ── Data rute (untuk slide peta) ── */
+        const routes = (window.__pictRoutes || [])
+            .map(r => ({ ...r, lat: parseFloat(r.latitude), lng: parseFloat(r.longitude) }))
+            .filter(r => isFinite(r.lat) && isFinite(r.lng));
+
+        let slides = [...root.querySelectorAll('.sc-slide')];
+        const routeSlide = root.querySelector('[data-slide="routes"]');
+        if (routeSlide && (typeof L === 'undefined' || routes.length < 2)) {
+            routeSlide.remove();
+            slides = slides.filter(s => s !== routeSlide);
+        }
+
+        const nonHub = routes.filter(r => r.category !== 'hub');
+        const intlEl = root.querySelector('#scIntl');
+        const domEl = root.querySelector('#scDom');
+        if (intlEl) intlEl.dataset.count = nonHub.filter(r => r.category !== 'domestic').length;
+        if (domEl) domEl.dataset.count = nonHub.filter(r => r.category === 'domestic').length;
+
+        /* ── Elemen ── */
+        const bar = root.querySelector('#scBar');
+        const hint = root.querySelector('#scHint');
+        const state = { open: false, autoOpened: false, dismissed: false, paused: false, index: 0, elapsed: 0, dur: 8000, last: 0, raf: 0, name: '' };
+
+        /* ── Segmen progres ── */
+        bar.innerHTML = '';
+        const segs = slides.map((s, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'sc-seg';
+            b.innerHTML = '<span class="sc-seg-fill"></span><span class="lbl"></span>';
+            b.querySelector('.lbl').textContent = s.dataset.title || '';
+            b.addEventListener('click', () => go(i));
+            bar.appendChild(b);
+            return b;
+        });
+
+        /* ── Hitung naik angka ── */
+        function countUp(el) {
+            const target = parseFloat(el.dataset.count);
+            if (!isFinite(target)) return;
+            const dec = parseInt(el.dataset.decimals || '0', 10);
+            const dur = 1600;
+            const t0 = performance.now();
+            const step = now => {
+                const p = Math.min((now - t0) / dur, 1);
+                const e = 1 - Math.pow(1 - p, 3);
+                el.textContent = (target * e).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+                if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        }
+
+        /* ── Galeri foto ── */
+        const photos = [...root.querySelectorAll('.sc-photo')];
+        const copy = root.querySelector('#scPhotoCopy');
+        const pTitle = root.querySelector('#scPhotoTitle');
+        const pDesc = root.querySelector('#scPhotoDesc');
+        const pCount = root.querySelector('#scPhotoCount');
+        let photoIdx = -1;
+        function showPhoto(i) {
+            if (i === photoIdx || !photos[i]) return;
+            photoIdx = i;
+            photos.forEach((p, k) => p.classList.toggle('is-on', k === i));
+            pTitle.textContent = photos[i].dataset.title || '';
+            pDesc.textContent = photos[i].dataset.desc || '';
+            pCount.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(photos.length).padStart(2, '0');
+            copy.classList.remove('sc-swap'); void copy.offsetWidth; copy.classList.add('sc-swap');
+        }
+
+        /* ── Peta rute ── */
+        let map = null, hubMarker = null, items = [], shown = 0, bounds = null;
+        const rName = root.querySelector('#scRouteName');
+        const rMeta = root.querySelector('#scRouteMeta');
+
+        function pinIcon(color, size) {
+            return L.divIcon({
+                className: 'sc-pin',
+                html: `<i style="width:${size}px;height:${size}px;background:${color}"></i>`,
+                iconSize: [size, size],
+                iconAnchor: [size / 2, size / 2],
+            });
+        }
+        function colorOf(r) {
+            return r.color || (r.category === 'hub' ? '#EC2029' : r.category === 'domestic' ? '#0EA5E9' : '#F59E0B');
+        }
+        function buildMap() {
+            const el = root.querySelector('#scMap');
+            if (!el || map) return;
+            const hub = routes.find(r => r.category === 'hub');
+            const refLng = hub ? hub.lng : 108;
+            const pts = routes.map(r => ({ ...r, mLng: nearestLng(r.lng, refLng) }));
+
+            map = L.map(el, {
+                zoomControl: false, scrollWheelZoom: false, dragging: false, doubleClickZoom: false,
+                touchZoom: false, keyboard: false, boxZoom: false, worldCopyJump: true, minZoom: 2,
+            });
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                attribution: 'Tiles © Esri', maxZoom: 16,
+            }).addTo(map);
+
+            bounds = L.latLngBounds(pts.map(r => [r.lat, r.mLng]));
+            map.fitBounds(bounds, { padding: [60, 60], maxZoom: 5 });
+
+            const hp = pts.find(r => r.category === 'hub');
+            if (hp) {
+                hubMarker = L.marker([hp.lat, hp.mLng], { icon: pinIcon('#EC2029', 22) })
+                    .bindTooltip(escapeHtml(hp.name), { permanent: true, direction: 'top', offset: [0, -12], className: 'sc-tooltip' })
+                    .addTo(map);
+            }
+
+            items = pts.filter(r => r.category !== 'hub').map(r => {
+                const color = colorOf(r);
+                const line = hp ? L.polyline([[hp.lat, hp.mLng], [r.lat, r.mLng]], { color, weight: 2, opacity: .85, className: 'sc-route-line' }) : null;
+                const marker = L.marker([r.lat, r.mLng], { icon: pinIcon(color, 14) })
+                    .bindTooltip(escapeHtml(r.name), { permanent: true, direction: 'right', offset: [8, 0], className: 'sc-tooltip' });
+                return { route: r, line, marker };
+            });
+        }
+        function announce(r) {
+            if (rName) rName.textContent = r.name || '';
+            if (rMeta) {
+                const parts = [];
+                if (r.country) parts.push(r.country);
+                if (r.transit_days) parts.push('Transit ' + r.transit_days + ' days');
+                rMeta.textContent = parts.join(' · ') || '\u00A0';
+            }
+        }
+        function showRoutes(n) {
+            if (!map) return;
+            if (n < shown) {
+                items.forEach(it => { if (it.line) it.line.remove(); it.marker.remove(); });
+                shown = 0;
+            }
+            while (shown < n && items[shown]) {
+                const it = items[shown];
+                if (it.line) it.line.addTo(map);
+                it.marker.addTo(map);
+                announce(it.route);
+                shown++;
+            }
+        }
+        function enterRoutes() {
+            buildMap();
+            if (!map) return;
+            showRoutes(0);
+            if (rName) rName.textContent = 'Patimban Port';
+            if (rMeta) rMeta.textContent = '\u00A0';
+            const fit = () => { map.invalidateSize(); if (bounds) map.fitBounds(bounds, { padding: [60, 60], maxZoom: 5 }); };
+            setTimeout(fit, 60);
+            setTimeout(fit, 1100);
+        }
+
+        /* ── Navigasi slide ── */
+        function go(i) {
+            state.index = (i + slides.length) % slides.length;
+            const slide = slides[state.index];
+            state.elapsed = 0;
+            state.dur = parseInt(slide.dataset.duration, 10) || 8000;
+            state.name = slide.dataset.slide || '';
+
+            slides.forEach((s, k) => s.classList.toggle('is-active', k === state.index));
+            segs.forEach((g, k) => {
+                g.classList.toggle('is-current', k === state.index);
+                g.querySelector('.sc-seg-fill').style.transform = k < state.index ? 'scaleX(1)' : 'scaleX(0)';
+            });
+
+            slide.querySelectorAll('[data-count]').forEach(countUp);
+            if (state.name === 'gallery') { photoIdx = -1; showPhoto(0); }
+            if (state.name === 'routes') enterRoutes();
+        }
+        const next = () => go(state.index + 1);
+        const prev = () => go(state.index - 1);
+
+        /* ── Loop waktu (mendukung pause) ── */
+        function loop(ts) {
+            if (!state.open) return;
+            if (!state.last) state.last = ts;
+            const dt = Math.min(ts - state.last, 100);
+            state.last = ts;
+
+            if (!state.paused && !document.hidden) {
+                state.elapsed += dt;
+                const p = Math.min(state.elapsed / state.dur, 1);
+                segs[state.index].querySelector('.sc-seg-fill').style.transform = `scaleX(${p})`;
+
+                if (state.name === 'gallery' && photos.length) showPhoto(Math.min(photos.length - 1, Math.floor(p * photos.length)));
+                if (state.name === 'routes' && items.length) showRoutes(Math.min(items.length, Math.ceil(Math.min(p / 0.78, 1) * items.length)));
+
+                if (state.elapsed >= state.dur) next();
+            }
+            state.raf = requestAnimationFrame(loop);
+        }
+
+        /* ── Fullscreen ── */
+        const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+        const desktopLike = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        function isFull() {
+            if (fsEl()) return true;
+            if (!desktopLike()) return false;
+            return window.matchMedia('(display-mode: fullscreen)').matches ||
+                   (window.innerWidth >= screen.width - 1 && window.innerHeight >= screen.height - 1);
+        }
+        function enterFS() {
+            const f = root.requestFullscreen || root.webkitRequestFullscreen;
+            if (f && !fsEl()) { try { const r = f.call(root); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+        }
+        function exitFS() {
+            const f = document.exitFullscreen || document.webkitExitFullscreen;
+            if (f && fsEl()) { try { const r = f.call(document); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+        }
+
+        /* ── Idle: sembunyikan kontrol & kursor ── */
+        let idleT = 0;
+        function poke() {
+            root.classList.remove('is-idle');
+            clearTimeout(idleT);
+            idleT = setTimeout(() => root.classList.add('is-idle'), 3500);
+        }
+
+        /* ── Buka / tutup ── */
+        function lazyLoad() {
+            root.querySelectorAll('iframe[data-src]').forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src'); });
+        }
+        function open(opts = {}) {
+            if (state.open) return;
+            state.open = true;
+            state.autoOpened = !!opts.auto;
+            root.classList.add('is-open');
+            root.setAttribute('aria-hidden', 'false');
+            document.documentElement.style.overflow = 'hidden';
+            lazyLoad();
+            try { root.focus({ preventScroll: true }); } catch (e) {}
+            go(0);
+            state.last = 0;
+            cancelAnimationFrame(state.raf);
+            state.raf = requestAnimationFrame(loop);
+            if (opts.fullscreen) enterFS();
+            hint.classList.toggle('is-show', !opts.fullscreen && !isFull());
+            poke();
+        }
+        function close(opts = {}) {
+            if (!state.open) return;
+            state.open = false;
+            cancelAnimationFrame(state.raf);
+            clearTimeout(idleT);
+            root.classList.remove('is-open', 'is-idle');
+            root.setAttribute('aria-hidden', 'true');
+            document.documentElement.style.overflow = '';
+            hint.classList.remove('is-show');
+            const apiFull = !!fsEl();
+            exitFS();
+            if (!opts.silent) state.dismissed = !apiFull && isFull();
+        }
+
+        /* ── Deteksi fullscreen (F11 / API) ── */
+        function checkFS() {
+            const full = isFull();
+            if (full && !state.open && !state.dismissed) open({ auto: true });
+            else if (!full) {
+                state.dismissed = false;
+                if (state.open && state.autoOpened) close({ silent: true });
+            }
+        }
+
+        /* ── Event ── */
+        on(document, 'click', e => {
+            const b = e.target.closest('[data-showcase-open]');
+            if (b) { e.preventDefault(); open({ fullscreen: true }); }
+        });
+
+        on(root, 'click', e => {
+            const b = e.target.closest('[data-sc]');
+            if (!b) {
+                if (hint.classList.contains('is-show')) { enterFS(); hint.classList.remove('is-show'); }
+                return;
+            }
+            const a = b.dataset.sc;
+            if (a === 'next') next();
+            else if (a === 'prev') prev();
+            else if (a === 'play') { state.paused = !state.paused; root.classList.toggle('is-paused', state.paused); }
+            else if (a === 'fs') { fsEl() ? exitFS() : enterFS(); hint.classList.remove('is-show'); }
+            else if (a === 'close') close();
+        });
+
+        on(document, 'keydown', e => {
+            if (!state.open) return;
+            poke();
+            if (e.key === 'ArrowRight') next();
+            else if (e.key === 'ArrowLeft') prev();
+            else if (e.key === ' ') { e.preventDefault(); state.paused = !state.paused; root.classList.toggle('is-paused', state.paused); }
+            else if (e.key === 'Escape') close();
+            else if (e.key === 'f' || e.key === 'F') { fsEl() ? exitFS() : enterFS(); }
+        });
+
+        on(root, 'pointermove', poke);
+        on(root, 'pointerdown', poke);
+
+        let tx = null;
+        on(root, 'touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+        on(root, 'touchend', e => {
+            if (tx === null) return;
+            const dx = e.changedTouches[0].clientX - tx;
+            tx = null;
+            if (Math.abs(dx) > 60) (dx < 0 ? next() : prev());
+        });
+
+        on(window, 'resize', () => { checkFS(); if (map && state.open) map.invalidateSize(); });
+        on(document, 'fullscreenchange', checkFS);
+        on(document, 'webkitfullscreenchange', checkFS);
+
+        /* ── Auto-start ── */
+        if (/[?&]showcase=1(&|$)/.test(location.search)) setTimeout(() => open({ auto: false }), 300);
+        else setTimeout(checkFS, 400);
+
+        return () => {
+            listeners.forEach(fn => fn());
+            cancelAnimationFrame(state.raf);
+            clearTimeout(idleT);
+            document.documentElement.style.overflow = '';
+            if (map) { map.remove(); map = null; }
+            if (state.open) { root.classList.remove('is-open'); exitFS(); }
+        };
+    }
+
+    let teardown = null;
+    const boot = () => { if (teardown) teardown(); teardown = initShowcase(); };
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+    else boot();
+    document.addEventListener('swup:page:view', boot);
+
+    window.__pictShowcaseCleanup = () => {
+        if (teardown) teardown();
+        teardown = null;
+        document.removeEventListener('swup:page:view', boot);
+    };
+})();
 </script>
 @endpush
