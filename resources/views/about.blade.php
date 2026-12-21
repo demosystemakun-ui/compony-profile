@@ -565,29 +565,6 @@
             <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 50 Q360 0 720 50 T1440 50 V80 H0Z"/></svg>
         </div>
 
-        {{-- 6. Contact --}}
-        <section class="relative overflow-hidden bg-[#b91c1c] text-white">
-            <div class="blob -left-16 -top-10 h-56 w-56 bg-white/10" aria-hidden="true"></div>
-            <div class="blob right-10 -bottom-16 h-72 w-72 bg-[#0c1c36]/20" aria-hidden="true"></div>
-
-            <div class="relative mx-auto flex max-w-6xl flex-col gap-8 px-6 pb-16 pt-6 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:pb-20">
-                <div>
-                    <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Contact the terminal</h2>
-                    <p class="mt-3 max-w-xl text-base leading-7 text-red-100">
-                        Patimban Port, Pusakanagara, Subang Regency, West Java. For terminal services, shipping schedules or a site visit, contact the PICT team.
-                    </p>
-                </div>
-
-                <a href="/contact"
-                class="on-dark btn-soft inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-bold text-[#b91c1c] shadow-lg shadow-black/15 hover:bg-red-50">
-                    Contact PICT
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
-                    </svg>
-                </a>
-            </div>
-        </section>
-
     </div>
     @endsection
 
