@@ -1089,7 +1089,7 @@
     {{-- Bar atas --}}
     <div class="sc-top">
         <div class="sc-brand">
-            <span class="sc-logo">PICT</span>
+            <img class="sc-logo" src="{{ asset('assets/images/pict.png') }}" alt="PICT">
             <span class="sc-brand-name">PT Patimban International Car Terminal</span>
         </div>
         <div class="sc-controls">
