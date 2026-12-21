@@ -992,20 +992,52 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   9. SLIDE 1 — INTRO
+   9. SLIDE 1 — INTRO (Gambar belakang tetap jelas)
 ═══════════════════════════════════════════════════════════════ */
 .sc-hero-img {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; opacity: 1;
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center right;
+    opacity: 1;
+    filter: saturate(1.06) contrast(1.03);
     animation: kenBurns 28s ease-in-out infinite alternate;
 }
+
+/* Gradasi putih hanya di sisi kiri tempat teks, tidak menutup gambar kanan */
 .sc-hero-shade {
     position: absolute; inset: 0;
-    background: linear-gradient(90deg,
-        #ffffff 0%, #ffffff 36%,
-        rgba(255,255,255,.9) 52%,
-        rgba(255,255,255,.1) 100%);
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(255,255,255,.96) 0%,
+        rgba(255,255,255,.88) 22%,
+        rgba(255,255,255,.55) 36%,
+        rgba(255,255,255,.12) 50%,
+        rgba(255,255,255,0) 62%
+    );
 }
+
+/* Teks tetap di sisi kiri, tidak melebar ke area gambar */
+.sc-slide[data-slide="intro"] .sc-wrap {
+    max-width: min(46rem, 52vw) !important;
+}
+
+@media (max-width: 900px) {
+    .sc-hero-shade {
+        background: linear-gradient(
+            90deg,
+            rgba(255,255,255,.96) 0%,
+            rgba(255,255,255,.88) 40%,
+            rgba(255,255,255,.55) 70%,
+            rgba(255,255,255,.15) 100%
+        );
+    }
+    .sc-slide[data-slide="intro"] .sc-wrap {
+        max-width: 100% !important;
+    }
+}
+
 .sc-slide[data-slide="intro"] .sc-h1 {
     background: linear-gradient(110deg,
         var(--sc-navy) 0%, var(--sc-navy) 40%,
