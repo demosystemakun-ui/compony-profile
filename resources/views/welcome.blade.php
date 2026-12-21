@@ -427,7 +427,7 @@
   
 
 /* ═══════════════════════════════════════════════════════════════
-   SHOWCASE MODE — FLUID & FRIENDLY (SOFT MODERN)
+   SHOWCASE MODE — LIVING / ADVERTISEMENT EDITION
 ═══════════════════════════════════════════════════════════════ */
 .sc {
     position: fixed; inset: 0;
@@ -455,21 +455,64 @@
 .sc.is-idle .sc-controls,
 .sc.is-idle .sc-bottom { opacity: 0; pointer-events: none; }
 
-/* Sembunyikan dekorasi lama */
 .sc-ship, .sc-grid-lines, .sc-dot, .sc-wave { display: none !important; }
 
-/* ── Background: lembut & hangat ── */
-.sc-bg { position: absolute; inset: 0; background: #fafbfc; }
+/* ═══════════════════════════════════════════════════════════════
+   1. AMBIENT BACKGROUND — selalu bergerak, terasa hidup
+═══════════════════════════════════════════════════════════════ */
+.sc-bg {
+    position: absolute; inset: 0;
+    background:
+        radial-gradient(at 15% 10%, rgba(255,228,230,.65) 0%, transparent 48%),
+        radial-gradient(at 85% 90%, rgba(219,234,254,.6) 0%, transparent 48%),
+        radial-gradient(at 50% 50%, rgba(254,243,199,.35) 0%, transparent 55%),
+        #fafbfc;
+    background-size: 200% 200%;
+    animation: scMeshDrift 22s ease-in-out infinite alternate;
+}
+@keyframes scMeshDrift {
+    0%   { background-position: 0% 0%, 100% 100%, 50% 50%; }
+    100% { background-position: 40% 30%, 60% 70%, 30% 60%; }
+}
+
 .sc-blob {
     position: absolute; border-radius: 9999px; filter: blur(120px);
     animation: scDrift 26s ease-in-out infinite alternate;
+    will-change: transform;
 }
-.sc-b1 { width: 50vmax; height: 50vmax; background: #ffe4e6; opacity: .55; left: -18vmax; top: -18vmax; }
-.sc-b2 { width: 50vmax; height: 50vmax; background: #dbeafe; opacity: .5;  right: -18vmax; bottom: -18vmax; animation-delay: -9s; }
+.sc-b1 { width: 50vmax; height: 50vmax; background: #ffe4e6; opacity: .5; left: -18vmax; top: -18vmax; }
+.sc-b2 { width: 50vmax; height: 50vmax; background: #dbeafe; opacity: .45; right: -18vmax; bottom: -18vmax; animation-delay: -9s; }
 .sc-b3 { display: none; }
 @keyframes scDrift { to { transform: translate3d(5vmax, 4vmax, 0) scale(1.1); } }
 
-/* ── Top Bar: mengambang, bersih, dengan kontrol yang jelas ── */
+/* ── Floating orbs (partikel mengambang) ── */
+.sc-orbs {
+    position: absolute; inset: 0;
+    pointer-events: none; overflow: hidden;
+    z-index: 1;
+}
+.sc-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(42px);
+    opacity: .4;
+    will-change: transform, opacity;
+    animation: scOrbFloat 18s ease-in-out infinite;
+}
+.sc-orb:nth-child(1) { width: 200px; height: 200px; background: #fecdd3; top: 12%; left: 8%;  animation-delay: 0s; }
+.sc-orb:nth-child(2) { width: 160px; height: 160px; background: #bfdbfe; top: 58%; right: 12%; animation-delay: -4.5s; }
+.sc-orb:nth-child(3) { width: 240px; height: 240px; background: #fef3c7; bottom: 12%; left: 38%; animation-delay: -9s; }
+.sc-orb:nth-child(4) { width: 140px; height: 140px; background: #ddd6fe; top: 28%; right: 28%; animation-delay: -13.5s; }
+
+@keyframes scOrbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: .4; }
+    33%      { transform: translate(35px, -45px) scale(1.12); opacity: .55; }
+    66%      { transform: translate(-28px, 32px) scale(.94); opacity: .32; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   2. TOP BAR & CONTROLS
+═══════════════════════════════════════════════════════════════ */
 .sc-top {
     position: absolute; top: 0; left: 0; right: 0; z-index: 30;
     width: 100%; max-width: 100%; box-sizing: border-box;
@@ -482,6 +525,11 @@
     flex: none; width: clamp(36px, 4.2vh, 46px); height: auto;
     object-fit: contain; display: block;
     filter: drop-shadow(0 2px 6px rgba(15,31,75,.08));
+    animation: scLogoPulse 4s ease-in-out infinite;
+}
+@keyframes scLogoPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.06); }
 }
 .sc-brand-name {
     font-size: clamp(.65rem, .95vw, .8rem); font-weight: 700;
@@ -518,7 +566,9 @@
 .sc.is-paused .ico-play { display: block; }
 .sc.is-paused .ico-pause { display: none; }
 
-/* ── Bottom Nav: pill-based, centered, scrollable ── */
+/* ═══════════════════════════════════════════════════════════════
+   3. BOTTOM NAV — pill navigation
+═══════════════════════════════════════════════════════════════ */
 .sc-bottom {
     position: absolute; left: 0; right: 0; bottom: 0; z-index: 30;
     display: flex; gap: .5rem;
@@ -535,8 +585,7 @@
 
 .sc-seg {
     position: relative;
-    flex: 0 0 auto;
-    min-width: 0;
+    flex: 0 0 auto; min-width: 0;
     display: inline-flex; align-items: center; justify-content: center;
     gap: .4rem;
     padding: .55rem 1rem;
@@ -548,17 +597,14 @@
     color: #64748b;
     cursor: pointer;
     font-size: clamp(.66rem, .82vw, .74rem);
-    font-weight: 600;
-    letter-spacing: .02em;
-    white-space: nowrap;
+    font-weight: 600; letter-spacing: .02em;
+    white-space: nowrap; text-align: center;
+    font-family: inherit;
     transition: all .35s var(--sc-ease);
     box-shadow: 0 2px 8px -4px rgba(15,31,75,.06);
     scroll-snap-align: center;
-    text-align: center;
-    font-family: inherit;
 }
-.sc-seg::before { display: none; } /* track lama dihapus */
-
+.sc-seg::before { display: none; }
 .sc-seg:hover {
     background: #fff;
     border-color: rgba(15,31,75,.16);
@@ -567,51 +613,42 @@
     box-shadow: 0 8px 18px -6px rgba(15,31,75,.14);
 }
 .sc-seg:focus-visible { outline: 2px solid var(--sc-red); outline-offset: 2px; }
-
 .sc-seg.is-current {
-    background: var(--sc-navy);
-    color: #fff;
+    background: var(--sc-navy); color: #fff;
     border-color: var(--sc-navy);
     box-shadow: 0 8px 24px -8px rgba(15,31,75,.45);
     transform: translateY(-1px);
 }
 .sc-seg.is-current:hover {
     transform: translateY(-1px) scale(1.02);
-    background: var(--sc-navy);
-    color: #fff;
+    background: var(--sc-navy); color: #fff;
 }
-
-/* Progress fill di dalam pill aktif */
 .sc-seg-fill {
     position: absolute;
     left: 10px; right: 10px; bottom: 3px;
-    height: 2px;
-    border-radius: 999px;
+    height: 2px; border-radius: 999px;
     background: #fff;
     opacity: 0;
     transform-origin: left;
     transform: scaleX(0);
     pointer-events: none;
 }
-.sc-seg.is-current .sc-seg-fill { opacity: .75; }
+.sc-seg.is-current .sc-seg-fill { opacity: .85; }
 
-/* Mobile: pill scrollable, label tetap tampil */
 @media (max-width: 640px) {
-    .sc-bottom {
-        justify-content: flex-start;
-        padding-left: 16px; padding-right: 16px;
-    }
+    .sc-bottom { justify-content: flex-start; padding-left: 16px; padding-right: 16px; }
     .sc-seg { padding: .5rem .85rem; font-size: .68rem; }
-    .sc-brand-name { display: none; } /* hemat ruang di top bar mobile */
+    .sc-brand-name { display: none; }
 }
 
-/* ── Hint: tooltip mengambang dengan kbd styling ── */
+/* ═══════════════════════════════════════════════════════════════
+   4. HINT — dengan kbd styling
+═══════════════════════════════════════════════════════════════ */
 .sc-hint {
     position: absolute; left: 50%; bottom: clamp(84px, 13vh, 112px);
     transform: translateX(-50%) translateY(10px);
     z-index: 40;
-    padding: .55rem 1rem;
-    border-radius: 9999px;
+    padding: .55rem 1rem; border-radius: 9999px;
     background: rgba(15,31,75,.95);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -626,18 +663,16 @@
 .sc-hint.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .sc-hint kbd {
     display: inline-block;
-    padding: 2px 7px;
-    border-radius: 5px;
+    padding: 2px 7px; border-radius: 5px;
     background: rgba(255,255,255,.16);
-    font-family: inherit;
-    font-size: .66rem;
-    font-weight: 700;
-    letter-spacing: 0;
-    line-height: 1.4;
+    font-family: inherit; font-size: .66rem;
+    font-weight: 700; letter-spacing: 0; line-height: 1.4;
 }
 .sc-hint .sep { opacity: .35; }
 
-/* ── Slide Transitions: lembut dengan scale halus ── */
+/* ═══════════════════════════════════════════════════════════════
+   5. SLIDE TRANSITIONS — fluid dengan depth
+═══════════════════════════════════════════════════════════════ */
 .sc-stage { position: absolute; inset: 0; z-index: 10; }
 .sc-slide {
     position: absolute; inset: 0;
@@ -646,7 +681,7 @@
     padding: var(--sc-pt) var(--sc-px) var(--sc-pb);
     overflow: hidden;
     opacity: 0; visibility: hidden;
-    transform: scale(1.015);
+    transform: scale(1.02);
     transition: opacity .65s var(--sc-ease),
                 transform .65s var(--sc-ease),
                 visibility 0s linear .65s;
@@ -658,7 +693,6 @@
                 transform .65s var(--sc-ease),
                 visibility 0s;
 }
-
 .sc-wrap {
     position: relative; z-index: 2;
     width: 100%; height: 100%; max-width: 100%;
@@ -669,7 +703,9 @@
 .sc-gap   { gap: clamp(1rem, 2.5vw, 2.5rem); }
 .sc-gap-s { gap: clamp(.65rem, 1.5vw, 1.25rem); }
 
-/* Animasi masuk halus dengan sedikit spring */
+/* ═══════════════════════════════════════════════════════════════
+   6. ENTRANCE ANIMATIONS — lebih dramatis & bervariasi
+═══════════════════════════════════════════════════════════════ */
 .sa-up    { --an: scUp; }
 .sa-left  { --an: scLeft; }
 .sa-right { --an: scRight; }
@@ -677,24 +713,22 @@
 .sa-grow  { --an: scGrow; }
 .sc-slide.is-active .sa {
     animation-name: var(--an, scUp);
-    animation-duration: .8s;
+    animation-duration: .85s;
     animation-timing-function: cubic-bezier(.16, 1, .3, 1);
     animation-fill-mode: both;
     animation-delay: calc(var(--d, 0) * 1ms);
 }
-@keyframes scUp    { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@keyframes scLeft  { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
-@keyframes scRight { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
-@keyframes scZoom  { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes scUp    { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes scLeft  { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes scRight { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes scZoom  { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
 @keyframes scGrow  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes scPop   { 0% { transform: scale(0); } 70% { transform: scale(1.18); } 100% { transform: scale(1); } }
 @keyframes scSeg   { from { stroke-dasharray: 0 100; } }
-.sc-slide.is-active .sc-seg-arc {
-    animation: scSeg 1.1s cubic-bezier(.16,1,.3,1) both;
-    animation-delay: calc(var(--i, 0) * .2s + .25s);
-}
 
-/* ── Tipografi ── */
+/* ═══════════════════════════════════════════════════════════════
+   7. TIPOGRAFI
+═══════════════════════════════════════════════════════════════ */
 .sc-eyebrow {
     display: inline-flex; align-items: center; gap: .55rem;
     padding: 0; background: none;
@@ -705,10 +739,13 @@
 .sc-eyebrow::before {
     content: '';
     display: inline-block;
-    width: 22px; height: 1.5px;
-    background: currentColor;
-    border-radius: 2px;
+    width: 0; height: 1.5px;
+    background: currentColor; border-radius: 2px;
 }
+.sc-slide.is-active .sc-eyebrow::before {
+    animation: scLineDraw .7s var(--sc-ease) .15s both;
+}
+@keyframes scLineDraw { to { width: 22px; } }
 
 .sc-h1 {
     font-size: clamp(2.2rem, min(5.6vw, 9vh), 5.2rem);
@@ -742,19 +779,50 @@
     width: clamp(22px, 2.2vw, 28px); height: clamp(22px, 2.2vw, 28px);
     color: var(--sc-red); background: none; padding: 0;
 }
+.sc-slide.is-active .sc-ico {
+    animation: scIconPulse 2.6s ease-in-out infinite;
+    animation-delay: calc(var(--d, 0) * 1ms + 1.2s);
+}
+@keyframes scIconPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.14); }
+}
 
-/* ── Card: lebih organik dengan hover ── */
+/* ═══════════════════════════════════════════════════════════════
+   8. CARD — shimmer sweep + hover lift
+═══════════════════════════════════════════════════════════════ */
 .sc-card {
+    position: relative;
     background: #ffffff;
     border: 1px solid #e8edf3;
     border-radius: 1.5rem;
     box-shadow: 0 4px 20px -8px rgba(15, 31, 75, 0.08),
                 0 1px 3px rgba(15, 31, 75, 0.04);
     color: var(--sc-navy);
+    overflow: hidden;
     transition: transform .35s var(--sc-ease),
                 box-shadow .35s var(--sc-ease),
                 border-color .35s var(--sc-ease);
 }
+.sc-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -80%;
+    width: 60%; height: 100%;
+    background: linear-gradient(105deg,
+        transparent 30%,
+        rgba(255,255,255,.55) 50%,
+        transparent 70%);
+    transform: skewX(-18deg);
+    animation: scCardShimmer 5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+@keyframes scCardShimmer {
+    0%, 60% { left: -80%; }
+    100%    { left: 140%; }
+}
+.sc-card > * { position: relative; z-index: 2; }
 .sc-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 40px -12px rgba(15, 31, 75, 0.14),
@@ -775,27 +843,42 @@
     transition: all .25s var(--sc-ease);
 }
 .sc-pill:hover {
-    background: #fff;
-    transform: translateY(-1px);
+    background: #fff; transform: translateY(-2px);
     box-shadow: 0 6px 16px -6px rgba(15,31,75,.14);
 }
 
 .sc-bar {
     height: 3px; border-radius: 999px; margin-top: 1rem;
     background: #e8edf3; overflow: hidden;
+    position: relative;
 }
 .sc-bar > i {
     display: block; height: 100%;
     background: var(--sc-navy);
     transform-origin: left;
     border-radius: 999px;
+    position: relative;
+}
+.sc-bar > i::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg,
+        transparent, rgba(255,255,255,.6), transparent);
+    animation: scBarShimmer 2s ease-in-out infinite;
+}
+@keyframes scBarShimmer {
+    0%, 100% { transform: translateX(-100%); }
+    50%      { transform: translateX(100%); }
 }
 .sc-slide.is-active .sc-bar > i {
     animation: scGrow 1.2s cubic-bezier(.16,1,.3,1) both;
     animation-delay: calc(var(--d, 0) * 1ms + 400ms);
 }
 
-/* ── Slide 1: Hero ── */
+/* ═══════════════════════════════════════════════════════════════
+   9. SLIDE 1 — INTRO
+═══════════════════════════════════════════════════════════════ */
 .sc-hero-img {
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover; opacity: 1;
@@ -809,7 +892,55 @@
         rgba(255,255,255,.1) 100%);
 }
 
-/* ── Slide 4: Timeline ── */
+/* Title gradient shimmer sweep */
+.sc-slide[data-slide="intro"] .sc-h1 {
+    background: linear-gradient(110deg,
+        var(--sc-navy) 0%,
+        var(--sc-navy) 40%,
+        #4a5b9f 50%,
+        var(--sc-navy) 60%,
+        var(--sc-navy) 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: scTitleShimmer 6s ease-in-out infinite;
+}
+@keyframes scTitleShimmer {
+    0%, 100% { background-position: 100% 0; }
+    50%      { background-position: 0% 0; }
+}
+.sc-slide[data-slide="intro"] .sc-h1 .sc-red {
+    background: linear-gradient(110deg,
+        var(--sc-red) 0%,
+        var(--sc-red) 40%,
+        #fb7185 50%,
+        var(--sc-red) 60%,
+        var(--sc-red) 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: scTitleShimmer 6s ease-in-out infinite;
+    animation-delay: -1.2s;
+}
+
+/* Floating pills di intro */
+.sc-slide[data-slide="intro"] .sc-pill {
+    animation: scPillBob 3.5s ease-in-out infinite;
+}
+.sc-slide[data-slide="intro"] .sc-pill:nth-child(1) { animation-delay: 0s; }
+.sc-slide[data-slide="intro"] .sc-pill:nth-child(2) { animation-delay: -1.7s; }
+@keyframes scPillBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   10. SLIDE 4 — TIMELINE
+═══════════════════════════════════════════════════════════════ */
 .sc-slide[data-slide="history"] { background: transparent; color: var(--sc-navy); }
 .sc-tl-item {
     position: relative; padding: 0 0 0 1.5rem;
@@ -822,8 +953,13 @@
     box-shadow: 0 0 0 3px rgba(225,29,72,.15);
 }
 .sc-slide.is-active .sc-tl-dot {
-    animation: scPop .5s cubic-bezier(.34,1.56,.64,1) both;
-    animation-delay: calc(var(--d, 0) * 1ms);
+    animation: scPop .5s cubic-bezier(.34,1.56,.64,1) both,
+               scDotPulse 2.2s ease-in-out infinite 0.8s;
+    animation-delay: calc(var(--d, 0) * 1ms), calc(var(--d, 0) * 1ms + 800ms);
+}
+@keyframes scDotPulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(225,29,72,.15); }
+    50%      { box-shadow: 0 0 0 8px rgba(225,29,72,0); }
 }
 .sc-tl-date {
     display: inline-block; padding: 0; background: none; border: none;
@@ -843,11 +979,160 @@
     .sc-tl-line {
         display: block; position: absolute;
         top: 5px; left: 0; right: 0; height: 1px;
-        background: #cbd5e1; transform-origin: left;
+        background: linear-gradient(90deg,
+            transparent 0%,
+            #cbd5e1 5%, #cbd5e1 95%,
+            transparent 100%);
+        transform-origin: left;
+    }
+    .sc-tl-line::after {
+        content: '';
+        position: absolute;
+        top: -1px; left: 0; width: 40px; height: 3px;
+        background: linear-gradient(90deg, transparent, var(--sc-red), transparent);
+        border-radius: 2px;
+        animation: scLineSweep 4s ease-in-out infinite;
+    }
+    @keyframes scLineSweep {
+        0% { left: 0; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { left: calc(100% - 40px); opacity: 0; }
     }
 }
 
-/* ── Slide 6: Gallery ── */
+/* ═══════════════════════════════════════════════════════════════
+   11. SLIDE 5 — SHAREHOLDERS
+═══════════════════════════════════════════════════════════════ */
+.sc-donut-wrap {
+    position: relative;
+    width: min(40vh, 66vw, 23rem);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    padding: 14px;
+    background: #ffffff;
+    box-shadow: 0 24px 50px -20px rgba(15, 31, 75, 0.18),
+                inset 0 0 0 1px #e8edf3;
+}
+/* Rotating halo behind donut */
+.sc-donut-wrap::before {
+    content: '';
+    position: absolute; inset: -8px;
+    border-radius: 9999px;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(225,29,72,.28) 90deg,
+        transparent 180deg,
+        rgba(59,130,246,.28) 270deg,
+        transparent 360deg
+    );
+    filter: blur(12px);
+    animation: scHaloRotate 12s linear infinite;
+    z-index: -1;
+}
+@keyframes scHaloRotate {
+    to { transform: rotate(360deg); }
+}
+
+.sc-donut-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; pointer-events: none;
+}
+.sc-donut-num {
+    font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+    font-weight: 800; line-height: 1;
+    letter-spacing: -.04em; color: #0f1f4b;
+}
+.sc-slide.is-active .sc-donut-num {
+    animation: scNumPop 1s var(--sc-bounce) .6s both;
+}
+@keyframes scNumPop {
+    0%   { opacity: 0; transform: scale(.4); }
+    100% { opacity: 1; transform: scale(1); }
+}
+.sc-donut-lbl {
+    margin-top: .35rem;
+    font-size: clamp(.62rem, .85vw, .76rem);
+    font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: #64748b; line-height: 1.3;
+}
+
+.sc-seg-arc {
+    animation: scSeg 1.1s cubic-bezier(.16,1,.3,1) both;
+    animation-delay: calc(var(--i, 0) * .2s + .3s);
+}
+
+.sc-owner-card {
+    position: relative;
+    padding: .8rem 1.05rem;
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 1.1rem;
+    box-shadow: 0 6px 18px -10px rgba(15, 31, 75, 0.1);
+    overflow: hidden;
+    transition: transform .3s var(--sc-ease),
+                box-shadow .3s var(--sc-ease),
+                border-color .3s var(--sc-ease);
+}
+.sc-owner-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -60%;
+    width: 50%; height: 100%;
+    background: linear-gradient(105deg,
+        transparent 30%, rgba(255,255,255,.7) 50%, transparent 70%);
+    transform: skewX(-18deg);
+    animation: scCardShimmer 6s ease-in-out infinite;
+    pointer-events: none;
+}
+.sc-owner-card:nth-child(1)::before { animation-delay: 0s; }
+.sc-owner-card:nth-child(2)::before { animation-delay: 1.2s; }
+.sc-owner-card:nth-child(3)::before { animation-delay: 2.4s; }
+.sc-owner-card:nth-child(4)::before { animation-delay: 3.6s; }
+
+.sc-owner-card:hover {
+    transform: translateX(6px);
+    box-shadow: 0 12px 28px -12px rgba(15, 31, 75, 0.18);
+    border-color: rgba(15, 31, 75, 0.14);
+}
+.sc-owner-logo {
+    display: flex; align-items: center; justify-content: center;
+    flex: none;
+    width: 3.6rem; height: 2.8rem;
+    background: #f8fafc;
+    border: 1px solid #e8edf3;
+    border-radius: .8rem;
+    padding: 5px;
+    transition: all .3s var(--sc-ease);
+}
+.sc-owner-card:hover .sc-owner-logo {
+    background: #fff;
+    border-color: rgba(15, 31, 75, 0.12);
+    transform: scale(1.06);
+}
+.sc-owner-logo img {
+    max-height: 1.7rem; max-width: 2.8rem;
+    width: auto; object-fit: contain;
+}
+.sc-owner-bar {
+    height: 4px; border-radius: 999px; margin-top: .7rem;
+    background: #f1f5f9; overflow: hidden;
+}
+.sc-owner-bar > i {
+    display: block; height: 100%; border-radius: 999px;
+    transform-origin: left;
+}
+.sc-slide.is-active .sc-owner-bar > i {
+    animation: scGrow 1.2s cubic-bezier(.16, 1, .3, 1) both;
+    animation-delay: calc(var(--d, 0) * 1ms + 350ms);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   12. SLIDE 6 — GALLERY
+═══════════════════════════════════════════════════════════════ */
 .sc-photos { position: absolute; inset: 0; }
 .sc-photo {
     position: absolute; inset: 0; margin: 0;
@@ -877,9 +1162,16 @@
     font-weight: 700; letter-spacing: .16em;
     color: #fda4af;
     font-size: clamp(.72rem, 1vw, .88rem);
+    animation: scCountPulse 1s ease-in-out infinite;
+}
+@keyframes scCountPulse {
+    0%, 100% { opacity: .85; }
+    50%      { opacity: 1; }
 }
 
-/* ── Slide 7: Routes ── */
+/* ═══════════════════════════════════════════════════════════════
+   13. SLIDE 7 — ROUTES
+═══════════════════════════════════════════════════════════════ */
 .sc-pin { position: relative; }
 .sc-pin i {
     display: block; border-radius: 9999px;
@@ -887,14 +1179,29 @@
     box-shadow: 0 2px 8px rgba(0,0,0,.22);
     animation: scPop .5s cubic-bezier(.34,1.56,.64,1) both;
 }
+.sc-pin::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 100%; height: 100%;
+    transform: translate(-50%, -50%);
+    border-radius: 9999px;
+    border: 2px solid currentColor;
+    opacity: 0;
+    animation: scPinRipple 2.4s ease-out infinite;
+    pointer-events: none;
+}
+@keyframes scPinRipple {
+    0%   { transform: translate(-50%,-50%) scale(1); opacity: .5; }
+    100% { transform: translate(-50%,-50%) scale(2.6); opacity: 0; }
+}
 .sc-route-line {
     stroke-dasharray: 6 8;
     animation: routeFlow 1.1s linear infinite;
 }
 .sc-tooltip {
     background: var(--sc-navy) !important;
-    color: #fff !important;
-    border: 0 !important;
+    color: #fff !important; border: 0 !important;
     border-radius: 8px !important;
     box-shadow: 0 6px 18px rgba(15,23,42,.22) !important;
     padding: 4px 10px !important;
@@ -905,21 +1212,80 @@
     font-size: clamp(1rem, 1.8vw, 1.5rem);
     font-weight: 700; line-height: 1.2;
     min-height: 1.2em; color: var(--sc-navy);
+    animation: scRouteNameGlow 3s ease-in-out infinite;
+}
+@keyframes scRouteNameGlow {
+    0%, 100% { text-shadow: 0 0 0 transparent; }
+    50%      { text-shadow: 0 0 18px rgba(225,29,72,.25); }
 }
 
-/* ── Slide 8: Specs ── */
+/* ═══════════════════════════════════════════════════════════════
+   14. SLIDE 8 — SPECS
+═══════════════════════════════════════════════════════════════ */
 .sc-spec-row { display: flex; align-items: baseline; gap: .75rem; }
 .sc-spec-row .dots {
     flex: 1; border-bottom: 1px solid #e8edf3;
     transform: translateY(-4px);
+    position: relative;
 }
+.sc-spec-row .dots::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; width: 30%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sc-red), transparent);
+    animation: scDotLine 3.4s ease-in-out infinite;
+}
+@keyframes scDotLine {
+    0%   { left: 0; opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { left: 70%; opacity: 0; }
+}
+.sc-spec-row:nth-child(1) .dots::after { animation-delay: 0s; }
+.sc-spec-row:nth-child(2) .dots::after { animation-delay: .4s; }
+.sc-spec-row:nth-child(3) .dots::after { animation-delay: .8s; }
+.sc-spec-row:nth-child(4) .dots::after { animation-delay: 1.2s; }
+.sc-spec-row:nth-child(5) .dots::after { animation-delay: 1.6s; }
+
 .sc-spec-val {
     font-size: clamp(1rem, 1.9vw, 1.7rem);
     font-weight: 700; font-variant-numeric: tabular-nums;
     color: var(--sc-navy);
 }
 
-/* ── Slide 9: Location & CTA ── */
+/* Featured card glow pulse */
+.sc-slide[data-slide="specs"] .sc-card[style*="background:#1e295d"] {
+    position: relative;
+}
+.sc-slide[data-slide="specs"] .sc-card[style*="background:#1e295d"]::before {
+    background: linear-gradient(105deg,
+        transparent 30%,
+        rgba(255,255,255,.14) 50%,
+        transparent 70%);
+    animation: scCardShimmer 4s ease-in-out infinite;
+}
+.sc-slide[data-slide="specs"] .sc-card[style*="background:#1e295d"]::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 1.5rem;
+    background: linear-gradient(135deg,
+        rgba(225,29,72,.35),
+        rgba(59,130,246,.35),
+        rgba(225,29,72,.35));
+    z-index: -1;
+    filter: blur(18px);
+    opacity: .6;
+    animation: scGlowPulse 3s ease-in-out infinite;
+}
+@keyframes scGlowPulse {
+    0%, 100% { opacity: .4; transform: scale(1); }
+    50%      { opacity: .75; transform: scale(1.03); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   15. SLIDE 9 — CONTACT
+═══════════════════════════════════════════════════════════════ */
 .sc-map-frame {
     position: relative; border-radius: 1.5rem; overflow: hidden;
     border: 1px solid #e8edf3;
@@ -929,7 +1295,20 @@
 .sc-map-frame iframe {
     position: absolute; inset: 0;
     width: 100%; height: 100%; border: 0;
+    animation: scMapBreathe 20s ease-in-out infinite alternate;
 }
+@keyframes scMapBreathe {
+    0%   { transform: scale(1); }
+    100% { transform: scale(1.06); }
+}
+.sc-map-frame::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 1.5rem;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+    pointer-events: none;
+}
+
 .sc-cta {
     display: inline-flex; align-items: center; gap: .6rem;
     padding: .9rem 1.7rem; border-radius: 9999px;
@@ -942,113 +1321,87 @@
     cursor: pointer;
 }
 .sc-cta:hover {
-    transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 16px 36px -10px rgba(225, 29, 72, 0.6);
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 16px 36px -10px rgba(225, 29, 72, 0.65);
 }
 .sc-cta::after {
     content: ''; position: absolute; inset: 0;
     border-radius: 9999px;
+    box-shadow: 0 0 0 0 rgba(225,29,72,.7);
     animation: ringPulse 2.2s ease-out infinite;
 }
-
-/* ── Slide 5: Shareholders ── */
-.sc-donut-wrap {
-    position: relative;
-    width: min(40vh, 66vw, 23rem);
-    aspect-ratio: 1;
-    border-radius: 9999px;
-    padding: 14px;
-    background: #ffffff;
-    box-shadow: 0 24px 50px -20px rgba(15, 31, 75, 0.18),
-                inset 0 0 0 1px #e8edf3;
-}
-.sc-donut-center {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center; pointer-events: none;
-}
-.sc-donut-num {
-    font-size: clamp(2.4rem, 5.2vw, 4.2rem);
-    font-weight: 800; line-height: 1;
-    letter-spacing: -.04em; color: #0f1f4b;
-}
-.sc-donut-lbl {
-    margin-top: .35rem;
-    font-size: clamp(.62rem, .85vw, .76rem);
-    font-weight: 700; letter-spacing: .12em;
-    text-transform: uppercase; color: #64748b; line-height: 1.3;
+@keyframes ringPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(225,29,72,.55); }
+    100% { box-shadow: 0 0 0 22px rgba(225,29,72,0); }
 }
 
-.sc-owner-card {
-    padding: .8rem 1.05rem;
-    background: #ffffff;
-    border: 1px solid #e8edf3;
-    border-radius: 1.1rem;
-    box-shadow: 0 6px 18px -10px rgba(15, 31, 75, 0.1);
-    transition: transform .3s var(--sc-ease),
-                box-shadow .3s var(--sc-ease),
-                border-color .3s var(--sc-ease);
-}
-.sc-owner-card:hover {
-    transform: translateX(4px);
-    box-shadow: 0 12px 28px -12px rgba(15, 31, 75, 0.18);
-    border-color: rgba(15, 31, 75, 0.14);
-}
-.sc-owner-logo {
-    display: flex; align-items: center; justify-content: center;
-    flex: none;
-    width: 3.6rem; height: 2.8rem;
-    background: #f8fafc;
-    border: 1px solid #e8edf3;
-    border-radius: .8rem;
-    padding: 5px;
-    transition: all .3s var(--sc-ease);
-}
-.sc-owner-card:hover .sc-owner-logo {
-    background: #fff;
-    border-color: rgba(15, 31, 75, 0.12);
-}
-.sc-owner-logo img {
-    max-height: 1.7rem; max-width: 2.8rem;
-    width: auto; object-fit: contain;
-}
-.sc-owner-bar {
-    height: 4px; border-radius: 999px; margin-top: .7rem;
-    background: #f1f5f9; overflow: hidden;
-}
-.sc-owner-bar > i {
-    display: block; height: 100%; border-radius: 999px;
-    transform-origin: left;
-}
-.sc-slide.is-active .sc-owner-bar > i {
-    animation: scGrow 1.2s cubic-bezier(.16, 1, .3, 1) both;
-    animation-delay: calc(var(--d, 0) * 1ms + 350ms);
-}
-
-/* ── Slide 2: About ── */
+/* ═══════════════════════════════════════════════════════════════
+   16. SLIDE 2 — ABOUT
+═══════════════════════════════════════════════════════════════ */
 .sc-vm-box {
+    position: relative;
     background: #ffffff;
     border: 1px solid #e8edf3;
     border-radius: 1.5rem;
     padding: clamp(1.5rem, 3vw, 2.5rem);
     box-shadow: 0 8px 24px -12px rgba(15, 31, 75, 0.1);
+    overflow: hidden;
+}
+.sc-vm-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -60%;
+    width: 50%; height: 100%;
+    background: linear-gradient(105deg,
+        transparent 30%, rgba(255,255,255,.6) 50%, transparent 70%);
+    transform: skewX(-18deg);
+    animation: scCardShimmer 7s ease-in-out infinite;
+    pointer-events: none;
 }
 .sc-vm-tag {
     display: inline-block;
     font-size: 11px; font-weight: 700;
     letter-spacing: .16em; text-transform: uppercase;
     color: #e11d48;
+    animation: scTagPulse 2.5s ease-in-out infinite;
+}
+@keyframes scTagPulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: .65; }
+}
+.sc-vm-box .h-px {
+    position: relative; overflow: visible;
+}
+.sc-vm-box .h-px::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 25%; height: 1px;
+    background: linear-gradient(90deg, var(--sc-red), transparent);
+    animation: scDividerSweep 3s ease-in-out infinite;
+}
+@keyframes scDividerSweep {
+    0%, 100% { left: 0; opacity: 0; }
+    10%      { opacity: 1; }
+    90%      { opacity: 1; }
+    100%     { left: 75%; opacity: 0; }
 }
 
-/* ── Reduced motion ── */
+/* ═══════════════════════════════════════════════════════════════
+   17. REDUCED MOTION
+═══════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
-    .sc-blob, .sc-hero-img, .sc-route-line,
-    .sc-hint, .sc-cta::after { animation: none !important; }
+    .sc-bg, .sc-blob, .sc-orb, .sc-hero-img, .sc-route-line,
+    .sc-hint, .sc-cta::after, .sc-card::before, .sc-owner-card::before,
+    .sc-vm-box::before, .sc-donut-wrap::before, .sc-bar > i::after,
+    .sc-ico, .sc-logo, .sc-pill, .sc-pin::after, .sc-route-name,
+    .sc-map-frame iframe, .sc-tl-line::after, .sc-spec-row .dots::after,
+    .sc-donut-num, .sc-pcount, .sc-vm-tag, .sc-eyebrow::before,
+    .sc-tl-dot {
+        animation: none !important;
+    }
     .sc-slide { transition-duration: .01ms !important; }
     .sc-slide.is-active .sa { animation-duration: .01ms !important; }
 }
-
 </style>
 @endpush
 
@@ -1459,6 +1812,14 @@
 @endphp
 
 <div id="showcase" class="sc" role="dialog" aria-modal="true" aria-label="PICT company showcase" aria-hidden="true" tabindex="-1">
+
+{{-- Ambient orbs (partikel mengambang) --}}
+<div class="sc-orbs" aria-hidden="true">
+    <span class="sc-orb"></span>
+    <span class="sc-orb"></span>
+    <span class="sc-orb"></span>
+    <span class="sc-orb"></span>
+</div>
 
     {{-- Latar lembut --}}
     <div class="sc-bg" aria-hidden="true">
