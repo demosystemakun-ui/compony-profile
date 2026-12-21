@@ -2356,49 +2356,49 @@
             </div>
         </section>
 
-        {{-- ── 6. GALLERY (Collage / muncul satu per satu) ── --}}
-        @if($scPhotos->isNotEmpty())
-        @php $firstPhoto = $scPhotos->first(); @endphp
-        <section class="sc-slide sc-slide-photo" data-slide="gallery" data-title="Gallery" data-duration="{{ $scGalleryMs }}">
-            <div class="sc-wrap sc-gallery-wrap flex flex-col">
+       {{-- ── 6. GALLERY (Collage Bento — foto muncul satu per satu) ── --}}
+@if($scPhotos->isNotEmpty())
+@php $firstPhoto = $scPhotos->first(); @endphp
+<section class="sc-slide sc-slide-photo" data-slide="gallery" data-title="Gallery" data-duration="{{ $scGalleryMs }}">
+    <div class="sc-wrap sc-gallery-wrap flex flex-col">
 
-                <div class="sc-gallery-head flex items-end justify-between gap-4 shrink-0">
-                    <div>
-                        <span class="sc-eyebrow sa sa-left" style="--d:80;color:#fda4af">Terminal Gallery</span>
-                        <h2 class="sc-h2 mt-2 text-white sa sa-up" style="--d:160">Inside Patimban Terminal</h2>
-                    </div>
-                    <div id="scPhotoCount" class="sc-pcount text-slate-300 shrink-0 sa sa-right" style="--d:220">
-                        01 / {{ str_pad($scPhotoCount, 2, '0', STR_PAD_LEFT) }}
-                    </div>
-                </div>
-
-                <div class="sc-photos sc-photos-{{ min($scPhotoCount, 12) }}" aria-hidden="true">
-                    @foreach($scPhotos as $p)
-                        <figure class="sc-photo {{ $loop->odd ? 'kb-a' : 'kb-b' }}"
-                                style="--i:{{ $loop->index }}"
-                                data-title="{{ $p->title ?: 'Terminal Operation' }}"
-                                data-desc="{{ $p->description ?: 'Operational view at Patimban International Car Terminal.' }}">
-                            <div class="sc-photo-media">
-                                <img src="{{ $p->image_url }}" alt="{{ $p->title }}" decoding="async">
-                            </div>
-                            <figcaption class="sc-photo-badge">
-                                <span class="sc-photo-idx">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                                <span class="sc-photo-cap">{{ $p->title ?: 'Terminal Operation' }}</span>
-                            </figcaption>
-                        </figure>
-                    @endforeach
-                </div>
-
-                <div id="scPhotoCopy" class="sc-gallery-copy shrink-0">
-                    <div class="sc-gallery-copy-inner">
-                        <h3 id="scPhotoTitle" class="sc-ptitle">{{ $firstPhoto->title ?: 'Terminal Operation' }}</h3>
-                        <p id="scPhotoDesc" class="sc-pdesc">{{ $firstPhoto->description ?: 'Operational view at Patimban International Car Terminal.' }}</p>
-                    </div>
-                </div>
-
+        <div class="sc-gallery-head flex items-end justify-between gap-4 shrink-0">
+            <div>
+                <span class="sc-eyebrow sa sa-left" style="--d:80">Terminal Gallery</span>
+                <h2 class="sc-h2 mt-2 sa sa-up" style="--d:160">Inside Patimban Terminal</h2>
             </div>
-        </section>
-        @endif
+            <div id="scPhotoCount" class="sc-pcount shrink-0 sa sa-right" style="--d:220">
+                01 / {{ str_pad($scPhotoCount, 2, '0', STR_PAD_LEFT) }}
+            </div>
+        </div>
+
+        <div class="sc-photos sc-photos-{{ min($scPhotoCount, 12) }}" aria-hidden="true">
+            @foreach($scPhotos as $p)
+                <figure class="sc-photo {{ $loop->odd ? 'kb-a' : 'kb-b' }}"
+                        style="--i:{{ $loop->index }}"
+                        data-title="{{ $p->title ?: 'Terminal Operation' }}"
+                        data-desc="{{ $p->description ?: 'Operational view at Patimban International Car Terminal.' }}">
+                    <div class="sc-photo-media">
+                        <img src="{{ $p->image_url }}" alt="{{ $p->title }}" decoding="async">
+                    </div>
+                    <figcaption class="sc-photo-badge">
+                        <span class="sc-photo-idx">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                        <span class="sc-photo-cap">{{ $p->title ?: 'Terminal Operation' }}</span>
+                    </figcaption>
+                </figure>
+            @endforeach
+        </div>
+
+        <div id="scPhotoCopy" class="sc-gallery-copy shrink-0">
+            <div class="sc-gallery-copy-inner">
+                <h3 id="scPhotoTitle" class="sc-ptitle">{{ $firstPhoto->title ?: 'Terminal Operation' }}</h3>
+                <p id="scPhotoDesc" class="sc-pdesc">{{ $firstPhoto->description ?: 'Operational view at Patimban International Car Terminal.' }}</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+@endif
 
         {{-- ── 7. SHIPPING ROUTES ── --}}
         <section class="sc-slide" data-slide="routes" data-title="Shipping Routes" data-duration="12000">
