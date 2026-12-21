@@ -1453,7 +1453,7 @@
                         <div class="mt-1 font-bold text-[#1e295d]" style="font-size:clamp(.85rem,1.4vw,1.15rem)">Patimban Port, Pusakanagara, Subang Regency, West Java, Indonesia</div>
                     </div>
                     <div class="mt-5 sa sa-zoom" style="--d:800">
-                        <span class="sc-cta">Contact us · {{ url('/contact') }}</span>
+                        <span class="sc-cta">Contact us info@pict.co.id</span>
                     </div>
                 </div>
                 <div class="lg:col-span-7 sc-map-frame sa sa-zoom" style="--d:300">
