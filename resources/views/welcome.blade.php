@@ -992,45 +992,65 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   9. SLIDE 1 — INTRO (Gambar belakang tetap jelas)
+   9. SLIDE 1 — INTRO (Split Diagonal ala Hero Utama)
 ═══════════════════════════════════════════════════════════════ */
+.sc-slide[data-slide="intro"] {
+    background: #ffffff;
+    color: var(--sc-navy);
+}
+
+/* Gambar di sisi kanan dengan potongan diagonal — tidak ada kabut putih */
 .sc-hero-img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    left: auto;
+    width: 65%;
+    height: 100%;
     object-fit: cover;
-    object-position: center right;
+    object-position: 60% 50%;
+    transform-origin: 60% 50%;
     opacity: 1;
-    filter: saturate(1.06) contrast(1.03);
-    animation: kenBurns 28s ease-in-out infinite alternate;
+    filter: saturate(1.05) contrast(1.02) drop-shadow(-10px 0 24px rgba(15,31,75,.08));
+    clip-path: polygon(25% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+    animation: kenBurns 24s ease-in-out infinite alternate;
 }
 
-/* Gradasi putih hanya di sisi kiri tempat teks, tidak menutup gambar kanan */
+/* Matikan kabut putih di desktop */
 .sc-hero-shade {
-    position: absolute; inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-        90deg,
-        rgba(255,255,255,.96) 0%,
-        rgba(255,255,255,.88) 22%,
-        rgba(255,255,255,.55) 36%,
-        rgba(255,255,255,.12) 50%,
-        rgba(255,255,255,0) 62%
-    );
+    display: none;
 }
 
-/* Teks tetap di sisi kiri, tidak melebar ke area gambar */
+/* Area teks dikunci di sisi kiri putih */
 .sc-slide[data-slide="intro"] .sc-wrap {
-    max-width: min(46rem, 52vw) !important;
+    position: relative;
+    z-index: 2;
+    max-width: min(36rem, 38vw) !important;
+    margin-left: 0;
 }
 
-@media (max-width: 900px) {
+/* Corner bracket kanan bawah disesuaikan karena posisinya di atas foto */
+.sc-slide[data-slide="intro"]::after {
+    border-color: rgba(255,255,255,.45);
+}
+
+/* ── Mobile / tablet: gambar full, fade putih hanya di area teks ── */
+@media (max-width: 1023px) {
+    .sc-hero-img {
+        width: 100%;
+        clip-path: none;
+        object-position: 70% center;
+    }
     .sc-hero-shade {
+        display: block;
+        position: absolute; inset: 0;
+        z-index: 1;
         background: linear-gradient(
             90deg,
-            rgba(255,255,255,.96) 0%,
-            rgba(255,255,255,.88) 40%,
-            rgba(255,255,255,.55) 70%,
-            rgba(255,255,255,.15) 100%
+            rgba(255,255,255,.98) 0%,
+            rgba(255,255,255,.94) 55%,
+            rgba(255,255,255,.55) 82%,
+            rgba(255,255,255,.12) 100%
         );
     }
     .sc-slide[data-slide="intro"] .sc-wrap {
@@ -1038,6 +1058,25 @@
     }
 }
 
+/* Paragraf & pill tetap kontras */
+.sc-slide[data-slide="intro"] .sc-p {
+    color: #475569;
+}
+.sc-slide[data-slide="intro"] .sc-pill {
+    background: rgba(255,255,255,.92);
+    border: 1px solid rgba(15,31,75,.10);
+    color: var(--sc-navy);
+    box-shadow: 0 4px 14px -6px rgba(15,31,75,.14);
+    animation: scPillBob 3.5s ease-in-out infinite;
+}
+.sc-slide[data-slide="intro"] .sc-pill:nth-child(1) { animation-delay: 0s; }
+.sc-slide[data-slide="intro"] .sc-pill:nth-child(2) { animation-delay: -1.7s; }
+@keyframes scPillBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+}
+
+/* Shimmer judul tetap */
 .sc-slide[data-slide="intro"] .sc-h1 {
     background: linear-gradient(110deg,
         var(--sc-navy) 0%, var(--sc-navy) 40%,
@@ -1060,15 +1099,6 @@
     color: transparent; -webkit-text-fill-color: transparent;
     animation: scTitleShimmer 6s ease-in-out infinite;
     animation-delay: -1.2s;
-}
-.sc-slide[data-slide="intro"] .sc-pill {
-    animation: scPillBob 3.5s ease-in-out infinite;
-}
-.sc-slide[data-slide="intro"] .sc-pill:nth-child(1) { animation-delay: 0s; }
-.sc-slide[data-slide="intro"] .sc-pill:nth-child(2) { animation-delay: -1.7s; }
-@keyframes scPillBob {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-5px); }
 }
 
 /* ═══════════════════════════════════════════════════════════════
