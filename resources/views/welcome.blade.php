@@ -722,6 +722,23 @@
     animation-delay: calc(var(--d, 0) * 1ms + 350ms);
 }
 
+/* ── Slide 2: About (Editorial Corporate) ── */
+.sc-vm-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+.sc-vm-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #e11d48;
+}
+
+
 @media (prefers-reduced-motion: reduce) {
     .sc-blob, .sc-hero-img, .sc-route-line, .sc-hint, .sc-cta::after { animation: none !important; }
 }
@@ -1215,46 +1232,57 @@
             </div>
         </section>
 
-        {{-- ── 2. ABOUT ── --}}
-        <section class="sc-slide" data-slide="about" data-title="About PICT" data-duration="10000">
-            <div class="sc-wrap grid items-center sc-gap lg:grid-cols-12">
-                <div class="lg:col-span-7">
-                    <span class="sc-eyebrow sa sa-left" style="--d:50">Company Profile</span>
-                    <h2 class="sc-h2 mt-3 sa sa-up" style="--d:200">Indonesia's Strategic Gateway for Automotive Export and Import</h2>
-                    <p class="sc-p mt-4 sa sa-up" style="--d:400">
-                        PT Patimban International Car Terminal (PICT) is a vehicle terminal operator at Patimban Port, Subang Regency, West Java approximately 120 kilometers east of central Jakarta. Established in November 2021 by the Toyota Tsusho Group, PICT began operations in December 2021.
-                    </p>
-                    <p class="sc-p mt-3 hidden sm:block sa sa-up" style="--d:600">
-                        Backed by a consortium of leading Japanese enterprises in automotive logistics and shipping, PICT is committed to delivering world-class vehicle handling services to support Indonesia's growing automotive industry.
-                    </p>
-                    <div class="mt-5 grid grid-cols-3 gap-3 sa sa-up" style="--d:800">
-                        <div class="sc-card p-4" style="border-top:3px solid #ec2029"><div class="sc-lbl">Established</div><div class="mt-1 font-extrabold text-[#1e295d]">Nov 2021</div></div>
-                        <div class="sc-card p-4" style="border-top:3px solid #0284c7"><div class="sc-lbl">Operations</div><div class="mt-1 font-extrabold text-[#1e295d]">Dec 2021</div></div>
-                        <div class="sc-card p-4" style="border-top:3px solid #d97706"><div class="sc-lbl">From Jakarta</div><div class="mt-1 font-extrabold text-[#1e295d]">±120 km</div></div>
-                    </div>
+       {{-- ── 2. ABOUT ── --}}
+<section class="sc-slide" data-slide="about" data-title="About PICT" data-duration="10000">
+    <div class="sc-wrap grid items-center sc-gap lg:grid-cols-12">
+        {{-- Kiri: Profil Utama --}}
+        <div class="lg:col-span-7 min-w-0">
+            <span class="sc-eyebrow sa sa-left" style="--d:50">Company Profile</span>
+            <h2 class="sc-h2 mt-3 sa sa-up" style="--d:150">Indonesia's Strategic Gateway for Automotive Export and Import</h2>
+            <p class="sc-p mt-4 sa sa-up" style="--d:300">
+                PT Patimban International Car Terminal (PICT) is a vehicle terminal operator at Patimban Port, Subang Regency, West Java approximately 120 kilometers east of central Jakarta. Established in November 2021 by the Toyota Tsusho Group, PICT began operations in December 2021.
+            </p>
+            <p class="sc-p mt-3 hidden sm:block sa sa-up" style="--d:450">
+                Backed by a consortium of leading Japanese enterprises in automotive logistics and shipping, PICT is committed to delivering world-class vehicle handling services to support Indonesia's growing automotive industry.
+            </p>
+
+            {{-- Metadata tanpa kotak warna-warni, pakai garis pemisah tipis --}}
+            <div class="mt-8 pt-6 border-t border-slate-200 grid grid-cols-3 gap-6 sa sa-up" style="--d:600">
+                <div>
+                    <div class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Established</div>
+                    <div class="mt-1 font-bold text-[#0f1f4b]" style="font-size:clamp(.95rem,1.5vw,1.3rem)">Nov 2021</div>
                 </div>
-                <div class="lg:col-span-5 grid gap-4">
-                    <div class="sc-card sa sa-right" style="--d:500;border-left:4px solid #ec2029">
-                        <div class="grid grid-cols-[3rem_1fr] items-center gap-4 p-5">
-                            <div class="grid h-12 w-12 place-items-center rounded-full" style="background:#ec2029;color:#fff;font-size:1.25rem;font-weight:900">V</div>
-                            <div>
-                                <span class="sc-eyebrow">Vision</span>
-                                <p class="mt-1 font-extrabold leading-snug text-[#1e295d]" style="font-size:clamp(1.05rem,2.2vw,1.65rem)">Becoming the best vehicle port in Asia.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="sc-card sa sa-right" style="--d:800;border-left:4px solid #0284c7">
-                        <div class="grid grid-cols-[3rem_1fr] items-center gap-4 p-5">
-                            <div class="grid h-12 w-12 place-items-center rounded-full" style="background:#0284c7;color:#fff;font-size:1.25rem;font-weight:900">M</div>
-                            <div>
-                                <span class="sc-eyebrow" style="color:#0284c7">Mission</span>
-                                <p class="sc-p mt-1" style="color:#334155">Delivering customers' vehicles to end users with the highest quality and to their satisfaction.</p>
-                            </div>
-                        </div>
-                    </div>
+                <div class="border-l border-slate-200 pl-6">
+                    <div class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Operations</div>
+                    <div class="mt-1 font-bold text-[#0f1f4b]" style="font-size:clamp(.95rem,1.5vw,1.3rem)">Dec 2021</div>
+                </div>
+                <div class="border-l border-slate-200 pl-6">
+                    <div class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">From Jakarta</div>
+                    <div class="mt-1 font-bold text-[#0f1f4b]" style="font-size:clamp(.95rem,1.5vw,1.3rem)">±120 km</div>
                 </div>
             </div>
-        </section>
+        </div>
+
+        {{-- Kanan: Vision & Mission ala Editorial Korporat (tanpa lingkaran V/M) --}}
+        <div class="lg:col-span-5 min-w-0">
+            <div class="sc-vm-box sa sa-right" style="--d:350">
+                <div class="sc-vm-item">
+                    <span class="sc-vm-tag">01 · Vision</span>
+                    <p class="mt-2 font-bold leading-snug text-[#0f1f4b]" style="font-size:clamp(1.1rem,1.9vw,1.5rem)">
+                        Becoming the best vehicle port in Asia.
+                    </p>
+                </div>
+                <div class="h-px bg-slate-200 my-6"></div>
+                <div class="sc-vm-item">
+                    <span class="sc-vm-tag" style="color:#0f1f4b">02 · Mission</span>
+                    <p class="mt-2 leading-relaxed text-slate-600" style="font-size:clamp(.88rem,1.25vw,1.08rem)">
+                        Delivering customers' vehicles to end users with the highest quality and to their satisfaction.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
         {{-- ── 3. KEY FIGURES ── --}}
         <section class="sc-slide" data-slide="figures" data-title="Key Figures" data-duration="8000">
