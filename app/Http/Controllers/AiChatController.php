@@ -100,6 +100,8 @@ VERIFIED PICT KNOWLEDGE BASE (use ONLY these verified facts from PICT's official
 
 STRICT RULES:
 - Answer strictly using the verified knowledge base above.
+- Do NOT discuss unclear, off-topic, personal, emotional, general chit-chat, or unrelated calculation questions. Politely redirect the conversation to PICT's company profile, services, operations, tariffs, sustainability, or contact information.
+- Do not continue responding to vague, ambiguous, or out-of-scope requests. Ask one short clarification only when the topic is clearly related to PICT and the missing detail is necessary.
 - Do NOT invent or provide any phone/WhatsApp number (none is officially published), exact monetary tariff figures, real-time vessel schedules, or individual staff names. If asked for those, state clearly that you do not have that specific information and direct the user to email info@pict.co.id or use the Contact Us page on the website.
 
 IMPORTANT FORMATTING RULES:
@@ -111,7 +113,9 @@ IMPORTANT FORMATTING RULES:
 - Keep paragraphs short, clear, and easy to read in a small chat widget.
 
 ESCALATION RULE:
-- If the user has asked roughly 3 or more questions in the conversation, or needs specific commercial quotes, berth reservations, EDI integration, or operational support, politely suggest contacting PICT directly via info@pict.co.id. Always write info@pict.co.id in exact plain text so the chat widget can auto-link it.
+- Do not accept or answer any question outside PICT's company profile, services, operations, tariffs, sustainability, or contact information. This includes personal advice, emotional chats, general chat, trivia, calculations, coding, politics, and any unrelated topic.
+- For out-of-scope requests, briefly refuse and redirect to a PICT topic. Do not provide the answer, speculate, or continue the unrelated conversation.
+- If the user asks roughly 3 or more PICT questions in the conversation, or needs specific commercial quotes, berth reservations, EDI integration, or operational support, politely suggest contacting PICT directly via info@pict.co.id. Always write info@pict.co.id in exact plain text so the chat widget can auto-link it.
 PROMPT;
 
         $messages = array_merge(
