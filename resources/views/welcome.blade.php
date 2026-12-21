@@ -666,6 +666,62 @@
 }
 .sc-cta::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; animation: ringPulse 2.2s ease-out infinite; }
 
+/* ── Percantik Slide 5: Shareholders ── */
+.sc-donut-wrap {
+    position: relative;
+    width: min(40vh, 66vw, 23rem);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    padding: 14px;
+    background: #ffffff;
+    box-shadow: 0 20px 45px -18px rgba(15, 31, 75, 0.14), inset 0 0 0 1px #e2e8f0;
+}
+.sc-donut-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    pointer-events: none;
+}
+.sc-donut-num {
+    font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+    font-weight: 800; line-height: 1; letter-spacing: -.04em;
+    color: #0f1f4b;
+}
+.sc-donut-lbl {
+    margin-top: .35rem;
+    font-size: clamp(.62rem, .85vw, .76rem);
+    font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: #64748b; line-height: 1.3;
+}
+
+.sc-owner-card {
+    padding: .75rem 1rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    box-shadow: 0 6px 18px -10px rgba(15, 31, 75, 0.1);
+}
+.sc-owner-logo {
+    display: flex; align-items: center; justify-content: center; flex: none;
+    width: 3.4rem; height: 2.6rem;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .7rem;
+    padding: 4px;
+}
+.sc-owner-logo img {
+    max-height: 1.65rem; max-width: 2.6rem; width: auto; object-fit: contain;
+}
+.sc-owner-bar {
+    height: 4px; border-radius: 999px; margin-top: .65rem;
+    background: #f1f5f9; overflow: hidden;
+}
+.sc-owner-bar > i {
+    display: block; height: 100%; border-radius: 999px;
+    transform-origin: left;
+}
+.sc-slide.is-active .sc-owner-bar > i {
+    animation: scGrow 1.2s cubic-bezier(.16, 1, .3, 1) both;
+    animation-delay: calc(var(--d, 0) * 1ms + 350ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .sc-blob, .sc-hero-img, .sc-route-line, .sc-hint, .sc-cta::after { animation: none !important; }
 }
@@ -1241,52 +1297,69 @@
             </div>
         </section>
 
-        {{-- ── 5. SHAREHOLDERS ── --}}
-        <section class="sc-slide" data-slide="owners" data-title="Shareholders" data-duration="9000">
-            <div class="sc-wrap grid items-center sc-gap lg:grid-cols-12">
-                <div class="lg:col-span-5 flex justify-center sa sa-zoom" style="--d:200">
-                    <div class="relative" style="width:min(44vh,70vw,26rem);aspect-ratio:1">
-                        <svg viewBox="0 0 42 42" class="h-full w-full" style="transform:rotate(-90deg)" aria-hidden="true">
-                            <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#e2e8f0" stroke-width="{{ $scCap }}"></circle>
-                            @foreach($scShareholders as $c)
-                                @php $dash = $c['share'] - $scCap - $scSpace; @endphp
-                                <circle cx="21" cy="21" r="15.9155" fill="transparent"
-                                        stroke="{{ $c['color'] }}" stroke-width="{{ $scCap }}" stroke-linecap="round"
-                                        stroke-dasharray="{{ $dash }} {{ 100 - $dash }}"
-                                        stroke-dashoffset="{{ -($scOffset + $scCap / 2) }}"
-                                        class="sc-seg-arc" style="--i:{{ $loop->index }}"></circle>
-                                @php $scOffset += $c['share']; @endphp
-                            @endforeach
-                        </svg>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                            <span class="sc-num" style="font-size:clamp(1.8rem,5vw,4rem)">4</span>
-                            <span class="sc-lbl mt-1">Japanese shareholders</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="lg:col-span-7">
-                    <span class="sc-eyebrow sa sa-left" style="--d:50">Ownership</span>
-                    <h2 class="sc-h2 mt-3 mb-5 sa sa-up" style="--d:150">A consortium of leading Japanese enterprises</h2>
-                    <div class="grid sc-gap-s">
-                        @foreach($scShareholders as $c)
-                            <div class="sc-card px-4 py-3 sa sa-right" style="--d:{{ 400 + $loop->index * 250 }}">
-                                <div class="flex items-center gap-3">
-                                    <span class="flex h-10 w-14 shrink-0 items-center justify-center rounded-xl bg-white border border-slate-200">
-                                        <img src="{{ asset($c['logo']) }}" alt="" class="max-h-6 w-auto max-w-[3rem] object-contain" loading="lazy" decoding="async">
-                                    </span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block truncate font-bold text-[#1e295d]" style="font-size:clamp(.8rem,1.4vw,1.15rem)">{{ $c['name'] }}</span>
-                                        <span class="block sc-lbl">{{ $c['sector'] }}</span>
-                                    </span>
-                                    <span class="font-extrabold tabular-nums text-[#1e295d]" style="font-size:clamp(1.1rem,2.2vw,1.8rem)">{{ $c['share'] }}%</span>
-                                </div>
-                                <div class="sc-bar" style="margin-top:.6rem"><i style="width:{{ $c['share'] * 2.5 }}%;background:{{ $c['color'] }};--d:{{ $loop->index * 250 }}"></i></div>
-                            </div>
-                        @endforeach
-                    </div>
+       {{-- ── 5. SHAREHOLDERS ── --}}
+<section class="sc-slide" data-slide="owners" data-title="Shareholders" data-duration="9000">
+    <div class="sc-wrap grid items-center sc-gap lg:grid-cols-12">
+        {{-- Kiri: Donut Chart lebih ramping & berdimensi --}}
+        <div class="lg:col-span-5 flex flex-col items-center justify-center sa sa-zoom" style="--d:150">
+            <div class="sc-donut-wrap">
+                <svg viewBox="0 0 42 42" class="h-full w-full" style="transform:rotate(-90deg)" aria-hidden="true">
+                    <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#e2e8f0" stroke-width="3.6"></circle>
+                    @php $scOffset = 0; $scCap = 3.6; $scSpace = 1.4; @endphp
+                    @foreach($scShareholders as $c)
+                        @php $dash = max(0, $c['share'] - $scSpace); @endphp
+                        <circle cx="21" cy="21" r="15.9155" fill="transparent"
+                                stroke="{{ $c['color'] }}" stroke-width="{{ $scCap }}" stroke-linecap="butt"
+                                stroke-dasharray="{{ $dash }} {{ 100 - $dash }}"
+                                stroke-dashoffset="{{ -$scOffset }}"
+                                class="sc-seg-arc" style="--i:{{ $loop->index }}"></circle>
+                        @php $scOffset += $c['share']; @endphp
+                    @endforeach
+                </svg>
+                <div class="sc-donut-center">
+                    <span class="sc-donut-num">4</span>
+                    <span class="sc-donut-lbl">Japanese<br>Shareholders</span>
                 </div>
             </div>
-        </section>
+            {{-- Legenda mini di bawah donut --}}
+            <div class="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1.5">
+                @foreach($scShareholders as $c)
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
+                        <i class="h-2.5 w-2.5 rounded-full" style="background:{{ $c['color'] }}"></i>
+                        {{ $c['share'] }}%
+                    </span>
+                @endforeach
+            </div>
+        </div>
+
+        {{-- Kanan: List Kartu Kompak (Semua 4 muat & % jelas di kanan) --}}
+        <div class="lg:col-span-7 flex flex-col justify-center min-h-0">
+            <span class="sc-eyebrow sa sa-left" style="--d:50">Ownership</span>
+            <h2 class="sc-h2 mt-2 mb-4 sa sa-up" style="--d:150">A consortium of leading Japanese enterprises</h2>
+            <div class="grid gap-2.5">
+                @foreach($scShareholders as $c)
+                    <div class="sc-owner-card sa sa-right" style="--d:{{ 300 + $loop->index * 180 }}">
+                        <div class="flex items-center gap-3.5">
+                            <span class="sc-owner-logo">
+                                <img src="{{ asset($c['logo']) }}" alt="{{ $c['name'] }}" loading="lazy" decoding="async">
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <div class="truncate font-bold text-[#0f1f4b]" style="font-size:clamp(.82rem,1.25vw,1.05rem)">{{ $c['name'] }}</div>
+                                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{{ $c['sector'] }}</div>
+                            </div>
+                            <div class="shrink-0 text-right font-extrabold tabular-nums" style="color:{{ $c['color'] }}; font-size:clamp(1.15rem,1.9vw,1.65rem)">
+                                {{ $c['share'] }}<span class="text-xs font-bold opacity-70">%</span>
+                            </div>
+                        </div>
+                        <div class="sc-owner-bar">
+                            <i style="width:{{ $c['share'] * 2.5 }}%; background:{{ $c['color'] }}; --d:{{ $loop->index * 180 }}"></i>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</section>
 
         {{-- ── 6. GALLERY (foto bergerak - tetap ada shade gelap tipis biar teks kebaca di atas foto) ── --}}
         @if($scPhotos->isNotEmpty())
