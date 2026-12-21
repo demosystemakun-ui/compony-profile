@@ -156,20 +156,21 @@
     .showcase-btn {
         display: inline-flex;
         align-items: center;
-        gap: .65rem;
-        padding: .8rem 1.4rem;
-        font-size: .875rem;
+        gap: .5rem;
+        padding: .65rem 1rem;
+        font-size: .8rem;
         font-weight: 700;
         color: #26347a;
         border: 2px solid #26347a;
         background: transparent;
         transition: background-color .25s ease, color .25s ease, transform .25s ease;
         cursor: pointer;
+        margin-right: 1rem;
     }
     .showcase-btn:hover { background: #26347a; color: #fff !important; transform: translateY(-2px); }
     .showcase-btn .play-dot {
         display: grid; place-items: center;
-        width: 1.6rem; height: 1.6rem; border-radius: 9999px;
+        width: 1.4rem; height: 1.4rem; border-radius: 9999px;
         background: #ec2029; color: #fff;
         animation: ringPulse 1.6s ease-out infinite;
     }
