@@ -91,7 +91,7 @@
             color: #ffffff !important;
             border-color: rgba(255,255,255,.6) !important;
         }
-    }
+    }   
 
     .hero-content-wrap {
         position: relative;
