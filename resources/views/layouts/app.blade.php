@@ -103,12 +103,12 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.0.1/dist/cookieconsent.css">
 
     <style>
-        /* ═══ GLOBAL FONT: CENTURY GOTHIC ═══ */
+    /* ═══ GLOBAL FONT — base fallback ═══ */
         body,
         body *,
         h1, h2, h3, h4, h5, h6,
-        p, span, a, button {
-            font-family: 'Century Gothic', 'CenturyGothic', 'Poppins', sans-serif !important;
+        p, span, a, button, input, textarea, select {
+            font-family: var(--site-font, 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif) !important;
         }
 
         .tap-highlight-transparent { -webkit-tap-highlight-color: transparent; }
@@ -146,11 +146,11 @@
             footer .grid { row-gap: 1.25rem !important; }
         }
 
-        /* ═══ NAVBAR ═══ */
-        #mobileMenu, #mobileMenu *,
-        header, header * {
-            font-family: 'Century Gothic', 'CenturyGothic', 'Poppins', sans-serif !important;
-        }
+      /* ═══ NAVBAR ═══ */
+#mobileMenu, #mobileMenu *,
+header, header * {
+    font-family: var(--site-font-nav, 'Inter', system-ui, sans-serif) !important;
+}
         #mobileMenu {
             transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             transform-origin: top center;
@@ -265,70 +265,134 @@
          Format warna: "R G B" (tanpa koma, tanpa #)
     ═══════════════════════════════════════════════════════════════ --}}
     <style id="global-theme-control">
-        :root {
-            /* ═══ 1. FONT GLOBAL ═══ */
-            --site-font: 'Century Gothic', 'CenturyGothic', 'Poppins', sans-serif;
+    :root {
+        /* ═══ 1. FONT GLOBAL ═══ */
+        --site-font:          'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --site-font-heading:  'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+        --site-font-nav:      'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-            /* ═══ 2. WARNA TEKS GLOBAL ═══ */
-            --font-body-rgb:            30 41 59;     /* #1e293b — teks utama / paragraf */
-            --font-heading-rgb:         15 23 42;     /* #0f172a — judul h1–h6 */
-            --font-muted-rgb:           100 116 139;  /* #64748b — teks sekunder / label */
-            --font-link-rgb:            38 52 122;    /* #26347a — link / navy brand */
-            --font-inverse-rgb:         255 255 255;  /* #ffffff — teks di atas background gelap */
-            --font-inverse-muted-rgb:   148 163 184;  /* #94a3b8 — teks muted di atas gelap */
+        /* Bobot font sesuai style guide */
+        --fw-hero:    700;   /* Hero heading — Plus Jakarta Sans 700 */
+        --fw-heading: 600;   /* Section heading — Plus Jakarta Sans 600 */
+        --fw-nav:     500;   /* Navigation — Inter 500 */
+        --fw-body:    400;   /* Body text — Inter 400 */
+        --fw-button:  600;   /* Button — Inter 600 */
+        --fw-data:    500;   /* Data / angka — Inter 500 */
 
-            /* ═══ 3. WARNA AKSEN TEKS ═══ */
-            --font-accent-rgb:          236 32 41;    /* #ec2029 — aksen merah */
-            --font-accent-light-rgb:    253 164 175;  /* #fda4af — aksen merah terang */
-            --font-info-rgb:            37 99 235;    /* #2563eb — aksen biru */
-            --font-info-light-rgb:      191 219 254;  /* #bfdbfe — biru terang */
-            --font-warning-rgb:         217 119 6;    /* #d97706 — aksen kuning/oranye */
-            --font-warning-light-rgb:   253 230 138;  /* #fde68a — kuning terang */
-            --font-success-rgb:         5 150 105;    /* #059669 — aksen hijau */
-            --font-success-light-rgb:   167 243 208;  /* #a7f3d0 — hijau terang */
-            --font-gold-rgb:            180 83 9;     /* #b45309 — gold/brown */
-        }
+        /* ═══ 2. WARNA TEKS GLOBAL ═══ */
+        --font-body-rgb:            30 41 59;
+        --font-heading-rgb:         15 23 42;
+        --font-muted-rgb:           100 116 139;
+        --font-link-rgb:            38 52 122;
+        --font-inverse-rgb:         255 255 255;
+        --font-inverse-muted-rgb:   148 163 184;
 
-        /* ── Font family global ── */
-        body, body *, h1, h2, h3, h4, h5, h6,
-        p, span, a, button, input, textarea, select {
-            font-family: var(--site-font) !important;
-        }
+        /* ═══ 3. WARNA AKSEN TEKS ═══ */
+        --font-accent-rgb:          236 32 41;
+        --font-accent-light-rgb:    253 164 175;
+        --font-info-rgb:            37 99 235;
+        --font-info-light-rgb:      191 219 254;
+        --font-warning-rgb:         217 119 6;
+        --font-warning-light-rgb:   253 230 138;
+        --font-success-rgb:         5 150 105;
+        --font-success-light-rgb:   167 243 208;
+        --font-gold-rgb:            180 83 9;
+    }
 
-        /* ── Warna dasar (utility Tailwind tetap bisa menimpa) ── */
-        body { color: rgb(var(--font-body-rgb)); }
-        h1, h2, h3, h4, h5, h6 { color: rgb(var(--font-heading-rgb)); }
-        a { color: rgb(var(--font-link-rgb)); }
+    /* ── 1. Base: semua Inter ── */
+    body, body *, h1, h2, h3, h4, h5, h6,
+    p, span, a, button, input, textarea, select {
+        font-family: var(--site-font) !important;
+    }
 
-        /* ── Arbitrary hex yang dipakai di project → ikut token global ── */
-        .text-\[\#26347a\] { color: rgb(var(--font-link-rgb)) !important; }
-        .text-\[\#ec2029\] { color: rgb(var(--font-accent-rgb)) !important; }
-        .text-\[\#0f1f4b\] { color: rgb(var(--font-heading-rgb)) !important; }
-        .text-\[\#1e295d\] { color: rgb(var(--font-link-rgb)) !important; }
+    /* ── 2. Heading: Plus Jakarta Sans ── */
+    h1, h2, h3, h4, h5, h6,
+    .font-hero, .font-heading {
+        font-family: var(--site-font-heading) !important;
+    }
 
-        /* ── Custom utility di layout ── */
-        .text-gold { color: rgb(var(--font-gold-rgb)); }
+    /* ── 3. Navigasi: Inter ── */
+    header, header *, nav, nav *,
+    #mobileMenu, #mobileMenu * {
+        font-family: var(--site-font-nav) !important;
+    }
 
-        /* ── Token halaman home disambungkan ke token global ── */
-        :root {
-            --color-navy:   rgb(var(--font-link-rgb));
-            --color-signal: rgb(var(--font-accent-rgb));
-            --color-ink:    rgb(var(--font-body-rgb));
-            --color-muted:  rgb(var(--font-muted-rgb));
-        }
+    /* ── 4. Button & form: Inter ── */
+    button, input, textarea, select,
+    .btn, .sc-btn, .sc-seg, .sc-cta, .showcase-btn {
+        font-family: var(--site-font) !important;
+    }
 
-        /* ── Token Showcase disambungkan ke token global ── */
-        .sc {
-            --sc-navy:  rgb(var(--font-heading-rgb));
-            --sc-red:   rgb(var(--font-accent-rgb));
-            --sc-muted: rgb(var(--font-muted-rgb));
-        }
-        .sc-lbl,
-        .sc-unit,
-        .sc-donut-lbl {
-            color: rgb(var(--font-muted-rgb)) !important;
-        }
-    </style>
+    /* ── Default weight (Tailwind weight class tetap bisa menimpa) ── */
+    h1 { font-weight: var(--fw-hero); }
+    h2, h3, h4, h5, h6 { font-weight: var(--fw-heading); }
+    body { font-weight: var(--fw-body); }
+    nav a, .nav-tab, header a { font-weight: var(--fw-nav); }
+    button, .btn, .sc-btn, .sc-seg, .sc-cta, .showcase-btn { font-weight: var(--fw-button); }
+    .sc-num, [data-count], .tabular-nums { font-weight: var(--fw-data); font-variant-numeric: tabular-nums; }
+
+    /* ── Utility class untuk pemakaian manual ── */
+    .font-hero    { font-family: var(--site-font-heading) !important; font-weight: 700; }
+    .font-heading { font-family: var(--site-font-heading) !important; font-weight: 600; }
+    .font-body    { font-family: var(--site-font) !important;         font-weight: 400; }
+    .font-nav     { font-family: var(--site-font-nav) !important;     font-weight: 500; }
+    .font-button  { font-family: var(--site-font) !important;         font-weight: 600; }
+    .font-data    { font-family: var(--site-font) !important;         font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    /* ── Warna dasar (utility Tailwind tetap bisa menimpa) ── */
+    body { color: rgb(var(--font-body-rgb)); }
+    h1, h2, h3, h4, h5, h6 { color: rgb(var(--font-heading-rgb)); }
+    a { color: rgb(var(--font-link-rgb)); }
+
+    /* ── Arbitrary hex yang dipakai di project → ikut token global ── */
+    .text-\[\#26347a\] { color: rgb(var(--font-link-rgb)) !important; }
+    .text-\[\#ec2029\] { color: rgb(var(--font-accent-rgb)) !important; }
+    .text-\[\#0f1f4b\] { color: rgb(var(--font-heading-rgb)) !important; }
+    .text-\[\#1e295d\] { color: rgb(var(--font-link-rgb)) !important; }
+
+    /* ── Custom utility di layout ── */
+    .text-gold { color: rgb(var(--font-gold-rgb)); }
+
+    /* ── Token halaman home disambungkan ke token global ── */
+    :root {
+        --color-navy:   rgb(var(--font-link-rgb));
+        --color-signal: rgb(var(--font-accent-rgb));
+        --color-ink:    rgb(var(--font-body-rgb));
+        --color-muted:  rgb(var(--font-muted-rgb));
+    }
+
+    /* ── Token Showcase disambungkan ke token global ── */
+    .sc {
+        --sc-navy:  rgb(var(--font-heading-rgb));
+        --sc-red:   rgb(var(--font-accent-rgb));
+        --sc-muted: rgb(var(--font-muted-rgb));
+    }
+    .sc-lbl,
+    .sc-unit,
+    .sc-donut-lbl {
+        color: rgb(var(--font-muted-rgb)) !important;
+    }
+
+    /* ═══ BRIDGE: halaman About → token global ═══ */
+    .pict-about {
+        --pict-red:      rgb(var(--font-accent-rgb));
+        --pict-red-deep: rgb(var(--font-accent-rgb));
+        --pict-navy:     rgb(var(--font-heading-rgb));
+        --pict-mist:     rgb(var(--font-inverse-rgb));
+        --pict-blush:    rgb(var(--font-accent-light-rgb));
+        --color-signal:  rgb(var(--font-accent-rgb));
+        --color-navy:    rgb(var(--font-link-rgb));
+        color: rgb(var(--font-body-rgb));
+    }
+    .text-\[\#b91c1c\] { color: rgb(var(--font-accent-rgb)) !important; }
+    .text-\[\#0c1c36\] { color: rgb(var(--font-heading-rgb)) !important; }
+
+    .pict-about .squiggle {
+        background: rgb(var(--font-accent-rgb));
+        -webkit-mask: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 10'%3E%3Cpath d='M2 5 Q12 -1 21 5 T42 5 T63 5 T82 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+                mask: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 10'%3E%3Cpath d='M2 5 Q12 -1 21 5 T42 5 T63 5 T82 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+</style>
 </head>
 
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased tap-highlight-transparent">
