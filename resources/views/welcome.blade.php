@@ -424,215 +424,234 @@
         gap: 0.75rem;
     }
 
-    /* ═══════════════════════════════════════════════════════════════
-       SHOWCASE MODE — presentasi otomatis layar penuh (tanpa scroll)
-    ═══════════════════════════════════════════════════════════════ */
-    .sc {
-        position: fixed; inset: 0;
-        z-index: 2147483000;
-        background: #070f1f;
-        color: #fff;
-        overflow: hidden;
-        opacity: 0; visibility: hidden; pointer-events: none;
-        transition: opacity .5s ease, visibility 0s linear .5s;
-        outline: none;
-        --sc-pt: clamp(64px, 11vh, 110px);
-        --sc-pb: clamp(64px, 11vh, 100px);
-        --sc-px: clamp(18px, 5vw, 84px);
+   /* ═══════════════════════════════════════════════════════════════
+   SHOWCASE MODE — presentasi otomatis layar penuh (LIGHT THEME)
+═══════════════════════════════════════════════════════════════ */
+.sc {
+    position: fixed; inset: 0;
+    z-index: 2147483000;
+    background: #f8fafc;
+    color: #0f172a;
+    overflow: hidden;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .5s ease, visibility 0s linear .5s;
+    outline: none;
+    --sc-pt: clamp(64px, 11vh, 110px);
+    --sc-pb: clamp(64px, 11vh, 100px);
+    --sc-px: clamp(18px, 5vw, 84px);
+}
+.sc.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .5s ease, visibility 0s; }
+.sc.is-idle { cursor: none; }
+.sc.is-idle .sc-controls { opacity: 0; pointer-events: none; }
+
+/* Latar belakang bergerak (terang & bersih) */
+.sc-bg { position: absolute; inset: 0; background: linear-gradient(145deg, #ffffff 0%, #f8fafc 55%, #eef2ff 100%); }
+.sc-blob { position: absolute; border-radius: 9999px; filter: blur(80px); animation: scDrift 18s ease-in-out infinite alternate; }
+.sc-b1 { width: 42vmax; height: 42vmax; background: #ec2029; opacity: .07; left: -12vmax; top: -10vmax; }
+.sc-b2 { width: 38vmax; height: 38vmax; background: #26347a; opacity: .09; right: -10vmax; bottom: -12vmax; animation-delay: -6s; }
+.sc-b3 { width: 26vmax; height: 26vmax; background: #0ea5e9; opacity: .08; left: 40%; top: 30%; animation-delay: -11s; }
+@keyframes scDrift { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.15); } }
+.sc-grid-lines {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(30,41,93,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(30,41,93,.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+.sc-dot { position: absolute; width: 6px; height: 6px; border-radius: 9999px; background: rgba(38,52,122,.16); animation: scRise linear infinite; }
+@keyframes scRise { from { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } to { transform: translateY(-110vh); opacity: 0; } }
+.sc-wave { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(60px, 12vh, 120px); opacity: .05; overflow: hidden; pointer-events: none; }
+.sc-wave > div { display: flex; width: 200%; height: 100%; animation: scWave 22s linear infinite; }
+.sc-wave svg { width: 50%; height: 100%; flex: none; display: block; }
+@keyframes scWave { to { transform: translateX(-50%); } }
+
+/* Bar atas & bawah */
+.sc-top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: clamp(12px, 2vh, 22px) var(--sc-px);
+}
+.sc-brand { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.sc-logo {
+    flex: none; width: clamp(44px, 5.2vh, 64px); height: auto;
+    object-fit: contain; border-radius: 0 !important;
+    background: transparent; display: block;
+}
+.sc-brand-name { font-size: clamp(.65rem, 1.1vw, .9rem); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #1e295d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-controls { display: flex; gap: .5rem; transition: opacity .4s ease; }
+.sc-btn {
+    width: 40px; height: 40px; border-radius: 9999px; display: grid; place-items: center;
+    background: rgba(255,255,255,.92); border: 1px solid #cbd5e1; color: #1e295d;
+    box-shadow: 0 2px 8px rgba(15,23,42,.08);
+    cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.sc-btn:hover { background: #1e295d; border-color: #1e295d; color: #fff; transform: scale(1.08); }
+.sc-btn svg { width: 18px; height: 18px; }
+.sc .ico-play { display: none; }
+.sc.is-paused .ico-play { display: block; }
+.sc.is-paused .ico-pause { display: none; }
+
+.sc-bottom {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: flex; gap: .5rem;
+    padding: 0 var(--sc-px) clamp(12px, 2.2vh, 24px);
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+.sc-seg {
+    position: relative; flex: 1; min-width: 0; padding: .6rem 0 0;
+    background: none; border: 0; text-align: left; cursor: pointer;
+    color: #64748b;
+    font-size: clamp(.55rem, .9vw, .75rem); font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sc-seg::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 3px; background: #cbd5e1; }
+.sc-seg-fill { position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 3px; background: #ec2029; transform-origin: left; transform: scaleX(0); }
+.sc-seg.is-current { color: #1e295d; }
+@media (max-width: 640px) { .sc-seg .lbl { display: none; } }
+
+.sc-hint {
+    position: absolute; left: 50%; bottom: clamp(48px, 9vh, 90px); transform: translateX(-50%); z-index: 40;
+    padding: .7rem 1.2rem; border-radius: 9999px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+    border: 1px solid #cbd5e1; color: #1e295d; box-shadow: 0 8px 20px rgba(15,23,42,.1);
+    font-size: .8rem; font-weight: 700; letter-spacing: .06em;
+    opacity: 0; pointer-events: none; transition: opacity .4s ease; animation: floatY 3s ease-in-out infinite;
+}
+.sc-hint.is-show { opacity: 1; }
+
+/* Slide */
+.sc-stage { position: absolute; inset: 0; z-index: 10; }
+.sc-slide {
+    position: absolute; inset: 0; box-sizing: border-box;
+    padding: var(--sc-pt) var(--sc-px) var(--sc-pb);
+    opacity: 0; visibility: hidden;
+    transition: opacity .7s ease, visibility 0s linear .7s;
+}
+.sc-slide.is-active { opacity: 1; visibility: visible; transition: opacity .7s ease, visibility 0s; }
+.sc-wrap { position: relative; z-index: 2; width: 100%; height: 100%; min-height: 0; }
+.sc-gap  { gap: clamp(1rem, 3vw, 3rem); }
+.sc-gap-s { gap: clamp(.6rem, 1.6vw, 1.5rem); }
+
+/* Animasi masuk tiap elemen (diulang setiap slide aktif) */
+.sa-up { --an: scUp; } .sa-left { --an: scLeft; } .sa-right { --an: scRight; }
+.sa-zoom { --an: scZoom; } .sa-grow { --an: scGrow; }
+.sc-slide.is-active .sa {
+    animation-name: var(--an, scUp);
+    animation-duration: .9s;
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+    animation-fill-mode: both;
+    animation-delay: calc(var(--d, 0) * 1ms);
+}
+@keyframes scUp    { from { opacity: 0; transform: translateY(44px); } to { opacity: 1; transform: none; } }
+@keyframes scLeft  { from { opacity: 0; transform: translateX(-56px); } to { opacity: 1; transform: none; } }
+@keyframes scRight { from { opacity: 0; transform: translateX(56px); } to { opacity: 1; transform: none; } }
+@keyframes scZoom  { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
+@keyframes scGrow  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes scPop   { 0% { transform: scale(0); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+@keyframes scSeg   { from { stroke-dasharray: 0 100; } }
+.sc-slide.is-active .sc-seg-arc { animation: scSeg 1.2s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i, 0) * .25s + .3s); }
+
+/* Tipografi responsif (aman untuk TV & HP) */
+.sc-eyebrow { display: inline-block; font-size: clamp(.65rem, 1.1vw, .95rem); letter-spacing: .28em; text-transform: uppercase; font-weight: 800; color: #ec2029; }
+.sc-h1 { font-size: clamp(2rem, min(6.2vw, 10vh), 6rem); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; color: #1e295d; }
+.sc-h2 { font-size: clamp(1.45rem, min(3.8vw, 6.5vh), 3.6rem); line-height: 1.1; font-weight: 800; letter-spacing: -.01em; color: #1e295d; }
+.sc-p  { font-size: clamp(.82rem, min(1.45vw, 2.4vh), 1.4rem); line-height: 1.6; color: #475569; }
+.sc-red { color: #ec2029; }
+.sc-lbl { font-size: clamp(.65rem, 1vw, .9rem); font-weight: 600; color: #64748b; letter-spacing: .04em; }
+.sc-num { font-size: clamp(2rem, min(6vw, 11vh), 5.5rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: .3rem; color: #1e295d; }
+.sc-unit { font-size: clamp(.75rem, 1.4vw, 1.3rem); font-weight: 700; color: #64748b; }
+.sc-pre { font-size: clamp(1rem, 2vw, 2rem); color: #64748b; }
+.sc-ico { width: clamp(20px, 2.4vw, 32px); height: clamp(20px, 2.4vw, 32px); color: #ec2029; }
+.sc-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 30px -10px rgba(30,41,93,.12);
+    border-radius: 1.25rem;
+    color: #1e295d;
+}
+.sc-pill {
+    display: inline-block; padding: .45rem .95rem; border-radius: 9999px;
+    background: #ffffff; border: 1px solid #cbd5e1; color: #1e295d;
+    box-shadow: 0 2px 6px rgba(15,23,42,.05);
+    font-size: clamp(.65rem, 1vw, .85rem); font-weight: 700; letter-spacing: .04em;
+}
+.sc-bar { height: 4px; border-radius: 4px; margin-top: 1rem; background: #e2e8f0; overflow: hidden; }
+.sc-bar > i { display: block; height: 100%; background: linear-gradient(90deg, #ec2029, #26347a); transform-origin: left; }
+.sc-slide.is-active .sc-bar > i { animation: scGrow 1.4s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--d, 0) * 1ms + 500ms); }
+
+/* Slide: intro */
+.sc-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .88; animation: kenBurns 24s ease-in-out infinite alternate; }
+.sc-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.88) 48%, rgba(255,255,255,.2) 100%); }
+.sc-ship { position: absolute; bottom: clamp(40px, 9vh, 90px); left: 0; width: clamp(120px, 16vw, 240px); z-index: 1; opacity: .9; }
+.sc-slide.is-active .sc-ship { animation: scSail 26s linear infinite; }
+@keyframes scSail { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
+
+/* Slide: timeline */
+.sc-slide[data-slide="history"] {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 62%, #eef2ff 100%);
+    color: #0f172a;
+}
+.sc-slide[data-slide="history"] .sc-h2 { color: #1e295d; }
+.sc-slide[data-slide="history"] .sc-p { color: #475569; }
+.sc-slide[data-slide="history"] .sc-eyebrow { color: #ec2029; }
+.sc-tl-item { position: relative; padding: 0 0 0 1.6rem; border-left: 2px dashed rgba(38,52,122,.18); }
+.sc-tl-dot { position: absolute; left: -8px; top: .2rem; width: 14px; height: 14px; border-radius: 9999px; background: #ec2029; box-shadow: 0 0 0 4px rgba(236,32,41,.18); }
+.sc-slide.is-active .sc-tl-dot { animation: scPop .6s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.sc-tl-date { display: inline-block; padding: .2rem .7rem; border-radius: 9999px; background: #fee2e2; color: #b91c1c; font-size: clamp(.65rem, 1vw, .85rem); font-weight: 800; }
+.sc-tl-title { margin-top: .5rem; font-size: clamp(.85rem, 1.5vw, 1.3rem); font-weight: 800; line-height: 1.2; color: #1e295d; }
+.sc-tl-line { display: none; }
+@media (min-width: 768px) {
+    .sc-tl-item { padding: 2.2rem 0 0; border-left: 0; }
+    .sc-tl-dot { left: 0; top: 0; }
+    .sc-tl-line { display: block; position: absolute; top: 6px; left: 0; right: 0; height: 3px; border-radius: 3px; transform-origin: left; background: linear-gradient(90deg, #ec2029, #26347a); }
+}
+
+/* Slide: gallery (tetap pakai shade gelap di bawah biar teks di atas foto kebaca) */
+.sc-photos { position: absolute; inset: 0; }
+.sc-photo { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.1s ease; }
+.sc-photo.is-on { opacity: 1; }
+.sc-photo img { width: 100%; height: 100%; object-fit: cover; }
+.sc-photo.is-on img { animation: scKenA 9s ease-out both; }
+.sc-photo.kb-b.is-on img { animation-name: scKenB; }
+@keyframes scKenA { from { transform: scale(1.02); } to { transform: scale(1.16) translate(-2%, -1%); } }
+@keyframes scKenB { from { transform: scale(1.16) translate(2%, 1%); } to { transform: scale(1.02); } }
+.sc-photos-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,23,42,.9) 0%, rgba(15,23,42,.35) 45%, rgba(15,23,42,.12) 100%); }
+.sc-slide[data-slide="gallery"] .sc-h2 { color: #ffffff; }
+.sc-slide[data-slide="gallery"] .sc-p { color: #e2e8f0; }
+.sc-swap .sc-ptitle, .sc-swap .sc-pdesc { animation: scUp .8s cubic-bezier(.22, 1, .36, 1) both; }
+.sc-swap .sc-pdesc { animation-delay: .12s; }
+.sc-pcount { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: .2em; color: #ff8d93; font-size: clamp(.75rem, 1.2vw, 1rem); }
+
+/* Slide: rute */
+.sc-pin { position: relative; }
+.sc-pin i { display: block; border-radius: 9999px; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3); animation: scPop .6s cubic-bezier(.34, 1.56, .64, 1) both; }
+.sc-route-line { stroke-dasharray: 6 8; animation: routeFlow 1.1s linear infinite; }
+.sc-tooltip { background: rgba(30,41,93,.92) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.25) !important; border-radius: 8px !important; box-shadow: 0 4px 12px rgba(15,23,42,.2) !important; padding: 3px 8px !important; font-weight: 700; font-size: 11px; }
+.sc-tooltip::before { display: none !important; }
+.sc-route-name { font-size: clamp(1rem, 2.2vw, 1.8rem); font-weight: 800; line-height: 1.15; min-height: 1.2em; color: #1e295d; }
+
+/* Slide: spesifikasi */
+.sc-spec-row { display: flex; align-items: baseline; gap: .75rem; }
+.sc-spec-row .dots { flex: 1; border-bottom: 2px dotted #cbd5e1; transform: translateY(-5px); }
+.sc-spec-val { font-size: clamp(1rem, 2.2vw, 2rem); font-weight: 800; font-variant-numeric: tabular-nums; color: #1e295d; }
+
+/* Slide: lokasi */
+.sc-map-frame { position: relative; border-radius: 1.5rem; overflow: hidden; border: 1px solid #cbd5e1; box-shadow: 0 12px 30px -10px rgba(30,41,93,.15); min-height: 34vh; }
+.sc-map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sc-cta { display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.5rem; border-radius: 9999px; background: #ec2029; color: #fff; font-weight: 800; font-size: clamp(.75rem, 1.2vw, 1rem); position: relative; box-shadow: 0 8px 20px -4px rgba(236,32,41,.4); }
+.sc-cta::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; animation: ringPulse 2s ease-out infinite; }
+
+/* ═══ Hormati preferensi "kurangi gerakan" ═══ */
+@media (prefers-reduced-motion: reduce) {
+    .hero-bg-img, .hero-chip, .marquee-track, .float-slow, .route-flow, .text-shimmer,
+    .showcase-btn .play-dot, .btn-pulse::after, .hero-rise {
+        animation: none !important;
     }
-    .sc.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .5s ease, visibility 0s; }
-    .sc.is-idle { cursor: none; }
-    .sc.is-idle .sc-controls { opacity: 0; pointer-events: none; }
+    .text-shimmer { -webkit-text-fill-color: initial; background: none; color: #ec2029; }
+    .sc-blob, .sc-dot, .sc-wave > div, .sc-ship, .sc-hero-img, .sc-route-line, .sc-hint, .sc-cta::after { animation: none !important; }
+}
 
-    /* Latar belakang bergerak */
-    .sc-bg { position: absolute; inset: 0; background: radial-gradient(120% 90% at 80% 0%, #16306b 0%, #0c1c36 45%, #070f1f 100%); }
-    .sc-blob { position: absolute; border-radius: 9999px; filter: blur(70px); animation: scDrift 18s ease-in-out infinite alternate; }
-    .sc-b1 { width: 42vmax; height: 42vmax; background: #ec2029; opacity: .22; left: -12vmax; top: -10vmax; }
-    .sc-b2 { width: 38vmax; height: 38vmax; background: #26347a; opacity: .55; right: -10vmax; bottom: -12vmax; animation-delay: -6s; }
-    .sc-b3 { width: 26vmax; height: 26vmax; background: #0ea5e9; opacity: .14; left: 40%; top: 30%; animation-delay: -11s; }
-    @keyframes scDrift { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.15); } }
-    .sc-grid-lines {
-        position: absolute; inset: 0;
-        background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
-        background-size: 64px 64px;
-        -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
-        mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
-    }
-    .sc-dot { position: absolute; width: 6px; height: 6px; border-radius: 9999px; background: rgba(255,255,255,.55); animation: scRise linear infinite; }
-    @keyframes scRise { from { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } to { transform: translateY(-110vh); opacity: 0; } }
-    .sc-wave { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(60px, 12vh, 120px); opacity: .14; overflow: hidden; pointer-events: none; }
-    .sc-wave > div { display: flex; width: 200%; height: 100%; animation: scWave 22s linear infinite; }
-    .sc-wave svg { width: 50%; height: 100%; flex: none; display: block; }
-    @keyframes scWave { to { transform: translateX(-50%); } }
-
-    /* Bar atas & bawah */
-    .sc-top {
-        position: absolute; top: 0; left: 0; right: 0; z-index: 30;
-        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-        padding: clamp(12px, 2vh, 22px) var(--sc-px);
-    }
-    .sc-brand { display: flex; align-items: center; gap: .75rem; min-width: 0; }
-    .sc-logo {
-        flex: none; width: clamp(44px, 5.2vh, 64px); height: auto;
-        object-fit: contain; border-radius: 0 !important;
-        background: transparent; display: block;
-    }
-    .sc-brand-name { font-size: clamp(.65rem, 1.1vw, .9rem); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sc-controls { display: flex; gap: .5rem; transition: opacity .4s ease; }
-    .sc-btn {
-        width: 40px; height: 40px; border-radius: 9999px; display: grid; place-items: center;
-        background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #fff;
-        cursor: pointer; transition: background-color .2s ease, transform .2s ease;
-    }
-    .sc-btn:hover { background: rgba(255,255,255,.24); transform: scale(1.08); }
-    .sc-btn svg { width: 18px; height: 18px; }
-    .sc .ico-play { display: none; }
-    .sc.is-paused .ico-play { display: block; }
-    .sc.is-paused .ico-pause { display: none; }
-
-    .sc-bottom {
-        position: absolute; left: 0; right: 0; bottom: 0; z-index: 30;
-        display: flex; gap: .5rem;
-        padding: 0 var(--sc-px) clamp(12px, 2.2vh, 24px);
-    }
-    .sc-seg {
-        position: relative; flex: 1; min-width: 0; padding: .6rem 0 0;
-        background: none; border: 0; text-align: left; cursor: pointer;
-        color: rgba(255,255,255,.5);
-        font-size: clamp(.55rem, .9vw, .75rem); font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .sc-seg::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 3px; background: rgba(255,255,255,.18); }
-    .sc-seg-fill { position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 3px; background: #ec2029; transform-origin: left; transform: scaleX(0); }
-    .sc-seg.is-current { color: #fff; }
-    @media (max-width: 640px) { .sc-seg .lbl { display: none; } }
-
-    .sc-hint {
-        position: absolute; left: 50%; bottom: clamp(48px, 9vh, 90px); transform: translateX(-50%); z-index: 40;
-        padding: .7rem 1.2rem; border-radius: 9999px; background: rgba(255,255,255,.14); backdrop-filter: blur(8px);
-        border: 1px solid rgba(255,255,255,.25); font-size: .8rem; font-weight: 700; letter-spacing: .06em;
-        opacity: 0; pointer-events: none; transition: opacity .4s ease; animation: floatY 3s ease-in-out infinite;
-    }
-    .sc-hint.is-show { opacity: 1; }
-
-    /* Slide */
-    .sc-stage { position: absolute; inset: 0; z-index: 10; }
-    .sc-slide {
-        position: absolute; inset: 0; box-sizing: border-box;
-        padding: var(--sc-pt) var(--sc-px) var(--sc-pb);
-        opacity: 0; visibility: hidden;
-        transition: opacity .7s ease, visibility 0s linear .7s;
-    }
-    .sc-slide.is-active { opacity: 1; visibility: visible; transition: opacity .7s ease, visibility 0s; }
-    .sc-wrap { position: relative; z-index: 2; width: 100%; height: 100%; min-height: 0; }
-    .sc-gap  { gap: clamp(1rem, 3vw, 3rem); }
-    .sc-gap-s { gap: clamp(.6rem, 1.6vw, 1.5rem); }
-
-    /* Animasi masuk tiap elemen (diulang setiap slide aktif) */
-    .sa-up { --an: scUp; } .sa-left { --an: scLeft; } .sa-right { --an: scRight; }
-    .sa-zoom { --an: scZoom; } .sa-grow { --an: scGrow; }
-    .sc-slide.is-active .sa {
-        animation-name: var(--an, scUp);
-        animation-duration: .9s;
-        animation-timing-function: cubic-bezier(.22, 1, .36, 1);
-        animation-fill-mode: both;
-        animation-delay: calc(var(--d, 0) * 1ms);
-    }
-    @keyframes scUp    { from { opacity: 0; transform: translateY(44px); } to { opacity: 1; transform: none; } }
-    @keyframes scLeft  { from { opacity: 0; transform: translateX(-56px); } to { opacity: 1; transform: none; } }
-    @keyframes scRight { from { opacity: 0; transform: translateX(56px); } to { opacity: 1; transform: none; } }
-    @keyframes scZoom  { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
-    @keyframes scGrow  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-    @keyframes scPop   { 0% { transform: scale(0); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
-    @keyframes scSeg   { from { stroke-dasharray: 0 100; } }
-    .sc-slide.is-active .sc-seg-arc { animation: scSeg 1.2s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i, 0) * .25s + .3s); }
-
-    /* Tipografi responsif (aman untuk TV & HP) */
-    .sc-eyebrow { display: inline-block; font-size: clamp(.65rem, 1.1vw, .95rem); letter-spacing: .28em; text-transform: uppercase; font-weight: 800; color: #ff5a62; }
-    .sc-h1 { font-size: clamp(2rem, min(6.2vw, 10vh), 6rem); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; }
-    .sc-h2 { font-size: clamp(1.45rem, min(3.8vw, 6.5vh), 3.6rem); line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
-    .sc-p  { font-size: clamp(.82rem, min(1.45vw, 2.4vh), 1.4rem); line-height: 1.6; color: #cbd5e1; }
-    .sc-red { color: #ff3b44; }
-    .sc-lbl { font-size: clamp(.65rem, 1vw, .9rem); font-weight: 600; color: #94a3b8; letter-spacing: .04em; }
-    .sc-num { font-size: clamp(2rem, min(6vw, 11vh), 5.5rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: .3rem; }
-    .sc-unit { font-size: clamp(.75rem, 1.4vw, 1.3rem); font-weight: 700; color: #94a3b8; }
-    .sc-pre { font-size: clamp(1rem, 2vw, 2rem); color: #94a3b8; }
-    .sc-ico { width: clamp(20px, 2.4vw, 32px); height: clamp(20px, 2.4vw, 32px); color: #ff5a62; }
-    .sc-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 1.25rem; }
-    .sc-pill { display: inline-block; padding: .45rem .95rem; border-radius: 9999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font-size: clamp(.65rem, 1vw, .85rem); font-weight: 700; letter-spacing: .04em; }
-    .sc-bar { height: 4px; border-radius: 4px; margin-top: 1rem; background: rgba(255,255,255,.12); overflow: hidden; }
-    .sc-bar > i { display: block; height: 100%; background: linear-gradient(90deg, #ec2029, #ff7a80); transform-origin: left; }
-    .sc-slide.is-active .sc-bar > i { animation: scGrow 1.4s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--d, 0) * 1ms + 500ms); }
-
-    /* Slide: intro */
-    .sc-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; animation: kenBurns 24s ease-in-out infinite alternate; }
-    .sc-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,15,31,.92) 0%, rgba(7,15,31,.55) 55%, rgba(7,15,31,.25) 100%); }
-    .sc-ship { position: absolute; bottom: clamp(40px, 9vh, 90px); left: 0; width: clamp(120px, 16vw, 240px); z-index: 1; opacity: .9; }
-    .sc-slide.is-active .sc-ship { animation: scSail 26s linear infinite; }
-    @keyframes scSail { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
-
-    /* Slide: timeline */
-    .sc-slide[data-slide="history"] {
-        background: linear-gradient(145deg, #ffffff 0%, #f8fafc 62%, #eef2ff 100%);
-        color: #0f172a;
-    }
-    .sc-slide[data-slide="history"] .sc-h2 { color: #0f172a; }
-    .sc-slide[data-slide="history"] .sc-p { color: #475569; }
-    .sc-slide[data-slide="history"] .sc-eyebrow { color: #ec2029; }
-    .sc-tl-item { position: relative; padding: 0 0 0 1.6rem; border-left: 2px dashed rgba(38,52,122,.18); }
-    .sc-tl-dot { position: absolute; left: -8px; top: .2rem; width: 14px; height: 14px; border-radius: 9999px; background: #ec2029; box-shadow: 0 0 0 4px rgba(236,32,41,.18); }
-    .sc-slide.is-active .sc-tl-dot { animation: scPop .6s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(var(--d, 0) * 1ms); }
-    .sc-tl-date { display: inline-block; padding: .2rem .7rem; border-radius: 9999px; background: #fee2e2; color: #b91c1c; font-size: clamp(.65rem, 1vw, .85rem); font-weight: 800; }
-    .sc-tl-title { margin-top: .5rem; font-size: clamp(.85rem, 1.5vw, 1.3rem); font-weight: 800; line-height: 1.2; color: #0f172a; }
-    .sc-tl-line { display: none; }
-    @media (min-width: 768px) {
-        .sc-tl-item { padding: 2.2rem 0 0; border-left: 0; }
-        .sc-tl-dot { left: 0; top: 0; }
-        .sc-tl-line { display: block; position: absolute; top: 6px; left: 0; right: 0; height: 3px; border-radius: 3px; transform-origin: left; background: linear-gradient(90deg, #ec2029, #26347a); }
-    }
-
-    /* Slide: gallery */
-    .sc-photos { position: absolute; inset: 0; }
-    .sc-photo { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.1s ease; }
-    .sc-photo.is-on { opacity: 1; }
-    .sc-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .sc-photo.is-on img { animation: scKenA 9s ease-out both; }
-    .sc-photo.kb-b.is-on img { animation-name: scKenB; }
-    @keyframes scKenA { from { transform: scale(1.02); } to { transform: scale(1.16) translate(-2%, -1%); } }
-    @keyframes scKenB { from { transform: scale(1.16) translate(2%, 1%); } to { transform: scale(1.02); } }
-    .sc-photos-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,15,31,.92) 0%, rgba(7,15,31,.35) 45%, rgba(7,15,31,.2) 100%); }
-    .sc-swap .sc-ptitle, .sc-swap .sc-pdesc { animation: scUp .8s cubic-bezier(.22, 1, .36, 1) both; }
-    .sc-swap .sc-pdesc { animation-delay: .12s; }
-    .sc-pcount { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: .2em; color: #ff8d93; font-size: clamp(.75rem, 1.2vw, 1rem); }
-
-    /* Slide: rute */
-    .sc-pin { position: relative; }
-    .sc-pin i { display: block; border-radius: 9999px; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.4); animation: scPop .6s cubic-bezier(.34, 1.56, .64, 1) both; }
-    .sc-route-line { stroke-dasharray: 6 8; animation: routeFlow 1.1s linear infinite; }
-    .sc-tooltip { background: rgba(7,15,31,.88) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.25) !important; border-radius: 8px !important; box-shadow: none !important; padding: 3px 8px !important; font-weight: 700; font-size: 11px; }
-    .sc-tooltip::before { display: none !important; }
-    .sc-route-name { font-size: clamp(1rem, 2.2vw, 1.8rem); font-weight: 800; line-height: 1.15; min-height: 1.2em; }
-
-    /* Slide: spesifikasi */
-    .sc-spec-row { display: flex; align-items: baseline; gap: .75rem; }
-    .sc-spec-row .dots { flex: 1; border-bottom: 2px dotted rgba(255,255,255,.25); transform: translateY(-5px); }
-    .sc-spec-val { font-size: clamp(1rem, 2.2vw, 2rem); font-weight: 800; font-variant-numeric: tabular-nums; }
-
-    /* Slide: lokasi */
-    .sc-map-frame { position: relative; border-radius: 1.5rem; overflow: hidden; border: 1px solid rgba(255,255,255,.18); min-height: 34vh; }
-    .sc-map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .sc-cta { display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.5rem; border-radius: 9999px; background: #ec2029; color: #fff; font-weight: 800; font-size: clamp(.75rem, 1.2vw, 1rem); position: relative; }
-    .sc-cta::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; animation: ringPulse 2s ease-out infinite; }
-
-    /* ═══ Hormati preferensi "kurangi gerakan" ═══ */
-    @media (prefers-reduced-motion: reduce) {
-        .hero-bg-img, .hero-chip, .marquee-track, .float-slow, .route-flow, .text-shimmer,
-        .showcase-btn .play-dot, .btn-pulse::after, .hero-rise {
-            animation: none !important;
-        }
-        .text-shimmer { -webkit-text-fill-color: initial; background: none; color: #ec2029; }
-        .sc-blob, .sc-dot, .sc-wave > div, .sc-ship, .sc-hero-img, .sc-route-line, .sc-hint, .sc-cta::after { animation: none !important; }
-    }
 </style>
 @endpush
 
@@ -1020,9 +1039,7 @@
 </section>
 
 {{-- ═══════════════════════════════════════════════════════════════
-     8. SHOWCASE MODE — PRESENTASI OTOMATIS LAYAR PENUH
-     Dibuka dari tombol "Showcase Mode", ?showcase=1, atau otomatis
-     saat browser masuk fullscreen (F11).
+     8. SHOWCASE MODE — PRESENTASI OTOMATIS LAYAR PENUH (LIGHT THEME)
 ═══════════════════════════════════════════════════════════════ --}}
 @php
     $scPhotos = $terminalGallery->take(12)->values();
@@ -1037,17 +1054,17 @@
     ];
 
     $scShareholders = [
-        ['name' => 'Toyota Tsusho Corporation',   'sector' => 'General trading',      'share' => 34, 'color' => '#ffffff', 'logo' => 'assets/images/logo-toyota.png'],
-        ['name' => 'Toyofuji Shipping Co., Ltd.', 'sector' => 'Marine transport',     'share' => 26, 'color' => '#ff5a62', 'logo' => 'assets/images/toyofuji-logo.jpg'],
-        ['name' => 'NYK Line',                    'sector' => 'Global shipping',      'share' => 25, 'color' => '#6f8fbd', 'logo' => 'assets/images/nyk-logo.jpg'],
-        ['name' => 'Kamigumi Co., Ltd.',          'sector' => 'Port and warehousing', 'share' => 15, 'color' => '#b4c6df', 'logo' => 'assets/images/logo-kamigumi.png'],
+        ['name' => 'Toyota Tsusho Corporation',   'sector' => 'General trading',      'share' => 34, 'color' => '#26347a', 'logo' => 'assets/images/logo-toyota.png'],
+        ['name' => 'Toyofuji Shipping Co., Ltd.', 'sector' => 'Marine transport',     'share' => 26, 'color' => '#ec2029', 'logo' => 'assets/images/toyofuji-logo.jpg'],
+        ['name' => 'NYK Line',                    'sector' => 'Global shipping',      'share' => 25, 'color' => '#3b82f6', 'logo' => 'assets/images/nyk-logo.jpg'],
+        ['name' => 'Kamigumi Co., Ltd.',          'sector' => 'Port and warehousing', 'share' => 15, 'color' => '#64748b', 'logo' => 'assets/images/logo-kamigumi.png'],
     ];
     $scCap = 5.5; $scSpace = 1.2; $scOffset = 0;
 @endphp
 
 <div id="showcase" class="sc" role="dialog" aria-modal="true" aria-label="PICT company showcase" aria-hidden="true" tabindex="-1">
 
-    {{-- Latar bergerak --}}
+    {{-- Latar bergerak terang --}}
     <div class="sc-bg" aria-hidden="true">
         <div class="sc-blob sc-b1"></div>
         <div class="sc-blob sc-b2"></div>
@@ -1058,8 +1075,8 @@
         @endfor
         <div class="sc-wave">
             <div>
-                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#fff" d="M0 70 Q360 10 720 70 T1440 70 V120 H0Z"/></svg>
-                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#fff" d="M0 70 Q360 10 720 70 T1440 70 V120 H0Z"/></svg>
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#26347a" d="M0 70 Q360 10 720 70 T1440 70 V120 H0Z"/></svg>
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#26347a" d="M0 70 Q360 10 720 70 T1440 70 V120 H0Z"/></svg>
             </div>
         </div>
     </div>
@@ -1098,11 +1115,11 @@
             <img class="sc-hero-img" src="{{ asset('assets/images/harmoni.png') }}" alt="">
             <div class="sc-hero-shade"></div>
             <svg class="sc-ship" viewBox="0 0 220 80" aria-hidden="true">
-                <path d="M4 52h212l-22 22H30z" fill="#ffffff"/>
-                <rect x="30" y="24" width="120" height="28" fill="#e2e8f0"/>
-                <rect x="150" y="12" width="26" height="40" fill="#ffffff"/>
+                <path d="M4 52h212l-22 22H30z" fill="#26347a"/>
+                <rect x="30" y="24" width="120" height="28" fill="#cbd5e1"/>
+                <rect x="150" y="12" width="26" height="40" fill="#26347a"/>
                 <rect x="158" y="3" width="10" height="11" fill="#ec2029"/>
-                <g fill="#26347a">
+                <g fill="#f8fafc">
                     <rect x="40" y="32" width="14" height="8"/><rect x="62" y="32" width="14" height="8"/>
                     <rect x="84" y="32" width="14" height="8"/><rect x="106" y="32" width="14" height="8"/>
                     <rect x="156" y="22" width="14" height="8"/>
@@ -1136,9 +1153,9 @@
                         Backed by a consortium of leading Japanese enterprises in automotive logistics and shipping, PICT is committed to delivering world-class vehicle handling services to support Indonesia's growing automotive industry.
                     </p>
                     <div class="mt-5 grid grid-cols-3 gap-3 sa sa-up" style="--d:800">
-                        <div class="sc-card p-4" style="border-top:3px solid #ec2029"><div class="sc-lbl">Established</div><div class="mt-1 font-extrabold">Nov 2021</div></div>
-                        <div class="sc-card p-4" style="border-top:3px solid #38bdf8"><div class="sc-lbl">Operations</div><div class="mt-1 font-extrabold">Dec 2021</div></div>
-                        <div class="sc-card p-4" style="border-top:3px solid #fbbf24"><div class="sc-lbl">From Jakarta</div><div class="mt-1 font-extrabold">±120 km</div></div>
+                        <div class="sc-card p-4" style="border-top:3px solid #ec2029"><div class="sc-lbl">Established</div><div class="mt-1 font-extrabold text-[#1e295d]">Nov 2021</div></div>
+                        <div class="sc-card p-4" style="border-top:3px solid #0284c7"><div class="sc-lbl">Operations</div><div class="mt-1 font-extrabold text-[#1e295d]">Dec 2021</div></div>
+                        <div class="sc-card p-4" style="border-top:3px solid #d97706"><div class="sc-lbl">From Jakarta</div><div class="mt-1 font-extrabold text-[#1e295d]">±120 km</div></div>
                     </div>
                 </div>
                 <div class="lg:col-span-5 grid gap-4">
@@ -1147,16 +1164,16 @@
                             <div class="grid h-12 w-12 place-items-center rounded-full" style="background:#ec2029;color:#fff;font-size:1.25rem;font-weight:900">V</div>
                             <div>
                                 <span class="sc-eyebrow">Vision</span>
-                                <p class="mt-1 font-extrabold leading-snug" style="font-size:clamp(1.05rem,2.2vw,1.65rem)">Becoming the best vehicle port in Asia.</p>
+                                <p class="mt-1 font-extrabold leading-snug text-[#1e295d]" style="font-size:clamp(1.05rem,2.2vw,1.65rem)">Becoming the best vehicle port in Asia.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="sc-card sa sa-right" style="--d:800;border-left:4px solid #38bdf8">
+                    <div class="sc-card sa sa-right" style="--d:800;border-left:4px solid #0284c7">
                         <div class="grid grid-cols-[3rem_1fr] items-center gap-4 p-5">
-                            <div class="grid h-12 w-12 place-items-center rounded-full" style="background:#38bdf8;color:#082f49;font-size:1.25rem;font-weight:900">M</div>
+                            <div class="grid h-12 w-12 place-items-center rounded-full" style="background:#0284c7;color:#fff;font-size:1.25rem;font-weight:900">M</div>
                             <div>
-                                <span class="sc-eyebrow">Mission</span>
-                                <p class="sc-p mt-1" style="color:#fff">Delivering customers' vehicles to end users with the highest quality and to their satisfaction.</p>
+                                <span class="sc-eyebrow" style="color:#0284c7">Mission</span>
+                                <p class="sc-p mt-1" style="color:#334155">Delivering customers' vehicles to end users with the highest quality and to their satisfaction.</p>
                             </div>
                         </div>
                     </div>
@@ -1211,7 +1228,7 @@
                 <div class="lg:col-span-5 flex justify-center sa sa-zoom" style="--d:200">
                     <div class="relative" style="width:min(44vh,70vw,26rem);aspect-ratio:1">
                         <svg viewBox="0 0 42 42" class="h-full w-full" style="transform:rotate(-90deg)" aria-hidden="true">
-                            <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="rgba(255,255,255,.12)" stroke-width="{{ $scCap }}"></circle>
+                            <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#e2e8f0" stroke-width="{{ $scCap }}"></circle>
                             @foreach($scShareholders as $c)
                                 @php $dash = $c['share'] - $scCap - $scSpace; @endphp
                                 <circle cx="21" cy="21" r="15.9155" fill="transparent"
@@ -1235,14 +1252,14 @@
                         @foreach($scShareholders as $c)
                             <div class="sc-card px-4 py-3 sa sa-right" style="--d:{{ 400 + $loop->index * 250 }}">
                                 <div class="flex items-center gap-3">
-                                    <span class="flex h-10 w-14 shrink-0 items-center justify-center rounded-xl bg-white">
+                                    <span class="flex h-10 w-14 shrink-0 items-center justify-center rounded-xl bg-white border border-slate-200">
                                         <img src="{{ asset($c['logo']) }}" alt="" class="max-h-6 w-auto max-w-[3rem] object-contain" loading="lazy" decoding="async">
                                     </span>
                                     <span class="min-w-0 flex-1">
-                                        <span class="block truncate font-bold" style="font-size:clamp(.8rem,1.4vw,1.15rem)">{{ $c['name'] }}</span>
+                                        <span class="block truncate font-bold text-[#1e295d]" style="font-size:clamp(.8rem,1.4vw,1.15rem)">{{ $c['name'] }}</span>
                                         <span class="block sc-lbl">{{ $c['sector'] }}</span>
                                     </span>
-                                    <span class="font-extrabold tabular-nums" style="font-size:clamp(1.1rem,2.2vw,1.8rem)">{{ $c['share'] }}%</span>
+                                    <span class="font-extrabold tabular-nums text-[#1e295d]" style="font-size:clamp(1.1rem,2.2vw,1.8rem)">{{ $c['share'] }}%</span>
                                 </div>
                                 <div class="sc-bar" style="margin-top:.6rem"><i style="width:{{ $c['share'] * 2.5 }}%;background:{{ $c['color'] }};--d:{{ $loop->index * 250 }}"></i></div>
                             </div>
@@ -1252,9 +1269,9 @@
             </div>
         </section>
 
-        {{-- ── 6. GALLERY (foto bergerak) ── --}}
+        {{-- ── 6. GALLERY (foto bergerak - tetap ada shade gelap tipis biar teks kebaca di atas foto) ── --}}
         @if($scPhotos->isNotEmpty())
-        <section class="sc-slide" data-slide="gallery" data-title="Gallery" data-duration="{{ $scGalleryMs }}">
+        <section class="sc-slide sc-slide-photo" data-slide="gallery" data-title="Gallery" data-duration="{{ $scGalleryMs }}">
             <div class="sc-photos" aria-hidden="true">
                 @foreach($scPhotos as $p)
                     <figure class="sc-photo {{ $loop->odd ? 'kb-a' : 'kb-b' }}" data-title="{{ $p->title }}" data-desc="{{ $p->description }}">
@@ -1266,9 +1283,9 @@
             <div class="sc-wrap flex items-end">
                 <div id="scPhotoCopy" class="max-w-3xl">
                     <span class="sc-eyebrow sa sa-left" style="--d:100">Terminal Gallery</span>
-                    <h2 id="scPhotoTitle" class="sc-h2 sc-ptitle mt-3"></h2>
-                    <p id="scPhotoDesc" class="sc-p sc-pdesc mt-3"></p>
-                    <div id="scPhotoCount" class="sc-pcount mt-4"></div>
+                    <h2 id="scPhotoTitle" class="sc-h2 sc-ptitle mt-3 text-white"></h2>
+                    <p id="scPhotoDesc" class="sc-p sc-pdesc mt-3 text-slate-200"></p>
+                    <div id="scPhotoCount" class="sc-pcount mt-4 text-slate-300"></div>
                 </div>
             </div>
         </section>
@@ -1291,7 +1308,7 @@
                         <div id="scRouteMeta" class="sc-lbl mt-1">&nbsp;</div>
                     </div>
                 </div>
-                <div class="lg:col-span-8 relative min-h-[36vh] lg:min-h-0 rounded-3xl overflow-hidden sa sa-zoom" style="--d:300;border:1px solid rgba(255,255,255,.18)">
+                <div class="lg:col-span-8 relative min-h-[36vh] lg:min-h-0 rounded-3xl overflow-hidden sa sa-zoom shadow-lg" style="--d:300;border:1px solid #cbd5e1">
                     <div id="scMap" class="absolute inset-0"></div>
                 </div>
             </div>
@@ -1303,11 +1320,11 @@
                 <span class="sc-eyebrow sa sa-left" style="--d:50">Terminal Specifications</span>
                 <h2 class="sc-h2 mt-3 sa sa-up" style="--d:200">An integrated vehicle terminal facility</h2>
                 <div class="mt-6 grid items-stretch sc-gap-s lg:grid-cols-5">
-                    <div class="sc-card lg:col-span-2 p-6 flex flex-col justify-between sa sa-zoom" style="--d:400;background:rgba(38,52,122,.55)">
-                        <span class="sc-lbl">{{ $featured['label'] }}</span>
+                    <div class="sc-card lg:col-span-2 p-6 flex flex-col justify-between sa sa-zoom" style="--d:400;background:#1e295d;color:#fff">
+                        <span class="sc-lbl" style="color:#cbd5e1">{{ $featured['label'] }}</span>
                         <div>
-                            <div class="sc-num" style="font-size:clamp(3rem,min(10vw,16vh),8rem)"><span data-count="{{ $featured['value'] }}">0</span></div>
-                            <div class="sc-p mt-1">{{ $featured['unit'] }} of quay length</div>
+                            <div class="sc-num" style="font-size:clamp(3rem,min(10vw,16vh),8rem);color:#fff"><span data-count="{{ $featured['value'] }}">0</span></div>
+                            <div class="sc-p mt-1" style="color:#e2e8f0">{{ $featured['unit'] }} of quay length</div>
                         </div>
                     </div>
                     <div class="sc-card lg:col-span-3 p-6 flex flex-col justify-center sa sa-right" style="--d:600">
@@ -1341,7 +1358,7 @@
                     </p>
                     <div class="sc-card p-4 mt-5 sa sa-up" style="--d:600">
                         <div class="sc-lbl">Port Location</div>
-                        <div class="mt-1 font-bold" style="font-size:clamp(.85rem,1.4vw,1.15rem)">Patimban Port, Pusakanagara, Subang Regency, West Java, Indonesia</div>
+                        <div class="mt-1 font-bold text-[#1e295d]" style="font-size:clamp(.85rem,1.4vw,1.15rem)">Patimban Port, Pusakanagara, Subang Regency, West Java, Indonesia</div>
                     </div>
                     <div class="mt-5 sa sa-zoom" style="--d:800">
                         <span class="sc-cta">Contact us · {{ url('/contact') }}</span>
