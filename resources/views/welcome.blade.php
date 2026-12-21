@@ -472,9 +472,9 @@
     }
     .sc-brand { display: flex; align-items: center; gap: .75rem; min-width: 0; }
     .sc-logo {
-        flex: none; width: clamp(34px, 4.4vh, 48px); aspect-ratio: 1; border-radius: 9999px;
-        background: #fff; color: #ec2029; display: grid; place-items: center;
-        font-weight: 800; font-size: .72rem; letter-spacing: -.04em;
+        flex: none; width: clamp(44px, 5.2vh, 64px); height: auto;
+        object-fit: contain; border-radius: 0 !important;
+        background: transparent; display: block;
     }
     .sc-brand-name { font-size: clamp(.65rem, 1.1vw, .9rem); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sc-controls { display: flex; gap: .5rem; transition: opacity .4s ease; }
