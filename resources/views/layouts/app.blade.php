@@ -223,7 +223,7 @@
     {{-- ═══ FOOTER ═══ --}}
     @include('layouts.footer')
 
-    {{-- ═══════════════════════════════════════════════════════════════
+    <!-- {{-- ═══════════════════════════════════════════════════════════════
          OFFICIAL NOTICE MODAL (Public pages only)
     ═══════════════════════════════════════════════════════════════ --}}
     @if(!request()->is('pict-internal-admin-portal*'))
@@ -244,7 +244,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> -->
 
     <!-- Modal Specific Script -->
     <script>
