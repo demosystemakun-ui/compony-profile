@@ -96,23 +96,6 @@
     /* ═══ STATS STRIP ═══ */
     .stats-strip-container { margin-top: -60px; position: relative; z-index: 30; }
 
-    /* ═══ ABOUT SECTION ═══ */
-    .about-section { position: relative; overflow: hidden; }
-    .about-copy { border-left: 3px solid var(--color-signal); padding-left: 1.25rem; }
-    .about-values { position: relative; padding-left: 1.75rem; }
-    .about-values::before {
-        content: ""; position: absolute; left: .35rem; top: .8rem; bottom: .8rem;
-        width: 1px; background: linear-gradient(to bottom, var(--color-signal), var(--color-navy));
-    }
-    .about-value-item { position: relative; padding-bottom: 1.5rem; }
-    .about-value-item:last-child { padding-bottom: 0; }
-    .about-value-item::before {
-        content: ""; position: absolute; left: -1.75rem; top: .35rem;
-        width: .75rem; height: .75rem; border: 3px solid #ffffff;
-        border-radius: 9999px; background: var(--color-signal);
-        box-shadow: 0 0 0 1px var(--color-signal);
-    }
-
     /* ═══ EYEBROW ═══ */
     .eyebrow {
         display: inline-block; font-size: 0.75rem; font-weight: 800;
@@ -405,128 +388,9 @@
 </section>
 
 {{-- ═══════════════════════════════════════════════════════════════
-     3. ABOUT US
+     3. SHIPPING ROUTE NETWORK — LEAFLET.JS
 ═══════════════════════════════════════════════════════════════ --}}
-<section class="about-section py-20 bg-white" data-aos="fade-up">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 pb-4 border-b border-slate-200 gap-4">
-            <div>
-                <span class="eyebrow block mb-2">Company Profile</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">About PICT</h2>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div class="about-copy lg:col-span-6 space-y-6" data-aos="fade-right">
-                <h3 class="text-2xl font-bold text-blue-950">
-                    Indonesia's Strategic Gateway for Automotive Export and Import
-                </h3>
-                <p class="text-slate-600 leading-relaxed">
-                    PT Patimban International Car Terminal (PICT) is a vehicle terminal operator at Patimban Port, Subang Regency, West Java approximately 120 kilometers east of central Jakarta. Established in November 2021 by the Toyota Tsusho Group, PICT began operations in December 2021.
-                </p>
-                <p class="text-slate-600 leading-relaxed">
-                    Backed by a consortium of leading Japanese enterprises in automotive logistics and shipping, PICT is committed to delivering world-class vehicle handling services to support Indonesia's growing automotive industry.
-                </p>
-            </div>
-
-            <div class="about-values lg:col-span-6" data-aos="fade-left">
-                <div class="about-value-item">
-                    <h4 class="text-lg font-bold text-blue-950 mb-2">Vision</h4>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Becoming the best vehicle port in Asia.
-                    </p>
-                </div>
-
-                <div class="about-value-item">
-                    <h4 class="text-lg font-bold text-blue-950 mb-2">Mission</h4>
-                    <ul class="text-slate-600 text-sm space-y-2 list-disc list-inside">
-                        <li>Delivering customers' vehicles to end users with the highest quality and to their satisfaction.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ═══════════════════════════════════════════════════════════════
-     4. TERMINAL GALLERY (HYBRID: AUTO-SCROLL + PARALLAX HOVER)
-═══════════════════════════════════════════════════════════════ --}}
-<section id="gallerySection" class="py-20 bg-slate-50 border-y border-slate-200 overflow-hidden" data-aos="fade-up">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-8">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 pb-4 border-b border-slate-200 gap-4">
-            <div>
-                <span class="eyebrow block mb-2">Terminal Gallery</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Operational Excellence in Action</h2>
-            </div>
-        </div>
-
-        <p class="text-slate-600 text-sm max-w-xl">
-            Direct documentation of vehicle loading and unloading activities, staging yard capacity, and high safety standards at PT Patimban International Car Terminal.
-        </p>
-    </div>
-
-    <div class="w-full relative">
-
-        {{-- Petunjuk geser khusus HP --}}
-        <div id="swipeHint" class="md:hidden flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-slate-500 animate-pulse transition-opacity duration-500">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-            <span>Swipe to see other images</span>
-        </div>
-
-        @php
-            $galleryCount = $terminalGallery->count();
-
-            $halfCount = ceil($galleryCount / 2);
-            $rowOne = $terminalGallery->slice(0, $halfCount);
-            $rowTwo = $terminalGallery->slice($halfCount);
-
-            $renderRow = function($items, $rowClass) {
-                if ($items->isEmpty()) return;
-                $duplicatedItems = $items->concat($items)->concat($items);
-                echo '<div class="hero-case-row ' . $rowClass . '">';
-                foreach ($duplicatedItems as $index => $item) {
-                    echo '<div class="hero-case-item">';
-                    echo '  <div class="hero-case-gradient"></div>';
-                    echo '  <img src="' . e($item->image_url) . '" alt="' . e($item->title) . '" loading="lazy">';
-                    echo '  <div class="hero-case-content">';
-                    echo '      <h3 class="text-lg font-bold leading-snug line-clamp-2">' . e($item->title) . '</h3>';
-                    echo '      <p class="text-xs text-gray-300 line-clamp-2">' . e($item->description) . '</p>';
-                    echo '      <div class="hero-case-tag bg-white/20 backdrop-blur-sm">Gallery</div>';
-                    echo '  </div>';
-                    echo '</div>';
-                }
-                echo '</div>';
-            };
-        @endphp
-
-        @if($galleryCount > 0)
-            <div class="hero-case-wrapper" id="galleryScrollArea">
-                @php $renderRow($rowOne, 'is-one'); @endphp
-
-                @if($rowTwo->isNotEmpty())
-                    @php $renderRow($rowTwo, 'is-two'); @endphp
-                @else
-                    @php $renderRow($rowOne, 'is-two'); @endphp
-                @endif
-            </div>
-        @else
-            <div class="max-w-3xl mx-auto px-4">
-                <div class="gallery-empty-state">
-                    <svg class="w-10 h-10 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
-                    </svg>
-                    <p class="text-sm font-semibold text-slate-600">No gallery images yet</p>
-                    <p class="text-xs text-slate-400 max-w-sm">Add images through the Admin Panel to display terminal operational documentation.</p>
-                </div>
-            </div>
-        @endif
-    </div>
-</section>
-
-{{-- ═══════════════════════════════════════════════════════════════
-     5. SHIPPING ROUTE NETWORK — LEAFLET.JS
-═══════════════════════════════════════════════════════════════ --}}
-<section class="py-20 bg-slate-50 relative overflow-hidden border-b border-slate-200" data-aos="fade-up">
+<section class="py-20 bg-slate-50 relative overflow-hidden border-y border-slate-200 mt-20" data-aos="fade-up">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
 
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 pb-4 border-b border-slate-200 gap-4">
@@ -582,7 +446,7 @@
 </section>
 
 {{-- ═══════════════════════════════════════════════════════════════
-     6. LOCATION & FACILITIES
+     4. LOCATION & FACILITIES
 ═══════════════════════════════════════════════════════════════ --}}
 <section class="py-20 lg:py-28 bg-stone-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -655,7 +519,7 @@
 </section>
 
 {{-- ═══════════════════════════════════════════════════════════════
-     7. MAP & GOOGLE ADDRESS
+     5. MAP & GOOGLE ADDRESS
 ═══════════════════════════════════════════════════════════════ --}}
 <section class="max-w-7xl mx-auto px-6 pt-10 pb-20 bg-white text-slate-800" data-aos="fade-up">
     <div class="grid lg:grid-cols-12 gap-14 items-start">
@@ -696,7 +560,7 @@
 </section>
 
 {{-- ═══════════════════════════════════════════════════════════════
-     8. ACTION STRIP
+     6. ACTION STRIP
 ═══════════════════════════════════════════════════════════════ --}}
 <section class="relative overflow-hidden bg-gradient-to-br from-[#ec2029] to-[#b91c1c] py-16 text-white">
     <div class="pointer-events-none absolute inset-0 opacity-[0.06]">
@@ -722,6 +586,81 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
         </a>
+    </div>
+</section>
+
+{{-- ═══════════════════════════════════════════════════════════════
+     7. TERMINAL GALLERY (PALING BAWAH) — HYBRID: AUTO-SCROLL + PARALLAX HOVER
+═══════════════════════════════════════════════════════════════ --}}
+<section id="gallerySection" class="py-20 bg-slate-50 border-t border-slate-200 overflow-hidden" data-aos="fade-up">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 pb-4 border-b border-slate-200 gap-4">
+            <div>
+                <span class="eyebrow block mb-2">Terminal Gallery</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Operational Excellence in Action</h2>
+            </div>
+        </div>
+
+        <p class="text-slate-600 text-sm max-w-xl">
+            Direct documentation of vehicle loading and unloading activities, staging yard capacity, and high safety standards at PT Patimban International Car Terminal.
+        </p>
+    </div>
+
+    <div class="w-full relative">
+
+        {{-- Petunjuk geser khusus HP --}}
+        <div id="swipeHint" class="md:hidden flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-slate-500 animate-pulse transition-opacity duration-500">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            <span>Swipe to see other images</span>
+        </div>
+
+        @php
+            $galleryCount = $terminalGallery->count();
+
+            $halfCount = ceil($galleryCount / 2);
+            $rowOne = $terminalGallery->slice(0, $halfCount);
+            $rowTwo = $terminalGallery->slice($halfCount);
+
+            $renderRow = function($items, $rowClass) {
+                if ($items->isEmpty()) return;
+                $duplicatedItems = $items->concat($items)->concat($items);
+                echo '<div class="hero-case-row ' . $rowClass . '">';
+                foreach ($duplicatedItems as $index => $item) {
+                    echo '<div class="hero-case-item">';
+                    echo '  <div class="hero-case-gradient"></div>';
+                    echo '  <img src="' . e($item->image_url) . '" alt="' . e($item->title) . '" loading="lazy">';
+                    echo '  <div class="hero-case-content">';
+                    echo '      <h3 class="text-lg font-bold leading-snug line-clamp-2">' . e($item->title) . '</h3>';
+                    echo '      <p class="text-xs text-gray-300 line-clamp-2">' . e($item->description) . '</p>';
+                    echo '      <div class="hero-case-tag bg-white/20 backdrop-blur-sm">Gallery</div>';
+                    echo '  </div>';
+                    echo '</div>';
+                }
+                echo '</div>';
+            };
+        @endphp
+
+        @if($galleryCount > 0)
+            <div class="hero-case-wrapper" id="galleryScrollArea">
+                @php $renderRow($rowOne, 'is-one'); @endphp
+
+                @if($rowTwo->isNotEmpty())
+                    @php $renderRow($rowTwo, 'is-two'); @endphp
+                @else
+                    @php $renderRow($rowOne, 'is-two'); @endphp
+                @endif
+            </div>
+        @else
+            <div class="max-w-3xl mx-auto px-4">
+                <div class="gallery-empty-state">
+                    <svg class="w-10 h-10 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                    </svg>
+                    <p class="text-sm font-semibold text-slate-600">No gallery images yet</p>
+                    <p class="text-xs text-slate-400 max-w-sm">Add images through the Admin Panel to display terminal operational documentation.</p>
+                </div>
+            </div>
+        @endif
     </div>
 </section>
 

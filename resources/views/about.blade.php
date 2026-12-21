@@ -10,6 +10,8 @@
         --pict-navy: #0c1c36;
         --pict-mist: #eef5fb;
         --pict-blush: #fff1f1;
+        --color-signal: #ec2029;
+        --color-navy: #26347a;
         color: #0f172a;
         -webkit-font-smoothing: antialiased;
         overflow-x: clip;
@@ -141,6 +143,27 @@
         width: 84px;
         height: 10px;
         background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 10'%3E%3Cpath d='M2 5 Q12 -1 21 5 T42 5 T63 5 T82 5' fill='none' stroke='%23ec2029' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+
+    /* ---------- About PICT (Company Profile + Vision/Mission) ---------- */
+    .pict-about .eyebrow {
+        display: inline-block; font-size: 0.75rem; font-weight: 800;
+        letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-signal);
+    }
+    .pict-about .about-section { position: relative; overflow: hidden; }
+    .pict-about .about-copy { border-left: 3px solid var(--color-signal); padding-left: 1.25rem; }
+    .pict-about .about-values { position: relative; padding-left: 1.75rem; }
+    .pict-about .about-values::before {
+        content: ""; position: absolute; left: .35rem; top: .8rem; bottom: .8rem;
+        width: 1px; background: linear-gradient(to bottom, var(--color-signal), var(--color-navy));
+    }
+    .pict-about .about-value-item { position: relative; padding-bottom: 1.5rem; }
+    .pict-about .about-value-item:last-child { padding-bottom: 0; }
+    .pict-about .about-value-item::before {
+        content: ""; position: absolute; left: -1.75rem; top: .35rem;
+        width: .75rem; height: .75rem; border: 3px solid #ffffff;
+        border-radius: 9999px; background: var(--color-signal);
+        box-shadow: 0 0 0 1px var(--color-signal);
     }
 
     /* ---------- Timeline berkelok ---------- */
@@ -353,6 +376,48 @@
     <div class="divider bg-[#eef5fb] text-white" aria-hidden="true">
         <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40 Q360 -10 720 40 T1440 40 V80 H0Z"/></svg>
     </div>
+
+    {{-- 3b. About PICT (dipindahkan dari halaman Home) --}}
+    <section class="about-section bg-white">
+        <div class="mx-auto max-w-6xl px-6 pb-4 pt-12 sm:px-8 lg:pt-16">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 pb-4 border-b border-slate-200 gap-4">
+                <div>
+                    <span class="eyebrow block mb-2">Company Profile</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">About PICT</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="about-copy lg:col-span-6 space-y-6">
+                    <h3 class="text-2xl font-bold text-blue-950">
+                        Indonesia's Strategic Gateway for Automotive Export and Import
+                    </h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        PT Patimban International Car Terminal (PICT) is a vehicle terminal operator at Patimban Port, Subang Regency, West Java approximately 120 kilometers east of central Jakarta. Established in November 2021 by the Toyota Tsusho Group, PICT began operations in December 2021.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Backed by a consortium of leading Japanese enterprises in automotive logistics and shipping, PICT is committed to delivering world-class vehicle handling services to support Indonesia's growing automotive industry.
+                    </p>
+                </div>
+
+                <div class="about-values lg:col-span-6">
+                    <div class="about-value-item">
+                        <h4 class="text-lg font-bold text-blue-950 mb-2">Vision</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Becoming the best vehicle port in Asia.
+                        </p>
+                    </div>
+
+                    <div class="about-value-item">
+                        <h4 class="text-lg font-bold text-blue-950 mb-2">Mission</h4>
+                        <ul class="text-slate-600 text-sm space-y-2 list-disc list-inside">
+                            <li>Delivering customers' vehicles to end users with the highest quality and to their satisfaction.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     {{-- 4. History --}}
     <section class="relative bg-white">
