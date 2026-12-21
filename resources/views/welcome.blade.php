@@ -469,11 +469,18 @@
 /* Top Bar: Tanpa kotak pembungkus, langsung bersih di sudut layar */
 .sc-top {
     position: absolute; top: 0; left: 0; right: 0; z-index: 30;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: clamp(18px, 3vh, 28px) var(--sc-px);
+    padding: clamp(16px, 2.5vh, 24px) var(--sc-px);
     background: transparent;
     border: none;
     box-shadow: none;
+}
+.sc-controls {
+    flex: none; /* supaya tombol kanan tidak terdorong keluar */
+    display: flex; gap: .4rem;
 }
 .sc-brand { display: flex; align-items: center; gap: .65rem; min-width: 0; }
 .sc-logo { flex: none; width: clamp(36px, 4.2vh, 48px); height: auto; object-fit: contain; display: block; }
@@ -531,15 +538,32 @@
 /* Slide Transitions */
 .sc-stage { position: absolute; inset: 0; z-index: 10; }
 .sc-slide {
-    position: absolute; inset: 0; box-sizing: border-box;
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     padding: var(--sc-pt) var(--sc-px) var(--sc-pb);
+    overflow: hidden;
     opacity: 0; visibility: hidden;
     transition: opacity .55s ease, visibility 0s linear .55s;
 }
-.sc-slide.is-active { opacity: 1; visibility: visible; transition: opacity .55s ease, visibility 0s; }
-.sc-wrap { position: relative; z-index: 2; width: 100%; height: 100%; min-height: 0; }
-.sc-gap  { gap: clamp(1.25rem, 3.5vw, 3.5rem); }
-.sc-gap-s { gap: clamp(.75rem, 1.8vw, 1.5rem); }
+.sc-slide.is-active {
+    opacity: 1; visibility: visible;
+    transition: opacity .55s ease, visibility 0s;
+}
+.sc-wrap {
+    position: relative; z-index: 2;
+    width: 100%; height: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+}
+.sc-wrap > * {
+    min-width: 0; /* cegah grid/flex child melampaui lebar kolom */
+}
+.sc-gap   { gap: clamp(1rem, 2.5vw, 2.5rem); }
+.sc-gap-s { gap: clamp(.65rem, 1.5vw, 1.25rem); }
 
 /* Animasi masuk halus (subtle, tidak lebay) */
 .sa-up { --an: scUp; } .sa-left { --an: scLeft; } .sa-right { --an: scRight; }
