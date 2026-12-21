@@ -1760,16 +1760,8 @@
     .sc-slide { transition-duration: .01ms !important; }
     .sc-slide.is-active .sa { animation-duration: .01ms !important; }
 }
+/* jsjsdas */
 
-/* ═══ Hapus tampilan popup & tooltip Leaflet pada peta rute ═══ */
-#routeMap .leaflet-popup,
-#routeMap .leaflet-tooltip,
-#scMap .leaflet-popup,
-#scMap .leaflet-tooltip,
-.leaflet-popup,
-.leaflet-tooltip {
-    display: none !important;
-}
 </style>
 @endpush
 
