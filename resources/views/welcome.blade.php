@@ -560,36 +560,6 @@
 </section>
 
 {{-- ═══════════════════════════════════════════════════════════════
-     6. ACTION STRIP
-═══════════════════════════════════════════════════════════════ --}}
-<section class="relative overflow-hidden bg-gradient-to-br from-[#ec2029] to-[#b91c1c] py-16 text-white">
-    <div class="pointer-events-none absolute inset-0 opacity-[0.06]">
-        <svg class="h-full w-full" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 200 L120 40 L240 200 Z" fill="white"></path>
-            <path d="M180 200 L320 20 L400 200 Z" fill="white"></path>
-        </svg>
-    </div>
-    <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/10 blur-3xl"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6" data-aos="fade-up">
-        <div class="max-w-2xl">
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Ready to Partner with PICT?</h2>
-            <p class="text-red-100 text-sm sm:text-base mt-2">
-                Inquire about terminal tariffs, berthing schedules, and automotive handling solutions.
-            </p>
-        </div>
-
-        <a href="{{ url('/contact') }}"
-           class="group inline-flex items-center gap-2 shrink-0 px-7 py-3.5 bg-[#26347a] text-white text-sm font-bold rounded-full border-2 border-[#26347a] hover:bg-transparent hover:border-white transition-all duration-300 shadow-lg hover:shadow-xl">
-            Contact Us
-            <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-        </a>
-    </div>
-</section>
-
-{{-- ═══════════════════════════════════════════════════════════════
      7. TERMINAL GALLERY (PALING BAWAH) — HYBRID: AUTO-SCROLL + PARALLAX HOVER
 ═══════════════════════════════════════════════════════════════ --}}
 <section id="gallerySection" class="py-20 bg-slate-50 border-t border-slate-200 overflow-hidden" data-aos="fade-up">
