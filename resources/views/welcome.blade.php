@@ -427,7 +427,7 @@
   
 
 /* ═══════════════════════════════════════════════════════════════
-   SHOWCASE MODE — LIVING / ADVERTISEMENT EDITION (FINAL)
+   SHOWCASE MODE — LIVING DECOR EDITION (FINAL)
 ═══════════════════════════════════════════════════════════════ */
 .sc {
     position: fixed; inset: 0;
@@ -458,7 +458,7 @@
 .sc-ship, .sc-grid-lines, .sc-dot, .sc-wave { display: none !important; }
 
 /* ═══════════════════════════════════════════════════════════════
-   1. AMBIENT BACKGROUND
+   1. AMBIENT BACKGROUND + DECOR LAYER
 ═══════════════════════════════════════════════════════════════ */
 .sc-bg {
     position: absolute; inset: 0;
@@ -485,17 +485,15 @@
 .sc-b3 { display: none; }
 @keyframes scDrift { to { transform: translate3d(5vmax, 4vmax, 0) scale(1.1); } }
 
-/* ── Floating orbs ── */
+/* Floating orbs */
 .sc-orbs {
     position: absolute; inset: 0;
     pointer-events: none; overflow: hidden;
     z-index: 1;
 }
 .sc-orb {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(42px);
-    opacity: .4;
+    position: absolute; border-radius: 9999px;
+    filter: blur(42px); opacity: .4;
     will-change: transform, opacity;
     animation: scOrbFloat 18s ease-in-out infinite;
 }
@@ -507,6 +505,88 @@
     0%, 100% { transform: translate(0, 0) scale(1); opacity: .4; }
     33%      { transform: translate(35px, -45px) scale(1.12); opacity: .55; }
     66%      { transform: translate(-28px, 32px) scale(.94); opacity: .32; }
+}
+
+/* ── DECOR LAYER (hiasan geometris) ── */
+.sc-decor {
+    position: absolute; inset: 0;
+    pointer-events: none; overflow: hidden;
+    z-index: 2;
+}
+.sc-decor-grid {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(15,31,75,.09) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+    animation: scGridDrift 30s linear infinite;
+}
+@keyframes scGridDrift {
+    to { background-position: 28px 28px; }
+}
+
+.sc-decor-ring {
+    position: absolute;
+    opacity: .55;
+    will-change: transform;
+}
+.sc-ring-1 {
+    width: clamp(280px, 40vw, 560px); height: auto;
+    top: -8%; right: -6%;
+    animation: scRingRotate 40s linear infinite;
+}
+.sc-ring-2 {
+    width: clamp(220px, 30vw, 420px); height: auto;
+    bottom: -10%; left: -6%;
+    animation: scRingRotate 55s linear infinite reverse;
+}
+@keyframes scRingRotate {
+    to { transform: rotate(360deg); }
+}
+
+.sc-decor-shape {
+    position: absolute;
+    background: linear-gradient(135deg, rgba(225,29,72,.14), rgba(59,130,246,.14));
+    border-radius: 4px;
+    animation: scShapeFloat 16s ease-in-out infinite;
+    will-change: transform;
+}
+.sc-tri-1 {
+    width: 44px; height: 44px;
+    top: 18%; left: 6%;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    background: linear-gradient(135deg, rgba(225,29,72,.18), rgba(236,32,41,.05));
+    animation-delay: 0s;
+}
+.sc-tri-2 {
+    width: 60px; height: 60px;
+    bottom: 14%; right: 10%;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    background: linear-gradient(135deg, rgba(59,130,246,.18), rgba(37,99,235,.05));
+    animation-delay: -6s;
+}
+.sc-diamond-1 {
+    width: 28px; height: 28px;
+    top: 68%; left: 14%;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, rgba(225,29,72,.16), rgba(225,29,72,.02));
+    animation-delay: -3s;
+}
+.sc-diamond-2 {
+    width: 22px; height: 22px;
+    top: 12%; right: 24%;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, rgba(15,31,75,.16), rgba(15,31,75,.02));
+    animation-delay: -9s;
+}
+@keyframes scShapeFloat {
+    0%, 100% { transform: translate(0,0) rotate(0deg); }
+    50%      { transform: translate(14px,-20px) rotate(12deg); }
+}
+.sc-diamond-1, .sc-diamond-2 { animation-name: scDiamondFloat; }
+@keyframes scDiamondFloat {
+    0%, 100% { transform: translate(0,0) rotate(45deg); }
+    50%      { transform: translate(-12px,16px) rotate(135deg); }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -535,7 +615,6 @@
     letter-spacing: .03em; color: var(--sc-navy);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-
 .sc-controls {
     flex: none; display: flex; gap: .45rem;
     transition: opacity .4s var(--sc-ease);
@@ -574,14 +653,12 @@
     padding: 0 var(--sc-px) clamp(18px, 2.8vh, 26px);
     justify-content: center;
     overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    scrollbar-width: none; -ms-overflow-style: none;
     scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
     transition: opacity .4s var(--sc-ease);
 }
 .sc-bottom::-webkit-scrollbar { display: none; }
-
 .sc-seg {
     position: relative;
     flex: 0 0 auto; min-width: 0;
@@ -617,6 +694,18 @@
     border-color: var(--sc-navy);
     box-shadow: 0 8px 24px -8px rgba(15,31,75,.45);
     transform: translateY(-1px);
+}
+.sc-seg.is-current::after {
+    content: '';
+    position: absolute; inset: -4px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(225,29,72,.35);
+    animation: scPillRing 2.4s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes scPillRing {
+    0%, 100% { opacity: 0; transform: scale(.94); }
+    50%      { opacity: 1; transform: scale(1); }
 }
 .sc-seg.is-current:hover {
     transform: translateY(-1px) scale(1.02);
@@ -670,7 +759,7 @@
 .sc-hint .sep { opacity: .35; }
 
 /* ═══════════════════════════════════════════════════════════════
-   5. SLIDE TRANSITIONS
+   5. SLIDE CONTAINER + CORNER BRACKETS
 ═══════════════════════════════════════════════════════════════ */
 .sc-stage { position: absolute; inset: 0; z-index: 10; }
 .sc-slide {
@@ -692,6 +781,41 @@
                 transform .65s var(--sc-ease),
                 visibility 0s;
 }
+
+/* Corner brackets pada slide aktif */
+.sc-slide::before,
+.sc-slide::after {
+    content: '';
+    position: absolute;
+    width: 34px; height: 34px;
+    border: 1.5px solid rgba(15,31,75,.18);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .5s var(--sc-ease);
+    z-index: 5;
+}
+.sc-slide::before {
+    top: calc(var(--sc-pt) - 18px);
+    left: calc(var(--sc-px) - 6px);
+    border-right: 0; border-bottom: 0;
+    border-radius: 8px 0 0 0;
+}
+.sc-slide::after {
+    bottom: calc(var(--sc-pb) - 14px);
+    right: calc(var(--sc-px) - 6px);
+    border-left: 0; border-top: 0;
+    border-radius: 0 0 8px 0;
+}
+.sc-slide.is-active::before,
+.sc-slide.is-active::after {
+    opacity: 1;
+    animation: scCornerIn 1.1s var(--sc-ease) .35s both;
+}
+@keyframes scCornerIn {
+    from { clip-path: inset(0 100% 100% 0); }
+    to   { clip-path: inset(0 0 0 0); }
+}
+
 .sc-wrap {
     position: relative; z-index: 2;
     width: 100%; height: 100%; max-width: 100%;
@@ -736,8 +860,7 @@
     letter-spacing: .14em; text-transform: uppercase; font-weight: 700;
 }
 .sc-eyebrow::before {
-    content: '';
-    display: inline-block;
+    content: ''; display: inline-block;
     width: 0; height: 1.5px;
     background: currentColor; border-radius: 2px;
 }
@@ -808,14 +931,10 @@
     position: absolute;
     top: 0; left: -80%;
     width: 60%; height: 100%;
-    background: linear-gradient(105deg,
-        transparent 30%,
-        rgba(255,255,255,.55) 50%,
-        transparent 70%);
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%);
     transform: skewX(-18deg);
     animation: scCardShimmer 5s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 1;
+    pointer-events: none; z-index: 1;
 }
 @keyframes scCardShimmer {
     0%, 60% { left: -80%; }
@@ -854,16 +973,13 @@
 .sc-bar > i {
     display: block; height: 100%;
     background: var(--sc-navy);
-    transform-origin: left;
-    border-radius: 999px;
+    transform-origin: left; border-radius: 999px;
     position: relative;
 }
 .sc-bar > i::after {
     content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(90deg,
-        transparent, rgba(255,255,255,.6), transparent);
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent);
     animation: scBarShimmer 2s ease-in-out infinite;
 }
 @keyframes scBarShimmer {
@@ -890,19 +1006,13 @@
         rgba(255,255,255,.9) 52%,
         rgba(255,255,255,.1) 100%);
 }
-
 .sc-slide[data-slide="intro"] .sc-h1 {
     background: linear-gradient(110deg,
-        var(--sc-navy) 0%,
-        var(--sc-navy) 40%,
-        #4a5b9f 50%,
-        var(--sc-navy) 60%,
-        var(--sc-navy) 100%);
+        var(--sc-navy) 0%, var(--sc-navy) 40%,
+        #4a5b9f 50%, var(--sc-navy) 60%, var(--sc-navy) 100%);
     background-size: 300% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
     animation: scTitleShimmer 6s ease-in-out infinite;
 }
 @keyframes scTitleShimmer {
@@ -911,16 +1021,11 @@
 }
 .sc-slide[data-slide="intro"] .sc-h1 .sc-red {
     background: linear-gradient(110deg,
-        var(--sc-red) 0%,
-        var(--sc-red) 40%,
-        #fb7185 50%,
-        var(--sc-red) 60%,
-        var(--sc-red) 100%);
+        var(--sc-red) 0%, var(--sc-red) 40%,
+        #fb7185 50%, var(--sc-red) 60%, var(--sc-red) 100%);
     background-size: 300% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
     animation: scTitleShimmer 6s ease-in-out infinite;
     animation-delay: -1.2s;
 }
@@ -976,23 +1081,21 @@
         display: block; position: absolute;
         top: 5px; left: 0; right: 0; height: 1px;
         background: linear-gradient(90deg,
-            transparent 0%,
-            #cbd5e1 5%, #cbd5e1 95%,
-            transparent 100%);
+            transparent 0%, #cbd5e1 5%, #cbd5e1 95%, transparent 100%);
         transform-origin: left;
     }
     .sc-tl-line::after {
         content: '';
-        position: absolute;
-        top: -1px; left: 0; width: 40px; height: 3px;
+        position: absolute; top: -1px; left: 0;
+        width: 40px; height: 3px;
         background: linear-gradient(90deg, transparent, var(--sc-red), transparent);
         border-radius: 2px;
         animation: scLineSweep 4s ease-in-out infinite;
     }
     @keyframes scLineSweep {
-        0% { left: 0; opacity: 0; }
-        10% { opacity: 1; }
-        90% { opacity: 1; }
+        0%   { left: 0; opacity: 0; }
+        10%  { opacity: 1; }
+        90%  { opacity: 1; }
         100% { left: calc(100% - 40px); opacity: 0; }
     }
 }
@@ -1020,15 +1123,12 @@
         rgba(225,29,72,.28) 90deg,
         transparent 180deg,
         rgba(59,130,246,.28) 270deg,
-        transparent 360deg
-    );
+        transparent 360deg);
     filter: blur(12px);
     animation: scHaloRotate 12s linear infinite;
     z-index: -1;
 }
-@keyframes scHaloRotate {
-    to { transform: rotate(360deg); }
-}
+@keyframes scHaloRotate { to { transform: rotate(360deg); } }
 .sc-donut-center {
     position: absolute; inset: 0;
     display: flex; flex-direction: column;
@@ -1071,11 +1171,9 @@
 }
 .sc-owner-card::before {
     content: '';
-    position: absolute;
-    top: 0; left: -60%;
+    position: absolute; top: 0; left: -60%;
     width: 50%; height: 100%;
-    background: linear-gradient(105deg,
-        transparent 30%, rgba(255,255,255,.7) 50%, transparent 70%);
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.7) 50%, transparent 70%);
     transform: skewX(-18deg);
     animation: scCardShimmer 6s ease-in-out infinite;
     pointer-events: none;
@@ -1095,8 +1193,7 @@
     width: 3.6rem; height: 2.8rem;
     background: #f8fafc;
     border: 1px solid #e8edf3;
-    border-radius: .8rem;
-    padding: 5px;
+    border-radius: .8rem; padding: 5px;
     transition: all .3s var(--sc-ease);
 }
 .sc-owner-card:hover .sc-owner-logo {
@@ -1122,7 +1219,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   12. SLIDE 6 — GALLERY (LIVING COLLAGE / MUNCUL-MUNCUL)
+   12. SLIDE 6 — GALLERY (COLLAGE / MUNCUL SATU PER SATU)
 ═══════════════════════════════════════════════════════════════ */
 .sc-slide[data-slide="gallery"] {
     background:
@@ -1133,26 +1230,23 @@
 }
 .sc-slide[data-slide="gallery"] .sc-h2 { color: #ffffff; }
 .sc-slide[data-slide="gallery"] .sc-p  { color: #e2e8f0; }
-
-.sc-gallery-wrap {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
+.sc-slide[data-slide="gallery"]::before,
+.sc-slide[data-slide="gallery"]::after {
+    border-color: rgba(255,255,255,.2);
 }
+
+.sc-gallery-wrap { display: flex; flex-direction: column; min-height: 0; }
 .sc-gallery-head { flex: none; }
 
 .sc-photos {
-    position: relative;
-    inset: auto;
-    flex: 1 1 auto;
-    min-height: 0;
+    position: relative; inset: auto;
+    flex: 1 1 auto; min-height: 0;
     width: 100%;
     margin-top: clamp(12px, 2vh, 22px);
     margin-bottom: clamp(12px, 2vh, 20px);
     display: grid;
     gap: clamp(8px, 1.2vw, 16px);
 }
-
 .sc-photos-1 { grid-template-columns: 1fr; grid-template-rows: 1fr; }
 .sc-photos-2 { grid-template-columns: repeat(2, 1fr); grid-template-rows: 1fr; }
 .sc-photos-3 { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; }
@@ -1165,25 +1259,19 @@
 .sc-photos-5 > .sc-photo:nth-child(2) { grid-column: span 3; }
 .sc-photos-5 > .sc-photo:nth-child(n+3) { grid-column: span 2; }
 .sc-photos-6 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
-.sc-photos-7,
-.sc-photos-8 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
-.sc-photos-9,
-.sc-photos-10,
-.sc-photos-11,
-.sc-photos-12 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+.sc-photos-7, .sc-photos-8 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.sc-photos-9, .sc-photos-10, .sc-photos-11, .sc-photos-12 {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+}
 
 .sc-photo {
-    position: relative;
-    inset: auto;
-    margin: 0;
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    min-height: 0;
+    position: relative; inset: auto; margin: 0;
+    width: 100%; height: 100%;
+    min-width: 0; min-height: 0;
     border-radius: clamp(12px, 1.4vw, 20px);
     overflow: hidden;
-    opacity: 1;
-    visibility: visible;
+    opacity: 1; visibility: visible;
     background: #0b132b;
     border: 1.5px solid rgba(255,255,255,.14);
     box-shadow: 0 12px 30px -14px rgba(0,0,0,.65);
@@ -1192,43 +1280,26 @@
                 z-index 0s;
     transform-origin: center;
 }
-
 .sc-slide.is-active .sc-photo {
     animation: scPhotoPop .9s cubic-bezier(.22, 1.15, .36, 1) both;
     animation-delay: calc(var(--i, 0) * 150ms + 180ms);
 }
 @keyframes scPhotoPop {
-    0% {
-        opacity: 0;
-        transform: translateY(42px) scale(.78) rotate(-2deg);
-        filter: blur(8px);
-    }
-    60% {
-        opacity: 1;
-        filter: blur(0);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1) rotate(0);
-        filter: blur(0);
-    }
+    0%   { opacity: 0; transform: translateY(42px) scale(.78) rotate(-2deg); filter: blur(8px); }
+    60%  { opacity: 1; filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); filter: blur(0); }
 }
-
 .sc-photo-media {
-    width: 100%;
-    height: 100%;
+    width: 100%; height: 100%;
     overflow: hidden;
     transition: transform .55s var(--sc-ease);
 }
 .sc-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
     transition: filter .45s ease, transform .6s var(--sc-ease);
     filter: saturate(.95) brightness(.9);
 }
-
 .sc-slide.is-active .sc-photo.kb-a img {
     animation: scCardKenA 12s ease-in-out infinite alternate;
 }
@@ -1257,58 +1328,45 @@
 
 .sc-photo::after {
     content: '';
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background: linear-gradient(to top,
         rgba(8, 15, 35, .82) 0%,
         rgba(8, 15, 35, .18) 46%,
         transparent 100%);
-    pointer-events: none;
-    z-index: 1;
+    pointer-events: none; z-index: 1;
 }
 .sc-photo-badge {
     position: absolute;
     left: 10px; right: 10px; bottom: 8px;
     z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: .45rem;
-    color: #fff;
-    opacity: .8;
+    display: flex; align-items: center; gap: .45rem;
+    color: #fff; opacity: .8;
     transform: translateY(5px);
     transition: all .35s var(--sc-ease);
 }
 .sc-photo.is-on .sc-photo-badge,
 .sc-photo:hover .sc-photo-badge {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: 1; transform: translateY(0);
 }
 .sc-photo-idx {
-    display: inline-grid;
-    place-items: center;
-    padding: 2px 6px;
-    border-radius: 6px;
+    display: inline-grid; place-items: center;
+    padding: 2px 6px; border-radius: 6px;
     background: rgba(255,255,255,.18);
     backdrop-filter: blur(8px);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .05em;
-    line-height: 1.4;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: .05em; line-height: 1.4;
 }
 .sc-photo.is-on .sc-photo-idx { background: var(--sc-red); }
 .sc-photo-cap {
     font-size: clamp(.62rem, .85vw, .78rem);
     font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     text-shadow: 0 1px 6px rgba(0,0,0,.55);
 }
 
 .sc-gallery-copy { position: relative; z-index: 5; }
 .sc-gallery-copy-inner {
-    display: flex;
-    align-items: baseline;
+    display: flex; align-items: baseline;
     gap: clamp(.65rem, 1.8vw, 1.25rem);
     padding: .8rem 1.15rem;
     border-radius: 1.1rem;
@@ -1322,32 +1380,26 @@
 .sc-gallery-copy .sc-ptitle {
     margin: 0;
     font-size: clamp(.95rem, 1.5vw, 1.3rem);
-    font-weight: 800;
-    color: #fff;
-    letter-spacing: -.02em;
-    flex: none;
+    font-weight: 800; color: #fff;
+    letter-spacing: -.02em; flex: none;
 }
 .sc-gallery-copy .sc-pdesc {
     margin: 0;
     font-size: clamp(.76rem, 1vw, .92rem);
-    color: #cbd5e1;
-    line-height: 1.5;
+    color: #cbd5e1; line-height: 1.5;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
-
 .sc-swap .sc-ptitle,
 .sc-swap .sc-pdesc {
     animation: scUp .65s cubic-bezier(.16, 1, .3, 1) both;
 }
 .sc-swap .sc-pdesc { animation-delay: .07s; }
-
 .sc-pcount {
     font-variant-numeric: tabular-nums;
-    font-weight: 700;
-    letter-spacing: .14em;
+    font-weight: 700; letter-spacing: .14em;
     color: #fda4af;
     font-size: clamp(.7rem, .95vw, .86rem);
     padding: .35rem .8rem;
@@ -1364,8 +1416,6 @@
         padding: .65rem .9rem;
         min-height: 0;
     }
-    .sc-photos-4 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
-    .sc-photos-6 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1424,13 +1474,12 @@
 .sc-spec-row { display: flex; align-items: baseline; gap: .75rem; }
 .sc-spec-row .dots {
     flex: 1; border-bottom: 1px solid #e8edf3;
-    transform: translateY(-4px);
-    position: relative;
+    transform: translateY(-4px); position: relative;
 }
 .sc-spec-row .dots::after {
     content: '';
-    position: absolute;
-    bottom: -1px; left: 0; width: 30%; height: 1px;
+    position: absolute; bottom: -1px; left: 0;
+    width: 30%; height: 1px;
     background: linear-gradient(90deg, transparent, var(--sc-red), transparent);
     animation: scDotLine 3.4s ease-in-out infinite;
 }
@@ -1445,35 +1494,23 @@
 .sc-spec-row:nth-child(3) .dots::after { animation-delay: .8s; }
 .sc-spec-row:nth-child(4) .dots::after { animation-delay: 1.2s; }
 .sc-spec-row:nth-child(5) .dots::after { animation-delay: 1.6s; }
-
 .sc-spec-val {
     font-size: clamp(1rem, 1.9vw, 1.7rem);
     font-weight: 700; font-variant-numeric: tabular-nums;
     color: var(--sc-navy);
 }
-
-.sc-slide[data-slide="specs"] .sc-card[style*="background:#1e295d"] {
-    position: relative;
-}
+.sc-slide[data-slide="specs"] .sc-card[style*="background:#1e295d"] { position: relative; }
 .sc-slide[data-slide="specs"] .sc-card[style*="background:#1e295d"]::before {
-    background: linear-gradient(105deg,
-        transparent 30%,
-        rgba(255,255,255,.14) 50%,
-        transparent 70%);
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.14) 50%, transparent 70%);
     animation: scCardShimmer 4s ease-in-out infinite;
 }
 .sc-slide[data-slide="specs"] .sc-card[style*="background:#1e295d"]::after {
     content: '';
-    position: absolute;
-    inset: -2px;
+    position: absolute; inset: -2px;
     border-radius: 1.5rem;
     background: linear-gradient(135deg,
-        rgba(225,29,72,.35),
-        rgba(59,130,246,.35),
-        rgba(225,29,72,.35));
-    z-index: -1;
-    filter: blur(18px);
-    opacity: .6;
+        rgba(225,29,72,.35), rgba(59,130,246,.35), rgba(225,29,72,.35));
+    z-index: -1; filter: blur(18px); opacity: .6;
     animation: scGlowPulse 3s ease-in-out infinite;
 }
 @keyframes scGlowPulse {
@@ -1506,7 +1543,6 @@
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
     pointer-events: none;
 }
-
 .sc-cta {
     display: inline-flex; align-items: center; gap: .6rem;
     padding: .9rem 1.7rem; border-radius: 9999px;
@@ -1547,11 +1583,9 @@
 }
 .sc-vm-box::before {
     content: '';
-    position: absolute;
-    top: 0; left: -60%;
+    position: absolute; top: 0; left: -60%;
     width: 50%; height: 100%;
-    background: linear-gradient(105deg,
-        transparent 30%, rgba(255,255,255,.6) 50%, transparent 70%);
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.6) 50%, transparent 70%);
     transform: skewX(-18deg);
     animation: scCardShimmer 7s ease-in-out infinite;
     pointer-events: none;
@@ -1567,13 +1601,11 @@
     0%, 100% { opacity: 1; }
     50%      { opacity: .65; }
 }
-.sc-vm-box .h-px {
-    position: relative; overflow: visible;
-}
+.sc-vm-box .h-px { position: relative; overflow: visible; }
 .sc-vm-box .h-px::after {
     content: '';
-    position: absolute;
-    top: 0; left: 0; width: 25%; height: 1px;
+    position: absolute; top: 0; left: 0;
+    width: 25%; height: 1px;
     background: linear-gradient(90deg, var(--sc-red), transparent);
     animation: scDividerSweep 3s ease-in-out infinite;
 }
@@ -1595,7 +1627,9 @@
     .sc-map-frame iframe, .sc-tl-line::after, .sc-spec-row .dots::after,
     .sc-donut-num, .sc-pcount, .sc-vm-tag, .sc-eyebrow::before,
     .sc-tl-dot, .sc-slide.is-active .sc-photo,
-    .sc-slide.is-active .sc-photo img {
+    .sc-slide.is-active .sc-photo img,
+    .sc-decor-grid, .sc-ring-1, .sc-ring-2,
+    .sc-decor-shape, .sc-seg.is-current::after {
         animation: none !important;
     }
     .sc-slide { transition-duration: .01ms !important; }
@@ -1988,11 +2022,12 @@
 </section>
 
 {{-- ═══════════════════════════════════════════════════════════════
-     8. SHOWCASE MODE — PRESENTASI OTOMATIS LAYAR PENUH (FLUID)
+     8. SHOWCASE MODE — LIVING DECOR EDITION (FINAL)
 ═══════════════════════════════════════════════════════════════ --}}
 @php
     $scPhotos = $terminalGallery->take(12)->values();
     $scGalleryMs = min(26000, max(9000, $scPhotos->count() * 3200));
+    $scPhotoCount = $scPhotos->count();
 
     $scTimeline = [
         ['date' => '2018',          'title' => 'Port construction begins', 'desc' => 'A National Strategic Project, built in phases with ODA loan financing.'],
@@ -2012,13 +2047,13 @@
 
 <div id="showcase" class="sc" role="dialog" aria-modal="true" aria-label="PICT company showcase" aria-hidden="true" tabindex="-1">
 
-{{-- Ambient orbs (partikel mengambang) --}}
-<div class="sc-orbs" aria-hidden="true">
-    <span class="sc-orb"></span>
-    <span class="sc-orb"></span>
-    <span class="sc-orb"></span>
-    <span class="sc-orb"></span>
-</div>
+    {{-- Ambient orbs --}}
+    <div class="sc-orbs" aria-hidden="true">
+        <span class="sc-orb"></span>
+        <span class="sc-orb"></span>
+        <span class="sc-orb"></span>
+        <span class="sc-orb"></span>
+    </div>
 
     {{-- Latar lembut --}}
     <div class="sc-bg" aria-hidden="true">
@@ -2026,7 +2061,39 @@
         <div class="sc-blob sc-b2"></div>
     </div>
 
-    {{-- Bar atas --}}
+    {{-- DECOR LAYER --}}
+    <div class="sc-decor" aria-hidden="true">
+        <div class="sc-decor-grid"></div>
+
+        <svg class="sc-decor-ring sc-ring-1" viewBox="0 0 200 200" fill="none">
+            <defs>
+                <linearGradient id="scRingGrad1" x1="0" y1="0" x2="200" y2="200">
+                    <stop offset="0%" stop-color="#e11d48" stop-opacity=".5"/>
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity=".1"/>
+                </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="88" stroke="url(#scRingGrad1)" stroke-width="1.5" stroke-dasharray="8 12"/>
+            <circle cx="100" cy="100" r="68" stroke="url(#scRingGrad1)" stroke-width="1" stroke-dasharray="3 9" opacity=".6"/>
+        </svg>
+
+        <svg class="sc-decor-ring sc-ring-2" viewBox="0 0 200 200" fill="none">
+            <defs>
+                <linearGradient id="scRingGrad2" x1="0" y1="0" x2="200" y2="200">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity=".4"/>
+                    <stop offset="100%" stop-color="#e11d48" stop-opacity=".1"/>
+                </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="80" stroke="url(#scRingGrad2)" stroke-width="1.2" stroke-dasharray="5 10"/>
+            <circle cx="100" cy="100" r="60" stroke="url(#scRingGrad2)" stroke-width="1" stroke-dasharray="2 6" opacity=".5"/>
+        </svg>
+
+        <div class="sc-decor-shape sc-tri-1"></div>
+        <div class="sc-decor-shape sc-tri-2"></div>
+        <div class="sc-decor-shape sc-diamond-1"></div>
+        <div class="sc-decor-shape sc-diamond-2"></div>
+    </div>
+
+    {{-- Top Bar --}}
     <div class="sc-top">
         <div class="sc-brand">
             <img class="sc-logo" src="{{ asset('assets/images/pict.png') }}" alt="PICT">
@@ -2052,7 +2119,7 @@
         </div>
     </div>
 
-    {{-- Slides (struktur tetap sama) --}}
+    {{-- Slides --}}
     <div class="sc-stage">
 
         {{-- ── 1. INTRO ── --}}
@@ -2222,24 +2289,46 @@
             </div>
         </section>
 
-        {{-- ── 6. GALLERY ── --}}
+        {{-- ── 6. GALLERY (Collage / muncul satu per satu) ── --}}
         @if($scPhotos->isNotEmpty())
+        @php $firstPhoto = $scPhotos->first(); @endphp
         <section class="sc-slide sc-slide-photo" data-slide="gallery" data-title="Gallery" data-duration="{{ $scGalleryMs }}">
-            <div class="sc-photos" aria-hidden="true">
-                @foreach($scPhotos as $p)
-                    <figure class="sc-photo {{ $loop->odd ? 'kb-a' : 'kb-b' }}" data-title="{{ $p->title }}" data-desc="{{ $p->description }}">
-                        <img src="{{ $p->image_url }}" alt="{{ $p->title }}" decoding="async">
-                    </figure>
-                @endforeach
-                <div class="sc-photos-shade"></div>
-            </div>
-            <div class="sc-wrap flex items-end">
-                <div id="scPhotoCopy" class="max-w-3xl">
-                    <span class="sc-eyebrow sa sa-left" style="--d:100;color:#fda4af">Terminal Gallery</span>
-                    <h2 id="scPhotoTitle" class="sc-h2 sc-ptitle mt-3 text-white"></h2>
-                    <p id="scPhotoDesc" class="sc-p sc-pdesc mt-3 text-slate-200"></p>
-                    <div id="scPhotoCount" class="sc-pcount mt-4 text-slate-300"></div>
+            <div class="sc-wrap sc-gallery-wrap flex flex-col">
+
+                <div class="sc-gallery-head flex items-end justify-between gap-4 shrink-0">
+                    <div>
+                        <span class="sc-eyebrow sa sa-left" style="--d:80;color:#fda4af">Terminal Gallery</span>
+                        <h2 class="sc-h2 mt-2 text-white sa sa-up" style="--d:160">Inside Patimban Terminal</h2>
+                    </div>
+                    <div id="scPhotoCount" class="sc-pcount text-slate-300 shrink-0 sa sa-right" style="--d:220">
+                        01 / {{ str_pad($scPhotoCount, 2, '0', STR_PAD_LEFT) }}
+                    </div>
                 </div>
+
+                <div class="sc-photos sc-photos-{{ min($scPhotoCount, 12) }}" aria-hidden="true">
+                    @foreach($scPhotos as $p)
+                        <figure class="sc-photo {{ $loop->odd ? 'kb-a' : 'kb-b' }}"
+                                style="--i:{{ $loop->index }}"
+                                data-title="{{ $p->title ?: 'Terminal Operation' }}"
+                                data-desc="{{ $p->description ?: 'Operational view at Patimban International Car Terminal.' }}">
+                            <div class="sc-photo-media">
+                                <img src="{{ $p->image_url }}" alt="{{ $p->title }}" decoding="async">
+                            </div>
+                            <figcaption class="sc-photo-badge">
+                                <span class="sc-photo-idx">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="sc-photo-cap">{{ $p->title ?: 'Terminal Operation' }}</span>
+                            </figcaption>
+                        </figure>
+                    @endforeach
+                </div>
+
+                <div id="scPhotoCopy" class="sc-gallery-copy shrink-0">
+                    <div class="sc-gallery-copy-inner">
+                        <h3 id="scPhotoTitle" class="sc-ptitle">{{ $firstPhoto->title ?: 'Terminal Operation' }}</h3>
+                        <p id="scPhotoDesc" class="sc-pdesc">{{ $firstPhoto->description ?: 'Operational view at Patimban International Car Terminal.' }}</p>
+                    </div>
+                </div>
+
             </div>
         </section>
         @endif
@@ -2252,8 +2341,14 @@
                     <h2 class="sc-h2 mt-3 sa sa-up" style="--d:200">Shipping Route Network</h2>
                     <p class="sc-p mt-3 hidden sm:block sa sa-up" style="--d:350">Domestic feeder channels and international deep-sea lanes connecting major Asian automotive hubs.</p>
                     <div class="mt-5 grid grid-cols-2 sc-gap-s sa sa-up" style="--d:500">
-                        <div class="sc-card p-4"><div class="sc-lbl">International</div><div class="sc-num mt-1" style="font-size:clamp(1.6rem,4vw,3.2rem)"><span id="scIntl" data-count="0">0</span></div></div>
-                        <div class="sc-card p-4"><div class="sc-lbl">Domestic</div><div class="sc-num mt-1" style="font-size:clamp(1.6rem,4vw,3.2rem)"><span id="scDom" data-count="0">0</span></div></div>
+                        <div class="sc-card p-4">
+                            <div class="sc-lbl">International</div>
+                            <div class="sc-num mt-1" style="font-size:clamp(1.6rem,4vw,3.2rem)"><span id="scIntl" data-count="0">0</span></div>
+                        </div>
+                        <div class="sc-card p-4">
+                            <div class="sc-lbl">Domestic</div>
+                            <div class="sc-num mt-1" style="font-size:clamp(1.6rem,4vw,3.2rem)"><span id="scDom" data-count="0">0</span></div>
+                        </div>
                     </div>
                     <div class="sc-card p-4 mt-4 sa sa-up" style="--d:700">
                         <div class="sc-lbl">Now connecting</div>
@@ -2323,12 +2418,13 @@
                 </div>
             </div>
         </section>
+
     </div>
 
-    {{-- Bar progres (pill navigation) --}}
+    {{-- Bottom Nav --}}
     <div class="sc-bottom" id="scBar"></div>
 
-    {{-- Hint dengan keyboard styling --}}
+    {{-- Hint --}}
     <div class="sc-hint" id="scHint">
         <kbd>←</kbd> <kbd>→</kbd> navigate
         <span class="sep">·</span>
