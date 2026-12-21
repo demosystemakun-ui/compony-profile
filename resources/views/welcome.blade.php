@@ -572,11 +572,18 @@
     @keyframes scSail { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
 
     /* Slide: timeline */
-    .sc-tl-item { position: relative; padding: 0 0 0 1.6rem; border-left: 2px dashed rgba(255,255,255,.25); }
-    .sc-tl-dot { position: absolute; left: -8px; top: .2rem; width: 14px; height: 14px; border-radius: 9999px; background: #ec2029; box-shadow: 0 0 0 4px rgba(236,32,41,.25); }
+    .sc-slide[data-slide="history"] {
+        background: linear-gradient(145deg, #ffffff 0%, #f8fafc 62%, #eef2ff 100%);
+        color: #0f172a;
+    }
+    .sc-slide[data-slide="history"] .sc-h2 { color: #0f172a; }
+    .sc-slide[data-slide="history"] .sc-p { color: #475569; }
+    .sc-slide[data-slide="history"] .sc-eyebrow { color: #ec2029; }
+    .sc-tl-item { position: relative; padding: 0 0 0 1.6rem; border-left: 2px dashed rgba(38,52,122,.18); }
+    .sc-tl-dot { position: absolute; left: -8px; top: .2rem; width: 14px; height: 14px; border-radius: 9999px; background: #ec2029; box-shadow: 0 0 0 4px rgba(236,32,41,.18); }
     .sc-slide.is-active .sc-tl-dot { animation: scPop .6s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(var(--d, 0) * 1ms); }
-    .sc-tl-date { display: inline-block; padding: .2rem .7rem; border-radius: 9999px; background: rgba(236,32,41,.18); color: #ff8d93; font-size: clamp(.65rem, 1vw, .85rem); font-weight: 800; }
-    .sc-tl-title { margin-top: .5rem; font-size: clamp(.85rem, 1.5vw, 1.3rem); font-weight: 800; line-height: 1.2; }
+    .sc-tl-date { display: inline-block; padding: .2rem .7rem; border-radius: 9999px; background: #fee2e2; color: #b91c1c; font-size: clamp(.65rem, 1vw, .85rem); font-weight: 800; }
+    .sc-tl-title { margin-top: .5rem; font-size: clamp(.85rem, 1.5vw, 1.3rem); font-weight: 800; line-height: 1.2; color: #0f172a; }
     .sc-tl-line { display: none; }
     @media (min-width: 768px) {
         .sc-tl-item { padding: 2.2rem 0 0; border-left: 0; }
@@ -936,39 +943,9 @@
     </div>
 </section>
 
-{{-- ═══════════════════════════════════════════════════════════════
-     6. ACTION STRIP
-═══════════════════════════════════════════════════════════════ --}}
-<section class="relative overflow-hidden bg-gradient-to-br from-[#ec2029] to-[#b91c1c] py-16 text-white">
-    <div class="pointer-events-none absolute inset-0 opacity-[0.06]">
-        <svg class="h-full w-full" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 200 L120 40 L240 200 Z" fill="white"></path>
-            <path d="M180 200 L320 20 L400 200 Z" fill="white"></path>
-        </svg>
-    </div>
-    <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/10 blur-3xl float-slow"></div>
-    <div class="pointer-events-none absolute -bottom-20 left-10 h-48 w-48 rounded-full bg-white/10 blur-2xl float-slow" style="animation-delay:-4s"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6" data-aos="fade-up">
-        <div class="max-w-2xl">
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Ready to Partner with PICT?</h2>
-            <p class="text-red-100 text-sm sm:text-base mt-2">
-                Inquire about terminal tariffs, berthing schedules, and automotive handling solutions.
-            </p>
-        </div>
-
-        <a href="{{ url('/contact') }}"
-           class="btn-pulse group inline-flex items-center gap-2 shrink-0 px-7 py-3.5 bg-[#26347a] text-white text-sm font-bold rounded-full border-2 border-[#26347a] hover:bg-transparent hover:border-white transition-all duration-300 shadow-lg hover:shadow-xl">
-            Contact Us
-            <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-        </a>
-    </div>
-</section>
 
 {{-- ═══════════════════════════════════════════════════════════════
-     7. TERMINAL GALLERY (PALING BAWAH) — HYBRID: AUTO-SCROLL + PARALLAX HOVER
+     6. TERMINAL GALLERY (PALING BAWAH) — HYBRID: AUTO-SCROLL + PARALLAX HOVER
 ═══════════════════════════════════════════════════════════════ --}}
 <section id="gallerySection" class="py-20 bg-slate-50 border-t border-slate-200 overflow-hidden" data-aos="fade-up">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-8">
@@ -1159,19 +1136,29 @@
                         Backed by a consortium of leading Japanese enterprises in automotive logistics and shipping, PICT is committed to delivering world-class vehicle handling services to support Indonesia's growing automotive industry.
                     </p>
                     <div class="mt-5 grid grid-cols-3 gap-3 sa sa-up" style="--d:800">
-                        <div class="sc-card p-4"><div class="sc-lbl">Established</div><div class="mt-1 font-extrabold">Nov 2021</div></div>
-                        <div class="sc-card p-4"><div class="sc-lbl">Operations</div><div class="mt-1 font-extrabold">Dec 2021</div></div>
-                        <div class="sc-card p-4"><div class="sc-lbl">From Jakarta</div><div class="mt-1 font-extrabold">±120 km</div></div>
+                        <div class="sc-card p-4" style="border-top:3px solid #ec2029"><div class="sc-lbl">Established</div><div class="mt-1 font-extrabold">Nov 2021</div></div>
+                        <div class="sc-card p-4" style="border-top:3px solid #38bdf8"><div class="sc-lbl">Operations</div><div class="mt-1 font-extrabold">Dec 2021</div></div>
+                        <div class="sc-card p-4" style="border-top:3px solid #fbbf24"><div class="sc-lbl">From Jakarta</div><div class="mt-1 font-extrabold">±120 km</div></div>
                     </div>
                 </div>
                 <div class="lg:col-span-5 grid gap-4">
-                    <div class="sc-card p-6 sa sa-right" style="--d:500">
-                        <span class="sc-eyebrow">Vision</span>
-                        <p class="sc-h2 mt-2" style="font-size:clamp(1.1rem,2.4vw,2rem)">Becoming the best vehicle port in Asia.</p>
+                    <div class="sc-card sa sa-right" style="--d:500;border-left:4px solid #ec2029">
+                        <div class="grid grid-cols-[3rem_1fr] items-center gap-4 p-5">
+                            <div class="grid h-12 w-12 place-items-center rounded-full" style="background:#ec2029;color:#fff;font-size:1.25rem;font-weight:900">V</div>
+                            <div>
+                                <span class="sc-eyebrow">Vision</span>
+                                <p class="mt-1 font-extrabold leading-snug" style="font-size:clamp(1.05rem,2.2vw,1.65rem)">Becoming the best vehicle port in Asia.</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="sc-card p-6 sa sa-right" style="--d:800">
-                        <span class="sc-eyebrow">Mission</span>
-                        <p class="sc-p mt-2" style="color:#fff">Delivering customers' vehicles to end users with the highest quality and to their satisfaction.</p>
+                    <div class="sc-card sa sa-right" style="--d:800;border-left:4px solid #38bdf8">
+                        <div class="grid grid-cols-[3rem_1fr] items-center gap-4 p-5">
+                            <div class="grid h-12 w-12 place-items-center rounded-full" style="background:#38bdf8;color:#082f49;font-size:1.25rem;font-weight:900">M</div>
+                            <div>
+                                <span class="sc-eyebrow">Mission</span>
+                                <p class="sc-p mt-1" style="color:#fff">Delivering customers' vehicles to end users with the highest quality and to their satisfaction.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
